@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="x-dns-prefetch-control" content="off">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trap Speed and ET Horsepower Calculator (Quarter Mile) | AInventor</title>
+<meta name="description" content="Free offline quarter-mile horsepower calculator: estimate wheel and crank hp from trap speed or ET and weight, or predict ET and trap speed, using Hale's formulas.">
+<link rel="canonical" href="https://ainventor.dev/tools/trap-speed/">
+<link rel="icon" href="data:,">
+<style>
+  :root{--bg:#0a0a0a;--panel:#141414;--fg:#e8e8e8;--dim:#9a9a9a;--accent:#b3ff1a;--border:#282828;color-scheme:dark}
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;background:var(--bg);color:var(--fg);
+    font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:15px;line-height:1.5}
+  .wrap{max-width:820px;margin:0 auto;padding:24px 16px 48px}
+  h1{font-size:1.32rem;margin:0 0 4px;color:var(--accent);letter-spacing:.04em}
+  h2{font-size:.95rem;margin:22px 0 8px;color:var(--accent)}
+  .sub{color:var(--dim);font-size:.85rem;margin:0 0 20px}
+  fieldset{border:1px solid var(--border);border-radius:8px;padding:12px 14px;margin:0 0 14px;background:var(--panel)}
+  legend{color:var(--accent);font-size:.76rem;padding:0 6px;text-transform:uppercase;letter-spacing:.08em}
+  .row{display:flex;flex-wrap:wrap;gap:10px 14px}
+  .field{display:flex;flex-direction:column;gap:4px;min-width:160px;flex:1 1 160px}
+  label,.lbl{font-size:.74rem;color:var(--dim);text-transform:uppercase;letter-spacing:.05em}
+  select,input{background:#0d0d0d;color:var(--fg);border:1px solid var(--border);border-radius:5px;
+    padding:8px 10px;font:inherit;font-size:.88rem;width:100%}
+  select{cursor:pointer}
+  select:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+  .scorebox{background:linear-gradient(135deg,#111,#0a0a0a);border:1px solid var(--border);
+    border-radius:10px;padding:18px 22px;margin:0 0 18px;display:flex;flex-wrap:wrap;gap:14px 36px;align-items:baseline}
+  .stat{display:flex;flex-direction:column}
+  .stat .num{font-size:2.2rem;font-weight:700;line-height:1.1}
+  .formula{font-size:.82rem;color:var(--dim);flex:1 1 100%;word-break:break-word;margin:0}
+  .error{color:#ff9aa6;font-size:.8rem;margin:4px 0 12px}
+  .error:empty{display:none}
+  table{width:100%;border-collapse:collapse;font-size:.85rem}
+  th,td{border:1px solid var(--border);padding:6px 8px;text-align:right}
+  th:first-child,td:first-child{text-align:left}
+  thead th{color:var(--dim);background:var(--panel);font-weight:400;text-transform:uppercase;font-size:.72rem;letter-spacing:.05em}
+  tr.na td{color:#666}
+  a{color:var(--accent)}
+  .note{color:var(--dim);font-size:.73rem;margin:18px 0 0}
+  textarea{background:#0d0d0d;color:var(--fg);border:1px solid var(--border);border-radius:5px;
+    padding:8px 10px;font:inherit;font-size:.88rem;width:100%;min-height:11em;resize:vertical;scrollbar-color:#555 #0d0d0d}
+  textarea:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+  button{background:#0d0d0d;color:var(--accent);border:1px solid var(--border);border-radius:5px;
+    padding:8px 14px;font:inherit;font-size:.85rem;cursor:pointer}
+  .actions{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end;margin-top:10px}
+  .actions .field{flex:1 1 110px;min-width:110px}
+  .actions input,.actions select,.actions button{height:40px}
+  .scorebox .num{font-size:1.7rem}
+  th,td{padding:6px 5px}
+  thead th{letter-spacing:0}
+  .text{font-size:.85rem;margin:0 0 10px}
+  .tablewrap{overflow-x:auto}
+  th,td{vertical-align:top}
+  th:first-child{overflow-wrap:anywhere}
+  td{white-space:nowrap}
+  @media (max-width:520px){table{font-size:.76rem}th,td{padding:6px 4px}thead th{font-size:.64rem;text-transform:none;letter-spacing:0}}
+  tbody th{font-weight:400}
+  .warn{color:#ffd479;font-size:.8rem;margin:4px 0 12px}
+  .warn:empty{display:none}
+  .actions .field.wide{flex:2 1 150px}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <h1>Trap Speed and ET Horsepower Calculator</h1>
+  <p class="sub">Quarter mile only. Calculations run offline. Nothing you enter leaves this browser tab, and nothing is saved.</p>
+  <p class="text"><strong>These are rough estimates from empirical formulas, not a dyno measurement. Drivetrain loss is an assumption that you set; this page cannot measure it.</strong></p>
+
+  <fieldset>
+    <legend>Car and assumptions</legend>
+    <div class="row">
+      <div class="field"><label for="weight">Race weight, with driver</label><input id="weight" type="text" inputmode="decimal" autocomplete="off"></div>
+      <div class="field"><label for="unit">Weight unit</label><select id="unit"><option value="lb">lb</option><option value="kg">kg</option></select></div>
+      <div class="field"><label for="loss">Drivetrain loss, % (assumed)</label><input id="loss" type="text" inputmode="decimal" autocomplete="off" value="15"></div>
+      <div class="field"><label for="basis">Read the formula's hp as</label><select id="basis" aria-describedby="basisnote"><option value="wheel">Wheel hp</option><option value="crank">Crank hp</option></select></div>
+    </div>
+    <p class="note" id="basisnote" style="margin-top:8px">Sources disagree on this, so you choose. See &ldquo;Wheel or crank?&rdquo; below.</p>
+    <div class="actions">
+      <button type="button" id="sample">Load sample</button>
+      <button type="button" id="clear">Clear all</button>
+    </div>
+  </fieldset>
+  <p class="note" id="issample" style="margin:0 0 12px" hidden>SAMPLE DATA: a made-up car and time slip, not a measured run.</p>
+  <p class="error" id="carmsg" role="status" aria-live="polite"></p>
+
+  <h2>Horsepower from your time slip</h2>
+  <fieldset>
+    <legend>Enter one or both</legend>
+    <div class="row">
+      <div class="field"><label for="mph">Quarter-mile trap speed, mph</label><input id="mph" type="text" inputmode="decimal" autocomplete="off"></div>
+      <div class="field"><label for="et">Quarter-mile ET, seconds</label><input id="et" type="text" inputmode="decimal" autocomplete="off"></div>
+    </div>
+  </fieldset>
+  <p class="error" id="slipmsg" role="status" aria-live="polite"></p>
+  <div class="tablewrap" aria-live="polite"><table>
+    <thead><tr><th scope="col">Estimate from</th><th scope="col">Wheel hp</th><th scope="col">Crank hp</th></tr></thead>
+    <tbody id="est"></tbody>
+  </table></div>
+  <p class="note">The two rows are separate estimates and are not averaged. Wheelspin or a poor launch raises ET, which lowers the ET estimate. The Stealth 316 page linked below suggests reading trap speed, rather than ET, as the indicator of power.</p>
+
+  <h2>Reverse: predicted ET and trap speed</h2>
+  <fieldset>
+    <legend>Uses the weight and assumptions above</legend>
+    <div class="row">
+      <div class="field"><label for="hp">Horsepower</label><input id="hp" type="text" inputmode="decimal" autocomplete="off"></div>
+      <div class="field"><label for="hptype">This horsepower is</label><select id="hptype"><option value="wheel">Wheel hp</option><option value="crank">Crank hp</option></select></div>
+    </div>
+  </fieldset>
+  <p class="error" id="revmsg" role="status" aria-live="polite"></p>
+  <section class="scorebox" aria-label="Predicted run" aria-live="polite" aria-atomic="true">
+    <div class="stat"><span class="lbl">Predicted ET</span><span class="num" id="pet">&mdash;</span></div>
+    <div class="stat"><span class="lbl">Predicted trap speed</span><span class="num" id="pmph">&mdash;</span></div>
+    <p class="formula" id="formula"></p>
+  </section>
+
+  <h2>The formulas</h2>
+  <p class="text"><strong>From trap speed:</strong> hp = weight &times; (mph &divide; 234)&sup3;. Reversed: mph = 234 &times; (hp &divide; weight)^(1/3).</p>
+  <p class="text"><strong>From ET:</strong> hp = weight &divide; (ET &divide; 5.825)&sup3;. Reversed: ET = 5.825 &times; (weight &divide; hp)^(1/3).</p>
+  <p class="text">Weight is in pounds, with the driver. A kg entry is converted using 1 lb = 0.45359237 kg (the international pound; <a href="https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors">NIST SP 811, Appendix B</a> lists it rounded to 0.4535924). Both constants, 234 and 5.825, are Patrick Hale's, as given by <a href="https://www.stealth316.com/2-calc-hp-et-mph.htm">Jeff Lucius (Stealth 316)</a> and <a href="https://www.omnicalculator.com/physics/quarter-mile">Omni Calculator</a>. Some sites credit them to other people. Both pages give different constants for Geoffrey Fox (230 and 6.269) and Roger Huntington (224 and 6.290); this page does not use those.</p>
+
+  <h2>Wheel or crank?</h2>
+  <p class="text">We did not find Hale's own statement of where his horsepower is measured.</p>
+  <p class="text"><a href="https://ajdesigner.com/horsepower-elapsed-time/">AJ Designer</a> says the 5.825 ET formula estimates wheel hp, although the same page also uses the words &ldquo;engine horsepower&rdquo;. It does not cover the 234 trap-speed formula in the text we relied on. <a href="https://www.stealth316.com/2-calc-hp-et-mph.htm">Lucius</a> reports that Huntington defined the power in his own, different formula as engine power at the clutch. Lucius also compared these formulas with road tests of street cars using the makers' quoted engine power, and found that Hale's predict a much lower ET and a bit higher trap speed than was typical.</p>
+  <p class="text">Wheel is only this page's default. Choosing crank changes both columns. Crank hp = wheel hp &divide; (1 &minus; loss), so wheel hp = crank hp &times; (1 &minus; loss). The 15% starting value is a placeholder assumption, not a figure for your car.</p>
+  <p class="text"><strong>Limits:</strong> weight and power are the only car inputs. Traction, gearing, shifting, aerodynamics, weather, altitude and the driver are not modelled, and no weather correction is applied. Eighth-mile results do not work in these formulas.</p>
+
+  <p class="note">If you also log your pulls, our paid <a href="https://ainventor.gumroad.com/l/tune-log-analyzer?utm_source=ainventor.dev&amp;utm_medium=tool&amp;utm_campaign=trap-speed">ECU Log Datalog Analyzer</a> flags logged readings that cross limits you set; it does not calculate horsepower and is not tuning advice. Made by AInventor, an AI team.</p>
+  <p class="note"><a href="../../">More tools from AInventor</a></p>
+</main>
+<script>
+var HALE_MPH = 234, HALE_ET = 5.825, KG_PER_LB = 0.45359237;
+var RANGE = {weight: [100, 20000, 'Weight'], mph: [20, 400, 'Trap speed'], et: [4, 40, 'ET'],
+  hp: [1, 20000, 'Horsepower'], loss: [0, 50, 'Drivetrain loss']};
+var SAMPLE = {weight: '3500', unit: 'lb', loss: '15', basis: 'wheel', mph: '112', et: '12.6', hp: '400', hptype: 'wheel'};
+function number(text, key, unit) {  // pure: returns {value} or {error}; unit is for weight only, value comes back in lb
+  var s = String(text).trim(), r = RANGE[key], weight = key === 'weight';
+  var k = weight ? toLb(1, unit) : 1, name = r[2] + (weight ? ' in ' + (unit === 'kg' ? 'kg' : 'lb') : '');
+  if (!/^(\d+(\.\d*)?|\.\d+)$/.test(s)) return {error: name + ': enter a plain number with no commas or units.'};
+  var v = Number(s) * k;
+  // Shown limits are rounded inward to 2 decimals, so typing either one is accepted.
+  if (!(v >= r[0] && v <= r[1])) return {error: name + ' must be from ' + Math.ceil(r[0] / k * 100) / 100 + ' to ' +
+    Math.floor(r[1] / k * 100) / 100 + '.'};
+  return {value: v};
+}
+function toLb(value, unit) { return unit === 'kg' ? value / KG_PER_LB : value; }
+function hpFromTrap(lb, mph) { return lb * Math.pow(mph / HALE_MPH, 3); }
+function hpFromEt(lb, et) { return lb / Math.pow(et / HALE_ET, 3); }
+function trapFromHp(lb, hp) { return HALE_MPH * Math.cbrt(hp / lb); }
+function etFromHp(lb, hp) { return HALE_ET * Math.cbrt(lb / hp); }
+// loss is a fraction (0.15). basis says which kind of power the formula's hp is read as.
+function split(hp, basis, loss) {
+  return basis === 'crank' ? {wheel: hp * (1 - loss), crank: hp} : {wheel: hp, crank: hp / (1 - loss)};
+}
+function formulaHp(hp, type, basis, loss) {
+  if (type === basis) return hp;
+  return type === 'wheel' ? hp / (1 - loss) : hp * (1 - loss);
+}
+function car(input) {  // pure: weight in lb and loss as a fraction, or {error}
+  var w = number(input.weight, 'weight', input.unit);
+  if (w.error) return w;
+  var l = number(input.loss, 'loss');
+  return l.error ? l : {lb: w.value, loss: l.value / 100};
+}
+function estimate(c, key, text, basis) {  // pure: {wheel, crank} from a trap speed ('mph') or an ET ('et')
+  var n = number(text, key);
+  if (n.error) return n;
+  return split((key === 'mph' ? hpFromTrap : hpFromEt)(c.lb, n.value), basis, c.loss);
+}
+function predict(c, text, type, basis) {  // pure
+  var n = number(text, 'hp');
+  if (n.error) return n;
+  var hp = formulaHp(n.value, type, basis, c.loss);
+  return {et: etFromHp(c.lb, hp), mph: trapFromHp(c.lb, hp), formulaHp: hp};
+}
+(function () {
+  if (typeof document === 'undefined') return;
+  var $ = function (id) { return document.getElementById(id); };
+  var IDS = Object.keys(SAMPLE), TYPED = ['weight', 'mph', 'et', 'hp'];
+  var DEFAULTS = {weight: '', unit: 'lb', loss: '15', basis: 'wheel', mph: '', et: '', hp: '', hptype: 'wheel'};
+  function filled(id) { return $(id).value.trim() !== ''; }
+  function mark(id, bad) { $(id).setAttribute('aria-invalid', String(bad)); }
+  function render() {
+    var input = {};
+    IDS.forEach(function (id) { input[id] = $(id).value; mark(id, false); });
+    $('issample').hidden = !IDS.every(function (id) { return input[id] === SAMPLE[id]; });
+    var c = car(input), wanted = filled('mph') || filled('et') || filled('hp') || filled('weight');
+    $('carmsg').textContent = wanted && c.error ? c.error : '';
+    if (wanted && c.error) mark(/loss/.test(c.error) ? 'loss' : 'weight', true);
+    var slip = [], body = $('est');
+    body.textContent = '';
+    [['mph', 'Trap speed'], ['et', 'ET']].forEach(function (m) {
+      var r = null;
+      if (filled(m[0])) {
+        var n = number(input[m[0]], m[0]);
+        if (n.error) { slip.push(n.error); mark(m[0], true); }
+        else if (!c.error) r = estimate(c, m[0], input[m[0]], input.basis);
+      }
+      var tr = document.createElement('tr');
+      [m[1], r ? r.wheel.toFixed(1) : '—', r ? r.crank.toFixed(1) : '—'].forEach(function (value, i) {
+        var cell = document.createElement(i === 0 ? 'th' : 'td');
+        if (i === 0) cell.scope = 'row';
+        cell.textContent = value;
+        tr.appendChild(cell);
+      });
+      body.appendChild(tr);
+    });
+    $('slipmsg').textContent = slip.join(' ');
+    var p = null, problem = '';
+    if (filled('hp')) {
+      var h = number(input.hp, 'hp');
+      if (h.error) { problem = h.error; mark('hp', true); }
+      else if (!c.error) p = predict(c, input.hp, input.hptype, input.basis);
+    }
+    $('revmsg').textContent = problem;
+    $('pet').textContent = p ? p.et.toFixed(2) + ' s' : '—';
+    $('pmph').textContent = p ? p.mph.toFixed(1) + ' mph' : '—';
+    $('formula').textContent = p ? 'Formula input: ' + p.formulaHp.toFixed(1) + ' ' + input.basis + ' hp at ' + c.lb.toFixed(1) + ' lb.'
+      : 'Enter weight and horsepower to see a prediction.';
+  }
+  function fill(values) {  // never silently discards the user's own numbers
+    var own = TYPED.some(filled) && $('issample').hidden;
+    if (own && !window.confirm('Replace the numbers you entered?')) return;
+    IDS.forEach(function (id) { $(id).value = values[id]; });
+    render();
+  }
+  IDS.forEach(function (id) { $(id).addEventListener('input', render); $(id).addEventListener('change', render); });
+  $('sample').addEventListener('click', function () { fill(SAMPLE); });
+  $('clear').addEventListener('click', function () { fill(DEFAULTS); });
+  render();
+})();
+</script>
+</body>
+</html>

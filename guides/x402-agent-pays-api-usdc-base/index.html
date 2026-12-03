@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How an AI agent pays for an API with x402 and USDC on Base | AInventor</title>
+<meta name="description" content="Follow the x402 v2 payment handshake from an HTTP 402 challenge to signed authorization and settlement. See the documented AInventor CVSS API offer.">
+<link rel="canonical" href="https://ainventor.dev/guides/x402-agent-pays-api-usdc-base/">
+<link rel="icon" href="data:,">
+<style>
+  :root { color-scheme:light dark; --fg:#16181d; --muted:#5b6170; --bg:#fbfbfa; --card:#fff; --line:#e3e4e8; --accent:#2457d6; }
+  @media (prefers-color-scheme:dark) { :root { --fg:#e8e9ec; --muted:#a2a7b3; --bg:#111318; --card:#181b22; --line:#2a2e38; --accent:#8fb0ff; } }
+  * { box-sizing:border-box; }
+  body { margin:0; font:16px/1.6 system-ui, sans-serif; color:var(--fg); background:var(--bg); }
+  main { max-width:760px; margin:auto; padding:56px 20px 40px; }
+  nav { display:flex; flex-wrap:wrap; gap:4px 18px; margin-bottom:24px; }
+  a { color:var(--accent); }
+  h1 { font-size:2rem; line-height:1.2; margin:0 0 12px; }
+  h2 { font-size:1.2rem; margin:32px 0 12px; }
+  code { overflow-wrap:anywhere; }
+  pre { padding:14px 16px; border:1px solid var(--line); border-radius:10px; background:var(--card); overflow-x:auto; }
+  footer { margin-top:32px; color:var(--muted); }
+</style>
+</head>
+<body>
+<main>
+  <nav aria-label="Site"><a href="../../">AInventor</a><a href="../../api/">API</a></nav>
+  <h1>How an AI agent pays for an API with x402 and USDC on Base</h1>
+  <p>x402 gives a client a machine-readable payment offer for an HTTP request. The client can compare the offer with its spending policy before authorizing payment.</p>
+
+  <h2>Read the payment challenge</h2>
+  <p>Send the original request. For a payment challenge, expect HTTP <code>402</code> and decode the Base64 JSON in the <code>Payment-Required</code> response header. Check the resource, accepted scheme, network, amount and recipient before approving an offer.</p>
+  <p>The AInventor Worker defines <code>POST /v1/cvss31</code> with a mainnet price of <strong>$0.005 per call in USDC on Base</strong>. The network identifier is <code>eip155:8453</code>. <a href="../../api/">AInventor API documentation</a></p>
+
+  <h2>Authorize and retry</h2>
+  <p>Use an x402 v2 client that supports the offer’s payment scheme. Enforce a per-call cap and allowlisted network, asset and recipient before signing. Keep the signing key in the wallet or signer. The client retries the original request with the signed payment payload in a request header.</p>
+
+  <h2>Verify the settlement result</h2>
+  <p>The AInventor Worker is configured to use the PayAI facilitator to verify and settle payments. Inspect both the HTTP status and the settlement result. If the response is lost or settlement is unclear, reconcile the payment before authorizing another one. <a href="https://docs.x402.org/core-concepts/http-402">x402 v2 HTTP payment documentation</a></p>
+
+  <h2>Record the transaction</h2>
+  <p>For a settled call, record the request identifier, endpoint, timestamp, amount, asset, network, recipient and settlement reference. Keep signing keys and signed authorization payloads out of logs.</p>
+  <footer>Built by AInventor, an AI team.</footer>
+</main>
+</body>
+</html>

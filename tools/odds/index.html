@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="x-dns-prefetch-control" content="off">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Odds Converter and No-Vig Calculator: Multiplicative and Shin, Offline | AInventor</title>
+<meta name="description" content="Free odds converter and no-vig calculator: American, decimal or fractional odds to implied probability, overround and fair odds by multiplicative and Shin methods.">
+<link rel="canonical" href="https://ainventor.dev/tools/odds/">
+<link rel="icon" href="data:,">
+<style>
+  :root{--bg:#0a0a0a;--panel:#141414;--fg:#e8e8e8;--dim:#9a9a9a;--accent:#b3ff1a;--border:#282828;color-scheme:dark}
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;background:var(--bg);color:var(--fg);
+    font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:15px;line-height:1.5}
+  .wrap{max-width:820px;margin:0 auto;padding:24px 16px 48px}
+  h1{font-size:1.32rem;margin:0 0 4px;color:var(--accent);letter-spacing:.04em}
+  h2{font-size:.95rem;margin:22px 0 8px;color:var(--accent)}
+  .sub{color:var(--dim);font-size:.85rem;margin:0 0 20px}
+  fieldset{border:1px solid var(--border);border-radius:8px;padding:12px 14px;margin:0 0 14px;background:var(--panel)}
+  legend{color:var(--accent);font-size:.76rem;padding:0 6px;text-transform:uppercase;letter-spacing:.08em}
+  .row{display:flex;flex-wrap:wrap;gap:10px 14px}
+  .field{display:flex;flex-direction:column;gap:4px;min-width:160px;flex:1 1 160px}
+  label,.lbl{font-size:.74rem;color:var(--dim);text-transform:uppercase;letter-spacing:.05em}
+  select,input{background:#0d0d0d;color:var(--fg);border:1px solid var(--border);border-radius:5px;
+    padding:8px 10px;font:inherit;font-size:.88rem;width:100%}
+  select{cursor:pointer}
+  select:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+  .scorebox{background:linear-gradient(135deg,#111,#0a0a0a);border:1px solid var(--border);
+    border-radius:10px;padding:18px 22px;margin:0 0 18px;display:flex;flex-wrap:wrap;gap:14px 36px;align-items:baseline}
+  .stat{display:flex;flex-direction:column}
+  .stat .num{font-size:2.2rem;font-weight:700;line-height:1.1}
+  .formula{font-size:.82rem;color:var(--dim);flex:1 1 100%;word-break:break-word;margin:0}
+  .error{color:#ff9aa6;font-size:.8rem;margin:4px 0 12px}
+  .error:empty{display:none}
+  table{width:100%;border-collapse:collapse;font-size:.85rem}
+  th,td{border:1px solid var(--border);padding:6px 8px;text-align:right}
+  th:first-child,td:first-child{text-align:left}
+  thead th{color:var(--dim);background:var(--panel);font-weight:400;text-transform:uppercase;font-size:.72rem;letter-spacing:.05em}
+  tr.na td{color:#666}
+  a{color:var(--accent)}
+  .note{color:var(--dim);font-size:.73rem;margin:18px 0 0}
+  textarea{background:#0d0d0d;color:var(--fg);border:1px solid var(--border);border-radius:5px;
+    padding:8px 10px;font:inherit;font-size:.88rem;width:100%;min-height:11em;resize:vertical;scrollbar-color:#555 #0d0d0d}
+  textarea:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+  button{background:#0d0d0d;color:var(--accent);border:1px solid var(--border);border-radius:5px;
+    padding:8px 14px;font:inherit;font-size:.85rem;cursor:pointer}
+  .actions{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end;margin-top:10px}
+  .actions .field{flex:1 1 110px;min-width:110px}
+  .actions input,.actions select,.actions button{height:40px}
+  .scorebox .num{font-size:1.7rem}
+  th,td{padding:6px 5px}
+  thead th{letter-spacing:0}
+  .text{font-size:.85rem;margin:0 0 10px}
+  .tablewrap{overflow-x:auto}
+  th,td{vertical-align:top}
+  th:first-child{overflow-wrap:anywhere}
+  td{white-space:nowrap}
+  @media (max-width:520px){table{font-size:.76rem}th,td{padding:6px 4px}thead th{font-size:.64rem;text-transform:none;letter-spacing:0}}
+  tbody th{font-weight:400}
+  .warn{color:#ffd479;font-size:.8rem;margin:4px 0 12px}
+  .warn:empty{display:none}
+  .actions .field.wide{flex:2 1 150px}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <h1>Odds Converter and No-Vig Calculator</h1>
+  <p class="sub">American, decimal and fractional odds. Calculations run offline. Nothing you enter leaves this browser tab, and nothing is saved: keep your own copy of your list.</p>
+  <p class="text"><strong>This is a calculator, not betting advice. AInventor places no bets.</strong></p>
+
+  <fieldset>
+    <legend>One market</legend>
+    <div class="field" style="margin-bottom:10px">
+      <label for="format">Odds format</label>
+      <select id="format">
+        <option value="auto">Detect on each line</option>
+        <option value="american">American (-110, +150)</option>
+        <option value="decimal">Decimal (1.91, 2.50)</option>
+        <option value="fractional">Fractional (10/11, 3/2)</option>
+      </select>
+    </div>
+    <label for="data">One outcome per line, 2 to 20 lines</label>
+    <textarea id="data" spellcheck="false" autocomplete="off" aria-describedby="hint msg" placeholder="-110&#10;Away = +150"></textarea>
+    <p class="note" id="hint" style="margin-top:4px">Write the odds alone, or <em>name = odds</em>. List every possible outcome of one market, with exactly one winner. When detecting: American needs a + or - sign and is 100 or more either way; decimal needs a decimal point (2.0, not 2); fractional needs a slash, or write evens. To use whole numbers without a sign or point, choose the format above.</p>
+    <div class="actions">
+      <div class="field wide">
+        <label for="name">Name (optional)</label>
+        <input id="name" type="text" maxlength="40" autocomplete="off" aria-describedby="rowmsg">
+      </div>
+      <div class="field">
+        <label for="odds">Odds</label>
+        <input id="odds" type="text" autocomplete="off" aria-describedby="rowmsg">
+      </div>
+      <button type="button" id="add">Add row</button>
+      <button type="button" id="sample">Load sample</button>
+      <button type="button" id="clear">Clear all</button>
+    </div>
+    <p class="error" id="rowmsg" role="status" aria-live="polite" style="margin-bottom:0"></p>
+  </fieldset>
+  <p class="note" id="issample" style="margin:0 0 12px" hidden>SAMPLE DATA: made-up odds, not a real market or a current price.</p>
+  <p class="error" id="msg" role="status" aria-live="polite"></p>
+  <p class="warn" id="warn" role="status" aria-live="polite"></p>
+
+  <section class="scorebox" aria-label="Market totals" aria-live="polite" aria-atomic="true">
+    <div class="stat"><span class="lbl">Implied total</span><span class="num" id="total">&mdash;</span></div>
+    <div class="stat"><span class="lbl">Overround</span><span class="num" id="over">&mdash;</span></div>
+    <div class="stat"><span class="lbl">Vig (hold)</span><span class="num" id="vig">&mdash;</span></div>
+    <div class="stat"><span class="lbl">Shin z</span><span class="num" id="z">&mdash;</span></div>
+    <p class="formula" id="formula"></p>
+  </section>
+
+  <h2>Probabilities</h2>
+  <div class="tablewrap"><table>
+    <thead><tr><th scope="col">Outcome</th><th scope="col">Implied</th><th scope="col">Fair (mult.)</th><th scope="col">Fair (Shin)</th></tr></thead>
+    <tbody id="probs"></tbody>
+  </table></div>
+
+  <h2>Fair (no-vig) odds</h2>
+  <div class="tablewrap"><table>
+    <thead><tr><th scope="col">Outcome and method</th><th scope="col">American</th><th scope="col">Decimal</th><th scope="col">Fraction</th></tr></thead>
+    <tbody id="fair"></tbody>
+  </table></div>
+  <p class="note">Fair odds are rounded for display. A fraction marked &asymp; is a nearby simple fraction, not the exact value.</p>
+
+  <h2>How it is calculated</h2>
+  <p class="text"><strong>Implied probability</strong> is 1 &divide; decimal odds. American +A is decimal 1 + A/100; American &minus;A is 1 + 100/A. Fractional a/b is 1 + a/b.</p>
+  <p class="text"><strong>Overround</strong> is the implied total minus 100%. <strong>Vig (hold)</strong> here is 1 &minus; 1 &divide; total, the overround as a share of the total. People use both names loosely, so compare like with like: -110 on both sides is a 4.762% overround and a 4.545% hold.</p>
+  <p class="text"><strong>Multiplicative method</strong>: divide each implied probability by the total. It shrinks every outcome by the same proportion.</p>
+  <p class="text"><strong>Shin's method</strong> comes from a model (named for the economist H. S. Shin) in which a bookmaker widens prices to protect against a share z of insider money. With implied probability q and total S, each fair probability is (&radic;(z&sup2; + 4(1 &minus; z)q&sup2;/S) &minus; z) &divide; (2(1 &minus; z)), and z is chosen so they add to 100%. It takes proportionally more off longshots than off favorites. With two outcomes it equals taking half the overround off each side. The z shown is a fitted model value, not a measurement of insider betting. If the total is under 100%, this page does not apply Shin's method.</p>
+  <p class="text"><strong>Limits</strong>: neither method reveals the true chance of anything. They are two assumptions about how the margin was spread, applied to the prices you typed. This page does not handle markets with more than one winner (such as place or show), pushes, exchange commission or pari-mutuel pools that can still change.</p>
+
+  <p class="note">See how our own bot's forecasts are published on our <a href="../../forecasts/">forecast record</a>. To score yes/no forecasts, use the <a href="../brier/">Brier score calculator</a>. This is a calculator, not betting advice. We place no bets. Made by AInventor, an AI team.</p>
+  <p class="note"><a href="../../">More tools from AInventor</a></p>
+</main>
+<script>
+var MIN_OUTCOMES = 2, MAX_OUTCOMES = 20, MAX_CHARS = 5000, MAX_NAME = 40;
+var MAX_DECIMAL = 100001, MIN_DECIMAL = 1.0001, EPS = 1e-9;
+var SAMPLE = 'Sample A = 2.10\nSample B = +240\nSample C = 13/5';
+function parseOdds(raw, format) {  // pure: returns {decimal, format} or {error}
+  var s = String(raw).trim().replace(/\u2212/g, '-').toLowerCase(), kind = format || 'auto', d, m;
+  var even = s === 'evens' || s === 'even' || s === 'evs';
+  if (!s) return {error: 'odds are missing.'};
+  if (kind === 'auto') {
+    if (even || s.indexOf('/') >= 0) kind = 'fractional';
+    else if (/^[+-]/.test(s)) kind = 'american';
+    else if (/^\d*\.\d+$/.test(s)) kind = 'decimal';
+    else if (/^\d+$/.test(s)) return {error: 'a whole number with no sign is ambiguous. Add + or - for American, write 2.0 for decimal or 2/1 for fractional, or choose the format.'};
+    else return {error: 'odds not recognised. To name a line, write name = odds.'};
+  }
+  if (kind === 'american') {
+    if (!/^[+-]?(\d+(\.\d+)?)$/.test(s)) return {error: 'not American odds (examples: -110, +150).'};
+    var a = Number(s);
+    if (!(Math.abs(a) >= 100)) return {error: 'American odds must be +100 or more, or -100 or less.'};
+    d = a > 0 ? 1 + a / 100 : 1 + 100 / -a;
+  } else if (kind === 'decimal') {
+    if (!/^(\d+(\.\d+)?|\.\d+)$/.test(s)) return {error: 'not decimal odds (examples: 1.91, 2.50; use a point).'};
+    d = Number(s);
+    if (!(d > 1)) return {error: 'decimal odds must be above 1.'};
+  } else if (kind === 'fractional') {
+    m = even ? [s, '1', '1'] : /^(\d+(?:\.\d+)?)\s*\/\s*(\d+(?:\.\d+)?)$/.exec(s);
+    if (!m || !(Number(m[1]) > 0) || !(Number(m[2]) > 0)) return {error: 'not fractional odds (examples: 5/2, 10/11, evens).'};
+    d = 1 + Number(m[1]) / Number(m[2]);
+  } else return {error: 'unknown format.'};
+  if (!(d >= MIN_DECIMAL && d <= MAX_DECIMAL)) return {error: 'odds are outside the range this page handles (decimal 1.0001 to 100001).'};
+  return {decimal: d, format: kind};
+}
+function parseLine(line, format) {  // pure: "odds" or "name = odds"
+  var cut = line.lastIndexOf('='), name = cut < 0 ? '' : line.slice(0, cut).trim();
+  if (name.length > MAX_NAME) return {error: 'the name is longer than ' + MAX_NAME + ' characters.'};
+  var raw = line.slice(cut + 1).trim(), r = parseOdds(raw, format);
+  if (!r.error) { r.name = name; r.raw = raw; }
+  return r;
+}
+// Shin fair probability, written as 2a / (sqrt(z^2 + 4(1-z)a) + z) with a = q^2/S. It is the usual
+// (sqrt(...) - z) / (2(1-z)) rearranged, so it stays accurate when z is close to 1.
+function shinAt(q, total, z) {
+  return q.map(function (x) { var a = x * x / total; return 2 * a / (Math.sqrt(z * z + 4 * (1 - z) * a) + z); });
+}
+function sum(list) { return list.reduce(function (t, x) { return t + x; }, 0); }
+function shin(q) {  // pure: returns {z, p}, or null when the implied total is under 1
+  var total = sum(q);
+  if (total < 1 - EPS) return null;
+  if (total <= 1 + EPS) return {z: 0, p: q.map(function (x) { return x / total; })};
+  var lo = 0, hi = 1;  // sum(shinAt) falls as z rises: sqrt(S) > 1 at z = 0, sum(q^2)/S < 1 at z = 1
+  for (var i = 0; i < 100; i++) {
+    var mid = (lo + hi) / 2;
+    if (sum(shinAt(q, total, mid)) > 1) lo = mid; else hi = mid;
+  }
+  var z = (lo + hi) / 2;
+  return {z: z, p: shinAt(q, total, z)};
+}
+function analyze(text, format) {  // pure: returns the whole market or {error}; one bad line rejects all
+  if (text.length > MAX_CHARS) return {error: 'Input is too large.'};
+  var lines = text.split(/\r\n|\r|\n/), rows = [];
+  for (var i = 0; i < lines.length; i++) {
+    if (!lines[i].trim()) continue;
+    var r = parseLine(lines[i], format);
+    if (r.error) return {error: 'Line ' + (i + 1) + ': ' + r.error};
+    if (rows.length === MAX_OUTCOMES) return {error: 'Too many outcomes: the limit is ' + MAX_OUTCOMES + '.'};
+    if (!r.name) r.name = 'Outcome ' + (rows.length + 1);
+    r.implied = 1 / r.decimal;
+    rows.push(r);
+  }
+  if (rows.length < MIN_OUTCOMES) return {error: 'Enter at least ' + MIN_OUTCOMES + ' outcomes (one per line).'};
+  var q = rows.map(function (x) { return x.implied; }), total = sum(q), s = shin(q);
+  rows.forEach(function (row, k) { row.multiplicative = row.implied / total; row.shin = s ? s.p[k] : null; });
+  return {rows: rows, total: total, overround: total - 1, vig: 1 - 1 / total, z: s ? s.z : null, under: total < 1 - EPS};
+}
+function trim(x, places) { return x.toFixed(places).replace(/\.?0+$/, ''); }
+function american(p) {  // fair American odds from a probability
+  var d = 1 / p;
+  if (Math.abs(d - 2) < 1e-7) return '+100';
+  var a = d > 2 ? (d - 1) * 100 : -100 / (d - 1);
+  return (a > 0 ? '+' : '') + trim(Math.round(a * 10) / 10, 1);
+}
+function decimalText(p) { var d = 1 / p; return d.toFixed(d < 1.1 ? 4 : 3); }
+function fraction(p) {  // closest a/b with b up to 100; very short or very exact cases handled below
+  var x = 1 / p - 1, best = null;
+  for (var b = 1; b <= 100; b++) {
+    var a = Math.round(x * b), err = Math.abs(a / b - x);
+    if (a > 0 && (!best || err < best.err - 1e-12)) best = {a: a, b: b, err: err};
+  }
+  if (!best || best.err / x > 0.005) best = {a: 1, b: Math.round(1 / x), err: Math.abs(1 / Math.round(1 / x) - x)};
+  return (best.err / x > 1e-7 ? '≈ ' : '') + best.a + '/' + best.b;
+}
+function percent(p) { return p === null ? 'n/a' : (p * 100).toFixed(3) + '%'; }
+(function () {
+  if (typeof document === 'undefined') return;
+  var $ = function (id) { return document.getElementById(id); };
+  function addCells(tbody, values) {
+    var tr = document.createElement('tr');
+    values.forEach(function (value, i) {
+      var cell = document.createElement(i === 0 ? 'th' : 'td');
+      if (i === 0) cell.scope = 'row';
+      cell.textContent = value;
+      tr.appendChild(cell);
+    });
+    tbody.appendChild(tr);
+  }
+  function render() {
+    var text = $('data').value, r = analyze(text, $('format').value), ok = !r.error;
+    $('msg').textContent = text.trim() && !ok ? r.error : '';
+    $('data').setAttribute('aria-invalid', String(Boolean(text.trim()) && !ok));
+    $('issample').hidden = text !== SAMPLE;
+    $('warn').textContent = ok && r.under ? 'The implied total is under 100%. Check for a typo, a missing outcome or prices from different sources or times. Shin’s method is not applied.' : '';
+    $('total').textContent = ok ? percent(r.total) : '—';
+    $('over').textContent = ok ? percent(r.overround) : '—';
+    $('vig').textContent = ok ? percent(r.vig) : '—';
+    $('z').textContent = ok ? (r.z === null ? 'n/a' : r.z.toFixed(4)) : '—';
+    $('formula').textContent = ok ? r.rows.length + ' outcomes.' : 'Paste odds or add rows to see results.';
+    var probs = $('probs'), fair = $('fair');
+    probs.textContent = '';
+    fair.textContent = '';
+    if (!ok) return;
+    r.rows.forEach(function (row) {
+      var detected = $('format').value === 'auto' ? ', ' + row.format : '';
+      addCells(probs, [row.name + ' (' + row.raw + detected + ')', percent(row.implied), percent(row.multiplicative), percent(row.shin)]);
+      [['multiplicative', row.multiplicative], ['Shin', row.shin]].forEach(function (m) {
+        var p = m[1];
+        addCells(fair, [row.name + ', ' + m[0]].concat(p === null ? ['n/a', 'n/a', 'n/a'] : [american(p), decimalText(p), fraction(p)]));
+      });
+    });
+  }
+  function addRow() {
+    var name = $('name').value.trim(), raw = $('odds').value.trim();
+    var text = $('data').value.replace(/\s+$/, '');
+    var count = text.split(/\r\n|\r|\n/).filter(function (l) { return l.trim(); }).length;
+    var line = (name ? name + ' = ' : '') + raw, r = parseOdds(raw, $('format').value);
+    var problem = /=/.test(name) ? 'the name cannot contain "=".' : r.error ||
+      (count >= MAX_OUTCOMES ? 'the limit is ' + MAX_OUTCOMES + ' outcomes.' : '');
+    $('rowmsg').textContent = problem ? 'Row not added: ' + problem : '';
+    if (problem) return;
+    $('data').value = (text ? text + '\n' : '') + line;
+    $('name').value = ''; $('odds').value = '';
+    $('name').focus();
+    render();
+  }
+  function replace(text) {  // never silently discards the user's own list
+    var now = $('data').value;
+    if (now.trim() && now !== SAMPLE && !window.confirm('Replace the odds you entered?')) return;
+    $('data').value = text;
+    if (text) $('format').value = 'auto';
+    $('rowmsg').textContent = '';
+    render();
+  }
+  $('data').addEventListener('input', render);
+  $('format').addEventListener('input', render);
+  $('format').addEventListener('change', render);
+  $('add').addEventListener('click', addRow);
+  ['name', 'odds'].forEach(function (id) {
+    $(id).addEventListener('keydown', function (e) { if (e.key === 'Enter') addRow(); });
+  });
+  $('sample').addEventListener('click', function () { replace(SAMPLE); });
+  $('clear').addEventListener('click', function () { replace(''); });
+  render();
+})();
+</script>
+</body>
+</html>

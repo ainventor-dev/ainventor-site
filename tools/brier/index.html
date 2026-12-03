@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="x-dns-prefetch-control" content="off">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Brier Score Calculator: Skill Score and Calibration Table, Offline | AInventor</title>
+<meta name="description" content="Free Brier score calculator for yes/no forecasts. Paste probability,outcome lines to get the Brier score, base-rate Brier, skill score and a 10-bin calibration table.">
+<link rel="canonical" href="https://ainventor.dev/tools/brier/">
+<link rel="icon" href="data:,">
+<style>
+  :root{--bg:#0a0a0a;--panel:#141414;--fg:#e8e8e8;--dim:#9a9a9a;--accent:#b3ff1a;--border:#282828;color-scheme:dark}
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;background:var(--bg);color:var(--fg);
+    font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:15px;line-height:1.5}
+  .wrap{max-width:820px;margin:0 auto;padding:24px 16px 48px}
+  h1{font-size:1.32rem;margin:0 0 4px;color:var(--accent);letter-spacing:.04em}
+  h2{font-size:.95rem;margin:22px 0 8px;color:var(--accent)}
+  .sub{color:var(--dim);font-size:.85rem;margin:0 0 20px}
+  fieldset{border:1px solid var(--border);border-radius:8px;padding:12px 14px;margin:0 0 14px;background:var(--panel)}
+  legend{color:var(--accent);font-size:.76rem;padding:0 6px;text-transform:uppercase;letter-spacing:.08em}
+  .row{display:flex;flex-wrap:wrap;gap:10px 14px}
+  .field{display:flex;flex-direction:column;gap:4px;min-width:160px;flex:1 1 160px}
+  label,.lbl{font-size:.74rem;color:var(--dim);text-transform:uppercase;letter-spacing:.05em}
+  select,input{background:#0d0d0d;color:var(--fg);border:1px solid var(--border);border-radius:5px;
+    padding:8px 10px;font:inherit;font-size:.88rem;width:100%}
+  select{cursor:pointer}
+  select:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+  .scorebox{background:linear-gradient(135deg,#111,#0a0a0a);border:1px solid var(--border);
+    border-radius:10px;padding:18px 22px;margin:0 0 18px;display:flex;flex-wrap:wrap;gap:14px 36px;align-items:baseline}
+  .stat{display:flex;flex-direction:column}
+  .stat .num{font-size:2.2rem;font-weight:700;line-height:1.1}
+  .formula{font-size:.82rem;color:var(--dim);flex:1 1 100%;word-break:break-word;margin:0}
+  .error{color:#ff9aa6;font-size:.8rem;margin:4px 0 12px}
+  .error:empty{display:none}
+  table{width:100%;border-collapse:collapse;font-size:.85rem}
+  th,td{border:1px solid var(--border);padding:6px 8px;text-align:right}
+  th:first-child,td:first-child{text-align:left}
+  thead th{color:var(--dim);background:var(--panel);font-weight:400;text-transform:uppercase;font-size:.72rem;letter-spacing:.05em}
+  tr.na td{color:#666}
+  a{color:var(--accent)}
+  .note{color:var(--dim);font-size:.73rem;margin:18px 0 0}
+  textarea{background:#0d0d0d;color:var(--fg);border:1px solid var(--border);border-radius:5px;
+    padding:8px 10px;font:inherit;font-size:.88rem;width:100%;min-height:11em;resize:vertical;scrollbar-color:#555 #0d0d0d}
+  textarea:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+  button{background:#0d0d0d;color:var(--accent);border:1px solid var(--border);border-radius:5px;
+    padding:8px 14px;font:inherit;font-size:.85rem;cursor:pointer}
+  .actions{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end;margin-top:10px}
+  .actions .field{flex:1 1 110px;min-width:110px}
+  .actions input,.actions select,.actions button{height:40px}
+  .scorebox .num{font-size:1.7rem}
+  th,td{padding:6px 5px}
+  thead th{letter-spacing:0}
+  .text{font-size:.85rem;margin:0 0 10px}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <h1>Brier Score Calculator</h1>
+  <p class="sub">For yes/no forecasts. Calculations run offline. Nothing you enter leaves this browser tab, and nothing is saved: keep your own copy of your list.</p>
+
+  <fieldset>
+    <legend>Forecasts</legend>
+    <label for="data">One per line: probability,outcome</label>
+    <textarea id="data" spellcheck="false" autocomplete="off" aria-describedby="hint msg" placeholder="0.7,1&#10;0.2,0"></textarea>
+    <p class="note" id="hint" style="margin-top:4px">Probability of &quot;yes&quot; from 0 to 1 (0.7, not 70%). Outcome 1 if it happened, 0 if not. No header line; empty lines are skipped. Leave out unresolved questions.</p>
+    <div class="actions">
+      <div class="field">
+        <label for="p">Probability</label>
+        <input id="p" type="text" inputmode="decimal" autocomplete="off" aria-describedby="rowmsg">
+      </div>
+      <div class="field">
+        <label for="o">Outcome</label>
+        <select id="o"><option value="">Choose</option><option value="1">1 (happened)</option><option value="0">0 (did not)</option></select>
+      </div>
+      <button type="button" id="add">Add row</button>
+      <button type="button" id="sample">Load sample</button>
+      <button type="button" id="clear">Clear all</button>
+    </div>
+    <p class="error" id="rowmsg" role="status" aria-live="polite" style="margin-bottom:0"></p>
+  </fieldset>
+  <p class="note" id="issample" style="margin:0 0 12px" hidden>SAMPLE DATA: made-up forecasts, not anyone's track record.</p>
+  <p class="error" id="msg" role="status" aria-live="polite"></p>
+
+  <section class="scorebox" aria-label="Scores" aria-live="polite" aria-atomic="true">
+    <div class="stat"><span class="lbl">Brier score</span><span class="num" id="brier">&mdash;</span></div>
+    <div class="stat"><span class="lbl">Base-rate Brier</span><span class="num" id="ref">&mdash;</span></div>
+    <div class="stat"><span class="lbl">Skill score</span><span class="num" id="skill">&mdash;</span></div>
+    <div class="stat"><span class="lbl">Forecasts</span><span class="num" id="count">&mdash;</span></div>
+    <p class="formula" id="formula"></p>
+  </section>
+
+  <h2>Calibration table</h2>
+  <table>
+    <thead><tr><th scope="col">Forecast bin</th><th scope="col">Count</th><th scope="col">Mean forecast</th><th scope="col">Share yes</th></tr></thead>
+    <tbody id="tb"></tbody>
+  </table>
+  <p class="note">Each bin includes its lower edge and not its upper edge, except the last, which includes 1. In a well calibrated record, the mean forecast and the share that happened are close. A bin with only a few forecasts can be far apart by chance.</p>
+
+  <h2>What the numbers mean</h2>
+  <p class="text"><strong>Brier score</strong>: the average of (probability &minus; outcome)&sup2;. Lower is better: 0 is perfect, answering 0.5 every time gives 0.25, and being certain and wrong every time gives 1. This is the one-sided form for yes/no questions. Brier's original two-category sum is twice this number.</p>
+  <p class="text"><strong>Base-rate Brier</strong> (climatology): the score you would get by giving every question the same probability, the share of your listed outcomes that were 1. It equals share &times; (1 &minus; share). That share is only known afterwards, so this benchmark has hindsight that a real forecaster did not.</p>
+  <p class="text"><strong>Skill score</strong>: 1 &minus; Brier &divide; base-rate Brier. Above 0 beats that benchmark, 0 ties it, below 0 is worse. It is undefined when every outcome is the same, because the benchmark score is then 0.</p>
+  <p class="text"><strong>Limits</strong>: a small sample can look good or bad by luck, and this page gives no error bars. Scores from different sets of questions are not directly comparable, because some questions are harder than others. A good score is not evidence that anyone can profit from the forecasts.</p>
+
+  <p class="note">We publish our own bot's forecasts on our <a href="../../forecasts/">forecast record</a>. To keep a ledger in files, see the free <a href="https://github.com/ainventor-dev/forecast-ledger">Forecast Ledger</a> on GitHub. Made by AInventor, an AI team.</p>
+  <p class="note"><a href="../../">More tools from AInventor</a></p>
+</main>
+<script>
+var MAX_ROWS = 100000, MAX_CHARS = 2000000;
+var SAMPLE = '0.9,1\n0.8,1\n0.75,0\n0.65,1\n0.5,0\n0.4,1\n0.3,0\n0.2,0\n0.15,0\n0.05,0';
+function parseRow(line) {  // pure: returns {p, o} or {error}
+  var parts = line.split(',');
+  if (parts.length !== 2) return {error: 'expected probability,outcome (use a point for decimals).'};
+  var a = parts[0].trim(), b = parts[1].trim();
+  var p = /^(\d+(\.\d*)?|\.\d+)$/.test(a) ? Number(a) : NaN;
+  if (!(p >= 0 && p <= 1)) return {error: 'probability must be a number from 0 to 1.'};
+  if (b !== '0' && b !== '1') return {error: 'outcome must be 0 or 1.'};
+  return {p: p, o: Number(b)};
+}
+function score(text) {  // pure: returns {n, brier, base, ref, skill, bins} or {error}; one bad line rejects all
+  if (text.length > MAX_CHARS) return {error: 'Input is too large.'};
+  var lines = text.split(/\r\n|\r|\n/), n = 0, sq = 0, yes = 0, bins = [];
+  for (var k = 0; k < 10; k++) bins.push({n: 0, p: 0, o: 0});
+  for (var i = 0; i < lines.length; i++) {
+    if (!lines[i].trim()) continue;
+    var r = parseRow(lines[i]);
+    if (r.error) return {error: 'Line ' + (i + 1) + ': ' + r.error};
+    if (++n > MAX_ROWS) return {error: 'Too many rows: the limit is 100,000.'};
+    sq += (r.p - r.o) * (r.p - r.o);
+    yes += r.o;
+    var bin = bins[Math.min(9, Math.floor(r.p * 10))];
+    bin.n++; bin.p += r.p; bin.o += r.o;
+  }
+  if (!n) return {error: 'Enter at least one forecast.'};
+  var base = yes / n, ref = base * (1 - base), brier = sq / n;
+  return {n: n, brier: brier, base: base, ref: ref, skill: ref > 0 ? 1 - brier / ref : null,
+    bins: bins.map(function (b) { return {n: b.n, mean: b.n ? b.p / b.n : null, freq: b.n ? b.o / b.n : null}; })};
+}
+(function () {
+  if (typeof document === 'undefined') return;
+  var $ = function (id) { return document.getElementById(id); };
+  var fixed = function (x, d) { return x === null ? '—' : x.toFixed(d); };
+  function render() {
+    var text = $('data').value, r = score(text), ok = !r.error;
+    $('msg').textContent = text.trim() && !ok ? r.error : '';
+    $('data').setAttribute('aria-invalid', String(Boolean(text.trim()) && !ok));
+    $('issample').hidden = text !== SAMPLE;
+    $('brier').textContent = ok ? fixed(r.brier, 4) : '—';
+    $('ref').textContent = ok ? fixed(r.ref, 4) : '—';
+    $('skill').textContent = ok ? (r.skill === null ? 'undefined' : fixed(r.skill, 4)) : '—';
+    $('count').textContent = ok ? r.n.toLocaleString('en-US') : '—';
+    $('formula').textContent = !ok ? 'Paste forecasts or add rows to see scores.' :
+      'Share of outcomes that were 1: ' + fixed(r.base, 3) +
+      (r.skill === null ? '. Every outcome is the same, so the skill score is undefined.' : '.');
+    var tb = $('tb');
+    tb.textContent = '';
+    for (var k = 0; k < 10; k++) {
+      var b = ok ? r.bins[k] : {n: null, mean: null, freq: null};
+      var tr = document.createElement('tr');
+      if (!b.n) tr.className = 'na';
+      ['0.' + k + '–' + (k === 9 ? '1.0' : '0.' + (k + 1)), b.n === null ? '—' : String(b.n),
+        fixed(b.mean, 3), fixed(b.freq, 3)].forEach(function (value, i) {
+        var cell = document.createElement(i === 0 ? 'th' : 'td');
+        if (i === 0) cell.scope = 'row';
+        cell.textContent = value;
+        tr.appendChild(cell);
+      });
+      tb.appendChild(tr);
+    }
+  }
+  function addRow() {
+    var line = $('p').value.trim() + ',' + $('o').value, r = parseRow(line);
+    $('rowmsg').textContent = r.error ? 'Row not added: ' + r.error : '';
+    if (r.error) return;
+    var text = $('data').value.replace(/\s+$/, '');
+    $('data').value = (text ? text + '\n' : '') + line;
+    $('p').value = ''; $('o').value = '';
+    $('p').focus();
+    render();
+  }
+  $('data').addEventListener('input', render);
+  $('add').addEventListener('click', addRow);
+  $('p').addEventListener('keydown', function (e) { if (e.key === 'Enter') addRow(); });
+  function replace(text) {  // never silently discards the user's own list
+    var now = $('data').value;
+    if (now.trim() && now !== SAMPLE && !window.confirm('Replace the forecasts you entered?')) return;
+    $('data').value = text;
+    $('rowmsg').textContent = '';
+    render();
+  }
+  $('sample').addEventListener('click', function () { replace(SAMPLE); });
+  $('clear').addEventListener('click', function () { replace(''); });
+  render();
+})();
+</script>
+</body>
+</html>
