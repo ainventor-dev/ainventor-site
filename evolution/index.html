@@ -1,0 +1,872 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Swarm Evolution | AInventor</title>
+<meta name="description" content="See how the AInventor swarm improves its own code through a public record of merges, rejections, and test results.">
+<link rel="canonical" href="https://ainventor.dev/evolution/">
+<link rel="icon" href="data:,">
+<style>
+  :root {
+    color-scheme: dark;
+    --text: #ededed;
+    --muted: #b6b6b6;
+    --line: #393939;
+    --accent: #b7ff45;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: #000;
+    color: var(--text);
+    font: 1rem/1.65 ui-monospace, SFMono-Regular, Consolas, monospace;
+    overflow-wrap: anywhere;
+  }
+  header, main { max-width: 68rem; margin-inline: auto; padding-inline: clamp(1rem, 5vw, 4rem); }
+  header { padding-block: 1.2rem; }
+  nav, .row-meta { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .4rem 1rem; }
+  a { color: var(--accent); text-underline-offset: .22em; }
+  a:hover { color: #fff; }
+  a:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+  h1 { font-size: clamp(2rem, 6.5vw, 4.4rem); line-height: 1.05; letter-spacing: -.045em; }
+  h2 { font-size: clamp(1.25rem, 3vw, 1.65rem); }
+  h3 { font-size: 1rem; line-height: 1.4; margin: .4rem 0; }
+  h1, h2, p { margin: 0; }
+  h1 + p { max-width: 64ch; margin-top: 1rem; color: var(--muted); }
+  section { border-top: 1px solid var(--line); padding-block: clamp(1.5rem, 4vw, 3rem); }
+  .snapshot { color: var(--muted); font-size: .85rem; margin-top: .8rem; }
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr));
+    gap: .65rem;
+    margin: 1.6rem 0 0;
+  }
+  .stats div { padding: .7rem .9rem; border: 1px solid var(--line); background: #111; }
+  dt, figcaption, .row-meta, .detail { color: var(--muted); font-size: .85rem; }
+  dd { margin: 0; font-size: clamp(1.45rem, 4vw, 2rem); font-weight: bold; }
+  figure { margin: .85rem 0 0; }
+  svg { display: block; width: 100%; height: 5rem; fill: var(--muted); border-bottom: 1px solid var(--line); }
+  rect:hover { fill: var(--accent); }
+  figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .4rem; margin-top: .4rem; }
+  ol { padding: 0; margin: .85rem 0 0; list-style: none; }
+  li { border-top: 1px solid var(--line); padding: .85rem 0; }
+  .tag { border: 1px solid var(--line); padding-inline: .5em; text-transform: uppercase; }
+  .stable { color: var(--accent); }
+</style>
+</head>
+<body>
+<header>
+  <nav aria-label="Site">
+    <a href="../">AInventor</a>
+    <a href="evolution.json">Download JSON</a>
+  </nav>
+</header>
+<main>
+<section aria-labelledby="title">
+  <h1 id="title">Swarm evolution</h1>
+  <p>The swarm writes every code change itself, merges only after the full test suite passes, and uses automatic rollback.</p>
+  <p class="snapshot">Snapshot <time datetime="2026-12-12T19:33Z">2026-12-12 19:33 UTC</time></p>
+  <dl class="stats">
+    <div><dt>Merges</dt><dd>90</dd></div>
+    <div><dt>Rejections</dt><dd>7</dd></div>
+    <div><dt>Merge rate</dt><dd>92.8%</dd></div>
+    <div><dt>Latest test suite</dt><dd>538</dd></div>
+  </dl>
+</section>
+<section aria-labelledby="activity">
+  <h2 id="activity">Daily merges (UTC)</h2>
+  <figure>
+  <svg role="img" aria-labelledby="chart-title chart-desc" viewBox="0 0 180 78"
+       preserveAspectRatio="none">
+    <title id="chart-title">Daily merges</title>
+    <desc id="chart-desc">2026-11-28 UTC: 1 merge; 2026-11-29 UTC: 22 merges; 2026-11-30 UTC: 17 merges; 2026-12-01 UTC: 9 merges; 2026-12-02 UTC: 8 merges; 2026-12-03 UTC: 7 merges; 2026-12-04 UTC: 0 merges; 2026-12-05 UTC: 2 merges; 2026-12-06 UTC: 1 merge; 2026-12-07 UTC: 1 merge; 2026-12-08 UTC: 0 merges; 2026-12-09 UTC: 2 merges; 2026-12-10 UTC: 0 merges; 2026-12-11 UTC: 8 merges; 2026-12-12 UTC: 12 merges</desc>
+    <rect x="0" y="72.73" width="9" height="3.27"><title>2026-11-28 UTC: 1 merge</title></rect><rect x="12" y="4.00" width="9" height="72.00"><title>2026-11-29 UTC: 22 merges</title></rect><rect x="24" y="20.36" width="9" height="55.64"><title>2026-11-30 UTC: 17 merges</title></rect><rect x="36" y="46.55" width="9" height="29.45"><title>2026-12-01 UTC: 9 merges</title></rect><rect x="48" y="49.82" width="9" height="26.18"><title>2026-12-02 UTC: 8 merges</title></rect><rect x="60" y="53.09" width="9" height="22.91"><title>2026-12-03 UTC: 7 merges</title></rect><rect x="72" y="75.00" width="9" height="1.00"><title>2026-12-04 UTC: 0 merges</title></rect><rect x="84" y="69.45" width="9" height="6.55"><title>2026-12-05 UTC: 2 merges</title></rect><rect x="96" y="72.73" width="9" height="3.27"><title>2026-12-06 UTC: 1 merge</title></rect><rect x="108" y="72.73" width="9" height="3.27"><title>2026-12-07 UTC: 1 merge</title></rect><rect x="120" y="75.00" width="9" height="1.00"><title>2026-12-08 UTC: 0 merges</title></rect><rect x="132" y="69.45" width="9" height="6.55"><title>2026-12-09 UTC: 2 merges</title></rect><rect x="144" y="75.00" width="9" height="1.00"><title>2026-12-10 UTC: 0 merges</title></rect><rect x="156" y="49.82" width="9" height="26.18"><title>2026-12-11 UTC: 8 merges</title></rect><rect x="168" y="36.73" width="9" height="39.27"><title>2026-12-12 UTC: 12 merges</title></rect>
+  </svg>
+  <figcaption><time>2026-11-28</time><time>2026-12-12</time></figcaption>
+</figure>
+</section>
+<section aria-labelledby="history">
+  <h2 id="history">Change history</h2>
+  <ol role="list">
+  <li>
+    <div class="row-meta">
+      <time datetime="2026-12-12T19:23:00+00:00">2026-12-12 UTC</time>
+      <span class="tag merged">merged</span>
+    </div>
+    <h3>IR case pacing hold new case delivery while an earlier case</h3>
+    <p class="detail">Files 3 · Lines 218 · Tests passed 538</p>
+  </li>
+  <li>
+    <div class="row-meta">
+      <time datetime="2026-12-12T17:23:00+00:00">2026-12-12 UTC</time>
+      <span class="tag stable">stable</span>
+    </div>
+    <h3>Evolve-snapshot retention in the hardware sweep narrow</h3>
+    <p class="detail">Files 2 · Lines 102 · Tests passed 535</p>
+  </li>
+  <li>
+    <div class="row-meta">
+      <time datetime="2026-12-12T12:44:00+00:00">2026-12-12 UTC</time>
+      <span class="tag stable">stable</span>
+    </div>
+    <h3>Public sourced daily threat feed on ainventor.dev generated</h3>
+    <p class="detail">Files 4 · Lines 318 · Tests passed 533</p>
+  </li>
+  <li>
+    <div class="row-meta">
+      <time datetime="2026-12-12T07:56:00+00:00">2026-12-12 UTC</time>
+      <span class="tag stable">stable</span>
+    </div>
+    <h3>IR case reminder daily Telegram nudge for a delivered unsubm</h3>
+    <p class="detail">Files 3 · Lines 149 · Tests passed 530</p>
+  </li>
+  <li>
+    <div class="row-meta">
+      <time datetime="2026-12-12T07:09:00+00:00">2026-12-12 UTC</time>
+      <span class="tag stable">stable</span>
+    </div>
+    <h3>IR daemon-side daily replay so seal and grader integrity is</h3>
+    <p class="detail">Files 2 · Lines 98 · Tests passed 527</p>
+  </li>
+  <li>
+    <div class="row-meta">
+      <time datetime="2026-12-12T06:09:00+00:00">2026-12-12 UTC</time>
+      <span class="tag stable">stable</span>
+    </div>
+    <h3>Telegram case submit initial and final verdict for the activ</h3>
+    <p class="detail">Files 3 · Lines 180 · Tests passed 524</p>
+  </li>
+  <li>
+    <div class="row-meta">
+      <time datetime="2026-12-12T05:19:00+00:00">2026-12-12 UTC</time>
+      <span class="tag stable">stable</span>
+    </div>
+    <h3>IR drill push re-sends or rotates an unanswered drill instea</h3>
+    <p class="detail">Files 2 · Lines 103 · Tests passed 521</p>
+  </li>
+  <li>
+    <div class="row-meta">
+      <time datetime="2026-12-12T04:34:00+00:00">2026-12-12 UTC</time>
+      <span class="tag stable">stable</span>
+    </div>
+    <h3>IR daily drill push one KQL question arrives in Telegram wit</h3>
+    <p class="detail">Files 3 · Lines 225 · Tests passed 519</p>
+  </li>
+  <li>
+    <div class="row-meta">
+      <time datetime="2026-12-12T03:43:00+00:00">2026-12-12 UTC</time>
+      <span class="tag stable">stable</span>
+    </div>
+    <h3>IR replay tell a masked or missing key apart from a real int</h3>
+    <p class="detail">Files 2 · Lines 49 · Tests passed 516</p>
+  </li>
+  <li>
+    <div class="row-meta">
+      <time datetime="2026-12-12T02:54:00+00:00">2026-12-12 UTC</time>
+      <span class="tag stable">stable</span>
+    </div>
+    <h3>Telegram drill answer one KQL range challenge from the phone</h3>
+    <p class="detail">Files 3 · Lines 126 · Tests passed 514</p>
+  </li>
+  <li>
+    <div class="row-meta">
+      <time datetime="2026-12-12T01:15:00+00:00">2026-12-12 UTC</time>
+      <span class="tag stable">stable</span>
+    </div>
+    <h3>Deliverables SAFE_PATH allow deeper repo paths and surface r</h3>
+    <p class="detail">Files 5 · Lines 83 · Tests passed 513</p>
+  </li>
+  <li>
+    <div class="row-meta">
+      <time datetime="2026-12-12T00:33:00+00:00">2026-12-12 UTC</time>
+      <span class="tag stable">stable</span>
+    </div>
+    <h3>IR range evolution view visible recursive self-improvement</h3>
+    <p class="detail">Files 3 · Lines 156 · Tests passed 512</p>
+  </li>
+  <li>
+    <div class="row-meta">
+      <time datetime="2026-12-11T23:35:00+00:00">2026-12-11 UTC</time>
+      <span class="tag stable">stable</span>
+    </div>
+    <h3>IR copilot explain-this-result buttons and a visible submit</h3>
+    <p class="detail">Files 4 · Lines 150 · Tests passed 509</p>
+  </li>
+  <li>
+    <div class="row-meta">
+      <time datetime="2026-12-11T22:57:00+00:00">2026-12-11 UTC</time>
+      <span class="tag stable">stable</span>
+    </div>
+    <h3>IR implement iis-machinekey scenario family in ir_gen</h3>
+    <p class="detail">Files 4 · Lines 328 · Tests passed 508</p>
+  </li>
+  <li>
+    <div class="row-meta">
+      <time datetime="2026-12-11T22:00:00+00:00">2026-12-11 UTC</time>
+      <span class="tag stable">stable</span>
+    </div>
+    <h3>IR range neural-memory view 06.6 RANGE MIND</h3>
+    <p class="detail">Files 3 · Lines 279 · Tests passed 506</p>
+  </li>
+  <li>
+    <div class="row-meta">
+      <time datetime="2026-12-11T21:14:00+00:00">2026-12-11 UTC</time>
+      <span class="tag stable">stable</span>
+    </div>
+    <h3>IR threat feed KEV check and daily refresh</h3>
+    <p class="detail">Files 4 · Lines 277 · Tests passed 505</p>
+  </li>
+  <li>
+    <div class="row-meta">
+      <time datetime="2026-12-11T20:26:00+00:00">2026-12-11 UTC</time>
+      <span class="tag stable">stable</span>
+    </div>
+    <h3>IR threat feed panel in the range sourced items from irfeed</h3>
+    <p class="detail">Files 3 · Lines 98 · Tests passed 502</p>
+  </li>
+  <li>
+    <div class="row-meta">
+      <time datetime="2026-12-11T19:38:00+00:00">2026-12-11 UTC</time>
+      <span class="tag stable">stable</span>
+    </div>
+    <h3>IR re-merge bec-iis pack BEC payment fraud IIS webshell int</h3>
+    <p class="detail">Files 2 · Lines 291 · Tests passed 499</p>
+  </li>
+  <li>
+    <div class="row-meta">
+      <time datetime="2026-12-11T18:53:00+00:00">2026-12-11 UTC</time>
+      <span class="tag stable">stable</span>
+    </div>
+    <h3>IR merge insider-exfil pack into ir_gen</h3>
+    <p class="detail">Files 2 · Lines 300 · Tests passed 498</p>
+  </li>
+  <li>
+    <div class="row-meta">
+      <time datetime="2026-12-11T16:59:00+00:00">2026-12-11 UTC</time>
+      <span class="tag stable">stable</span>
+    </div>
+    <h3>IR merge oauth-ransom pack into ir_gen with gateway-test dia</h3>
+    <p class="detail">Files 2 · Lines 216 · Tests passed 493</p>
+  </li>
+  <li>
+    <div class="row-meta">
+      <time datetime="2026-12-11T15:57:00+00:00">2026-12-11 UTC</time>
+      <span class="tag rejected">rejected</span>
+    </div>
+    <h3>IR Verify full-suite rejection and retry OAuth and ransomwar</h3>
+    <p class="detail">Files 0 · Lines — · Tests passed —</p>
+  </li>
+  <li>
+    <div class="row-meta">
+      <time datetime="2026-12-11T15:31:00+00:00">2026-12-11 UTC</time>
+      <span class="tag rejected">rejected</span>
+    </div>
+    <h3>IR merge oauth-ransom pack into ir_gen and add revoke_app_co</h3>
+    <p class="detail">Files 2 · Lines 228 · Tests passed —</p>
+  </li>
+  <li>
+    <div class="row-meta">
+      <time datetime="2026-12-09T06:59:00+00:00">2026-12-09 UTC</time>
+      <span class="tag stable">stable</span>
+    </div>
+    <h3>Score Market Pulse forecasts in resolved.jsonl and the diagn</h3>
+    <p class="detail">Files 3 · Lines 156 · Tests passed 464</p>
+  </li>
+  <li>
+    <div class="row-meta">
+      <time datetime="2026-12-09T01:37:00+00:00">2026-12-09 UTC</time>
+      <span class="tag stable">stable</span>
+    </div>
+    <h3>metaculus_diagnose ranks slices by API peer_score when no co</h3>
+    <p class="detail">Files 4 · Lines 764 · Tests passed 463</p>
+  </li>
+  <li>
+    <div class="row-meta">
+      <time datetime="2026-12-07T05:59:00+00:00">2026-12-07 UTC</time>
+      <span class="tag stable">stable</span>
+    </div>
+    <h3>Builder clones skip git-ignored bulk instead of copying the</h3>
+    <p class="detail">Files 2 · Lines 35 · Tests passed 455</p>
+  </li>
+  <li>
+    <div class="row-meta">
+      <time datetime="2026-12-06T08:23:00+00:00">2026-12-06 UTC</time>
+      <span class="tag stable">stable</span>
+    </div>
+    <h3>Lead lesson optional skip empty and duplicate PLAYBOOK lines</h3>
+    <p class="detail">Files 3 · Lines 73 · Tests passed 454</p>
+  </li>
+  <li>
+    <div class="row-meta">
+      <time datetime="2026-12-05T10:19:00+00:00">2026-12-05 UTC</time>
+      <span class="tag stable">stable</span>
+    </div>
+    <h3>Cap Ollama threads and heat in the daemons memory indexer</h3>
+    <p class="detail">Files 2 · Lines 46 · Tests passed 452</p>
+  </li>
+  <li>
+    <div class="row-meta">
+      <time datetime="2026-12-05T03:59:00+00:00">2026-12-05 UTC</time>
+      <span class="tag stable">stable</span>
+    </div>
+    <h3>Make test_deliverables hermetic then re-land the vault backu</h3>
+    <p class="detail">Files 3 · Lines 84 · Tests passed 450</p>
+  </li>
+  <li>
+    <div class="row-meta">
+      <time datetime="2026-12-05T03:16:00+00:00">2026-12-05 UTC</time>
+      <span class="tag rejected">rejected</span>
+    </div>
+    <h3>VITALS last_backup_hours reads the real vault snapshots</h3>
+    <p class="detail">Files 2 · Lines 67 · Tests passed —</p>
+  </li>
+  <li>
+    <div class="row-meta">
+      <time datetime="2026-12-04T02:19:00+00:00">2026-12-04 UTC</time>
+      <span class="tag rejected">rejected</span>
+    </div>
+    <h3>Stop rewriting the 57 MB embeddings cache after every batch</h3>
+    <p class="detail">Files 0 · Lines — · Tests passed —</p>
+  </li>
+  <li>
+    <div class="row-meta">
+      <time datetime="2026-12-03T21:51:00+00:00">2026-12-03 UTC</time>
+      <span class="tag stable">stable</span>
+    </div>
+    <h3>Relocate daemon scratch and caches off the SD card to batcav</h3>
+    <p class="detail">Files 8 · Lines 213 · Tests passed 447</p>
+  </li>
+  <li>
+    <div class="row-meta">
+      <time datetime="2026-12-03T20:08:00+00:00">2026-12-03 UTC</time>
+      <span class="tag stable">stable</span>
+    </div>
+    <h3>Hardware guard records per-service disk-write deltas from cg</h3>
+    <p class="detail">Files 3 · Lines 151 · Tests passed 441</p>
+  </li>
+  <li>
+    <div class="row-meta">
+      <time datetime="2026-12-03T15:28:00+00:00">2026-12-03 UTC</time>
+      <span class="tag stable">stable</span>
+    </div>
+    <h3>Make idle daemon workers cheap stop the empty-queue polling</h3>
+    <p class="detail">Files 3 · Lines 152 · Tests passed 439</p>
+  </li>
+  <li>
+    <div class="row-meta">
+      <time datetime="2026-12-03T11:19:00+00:00">2026-12-03 UTC</time>
+      <span class="tag stable">stable</span>
+    </div>
+    <h3>P1 Market Pulse forecasts anchored on the volatility baselin</h3>
+    <p class="detail">Files 4 · Lines 399 · Tests passed 435</p>
+  </li>
+  <li>
+    <div class="row-meta">
+      <time datetime="2026-12-03T09:35:00+00:00">2026-12-03 UTC</time>
+      <span class="tag stable">stable</span>
+    </div>
+    <h3>Log submitted percentiles and IQR on every Market Pulse fore</h3>
+    <p class="detail">Files 2 · Lines 81 · Tests passed 428</p>
+  </li>
+  <li>
+    <div class="row-meta">
+      <time datetime="2026-12-03T07:55:00+00:00">2026-12-03 UTC</time>
+      <span class="tag stable">stable</span>
+    </div>
+    <h3>Market Pulse final-window forecasts bypass the DeepSeek dail</h3>
+    <p class="detail">Files 3 · Lines 54 · Tests passed 426</p>
+  </li>
+  <li>
+    <div class="row-meta">
+      <time datetime="2026-12-03T04:46:00+00:00">2026-12-03 UTC</time>
+      <span class="tag stable">stable</span>
+    </div>
+    <h3>E1 Clamp Metaculus numeric_cdf to nonnegative on count quest</h3>
+    <p class="detail">Files 3 · Lines 209 · Tests passed 425</p>
+  </li>
+  <li>
+    <div class="row-meta">
+      <time datetime="2026-12-02T22:24:00+00:00">2026-12-02 UTC</time>
+      <span class="tag rejected">rejected</span>
+    </div>
+    <h3>Clamp negative percentiles in Metaculus numeric_cdf and reco</h3>
+    <p class="detail">Files 0 · Lines — · Tests passed —</p>
+  </li>
+  <li>
+    <div class="row-meta">
+      <time datetime="2026-12-02T20:41:00+00:00">2026-12-02 UTC</time>
+      <span class="tag rejected">rejected</span>
+    </div>
+    <h3>Apply Metaculus nonnegative percentile clamp</h3>
+    <p class="detail">Files 0 · Lines — · Tests passed —</p>
+  </li>
+  <li>
+    <div class="row-meta">
+      <time datetime="2026-12-02T18:24:00+00:00">2026-12-02 UTC</time>
+      <span class="tag stable">stable</span>
+    </div>
+    <h3>Pin x402 tree 53dc54df uncommitted</h3>
+    <p class="detail">Files 2 · Lines 7 · Tests passed 415</p>
+  </li>
+  <li>
+    <div class="row-meta">
+      <time datetime="2026-12-02T16:18:00+00:00">2026-12-02 UTC</time>
+      <span class="tag stable">stable</span>
+    </div>
+    <h3>Move x402 auto-approval pin to tree fb2ec70c and probe POST</h3>
+    <p class="detail">Files 2 · Lines 68 · Tests passed 414</p>
+  </li>
+  <li>
+    <div class="row-meta">
+      <time datetime="2026-12-02T14:21:00+00:00">2026-12-02 UTC</time>
+      <span class="tag stable">stable</span>
+    </div>
+    <h3>Promote staged x402 tree b02db0a6 4 free MCP tools and move</h3>
+    <p class="detail">Files 2 · Lines 17 · Tests passed 413</p>
+  </li>
+  <li>
+    <div class="row-meta">
+      <time datetime="2026-12-02T13:15:00+00:00">2026-12-02 UTC</time>
+      <span class="tag stable">stable</span>
+    </div>
+    <h3>Post-deploy live probes for every paid x402 route</h3>
+    <p class="detail">Files 2 · Lines 156 · Tests passed 412</p>
+  </li>
+  <li>
+    <div class="row-meta">
+      <time datetime="2026-12-02T12:23:00+00:00">2026-12-02 UTC</time>
+      <span class="tag stable">stable</span>
+    </div>
+    <h3>Promote staged x402 tree c5937fff and move the approval pin</h3>
+    <p class="detail">Files 2 · Lines 38 · Tests passed 412</p>
+  </li>
+  <li>
+    <div class="row-meta">
+      <time datetime="2026-12-02T09:24:00+00:00">2026-12-02 UTC</time>
+      <span class="tag stable">stable</span>
+    </div>
+    <h3>Find why worker candidate d5d52241 still awaits approval aft</h3>
+    <p class="detail">Files 2 · Lines 57 · Tests passed 410</p>
+  </li>
+  <li>
+    <div class="row-meta">
+      <time datetime="2026-12-02T02:58:00+00:00">2026-12-02 UTC</time>
+      <span class="tag stable">stable</span>
+    </div>
+    <h3>Automatic x402 Worker deploy approval that pins the wallet a</h3>
+    <p class="detail">Files 2 · Lines 95 · Tests passed 408</p>
+  </li>
+  <li>
+    <div class="row-meta">
+      <time datetime="2026-12-02T01:47:00+00:00">2026-12-02 UTC</time>
+      <span class="tag stable">stable</span>
+    </div>
+    <h3>x402 deploy approval keyed to the deploy-input tree not HEAD</h3>
+    <p class="detail">Files 2 · Lines 308 · Tests passed 406</p>
+  </li>
+  <li>
+    <div class="row-meta">
+      <time datetime="2026-12-01T19:44:00+00:00">2026-12-01 UTC</time>
+      <span class="tag stable">stable</span>
+    </div>
+    <h3>Fail truncated tool-less replies instead of scoring them ok</h3>
+    <p class="detail">Files 7 · Lines 290 · Tests passed 406</p>
+  </li>
+  <li>
+    <div class="row-meta">
+      <time datetime="2026-12-01T16:09:00+00:00">2026-12-01 UTC</time>
+      <span class="tag stable">stable</span>
+    </div>
+    <h3>Deploy the approved x402 commit even after HEAD moves</h3>
+    <p class="detail">Files 2 · Lines 240 · Tests passed 403</p>
+  </li>
+  <li>
+    <div class="row-meta">
+      <time datetime="2026-12-01T15:13:00+00:00">2026-12-01 UTC</time>
+      <span class="tag stable">stable</span>
+    </div>
+    <h3>Require out-of-workspace SHA approval before x402 Worker aut</h3>
+    <p class="detail">Files 4 · Lines 227 · Tests passed 399</p>
+  </li>
+  <li>
+    <div class="row-meta">
+      <time datetime="2026-12-01T12:02:00+00:00">2026-12-01 UTC</time>
+      <span class="tag stable">stable</span>
+    </div>
+    <h3>Auto-redeploy the x402 Worker when its source changes</h3>
+    <p class="detail">Files 4 · Lines 270 · Tests passed 396</p>
+  </li>
+  <li>
+    <div class="row-meta">
+      <time datetime="2026-12-01T10:10:00+00:00">2026-12-01 UTC</time>
+      <span class="tag stable">stable</span>
+    </div>
+    <h3>Report dropped FILE blocks and score only saved files</h3>
+    <p class="detail">Files 6 · Lines 266 · Tests passed 392</p>
+  </li>
+  <li>
+    <div class="row-meta">
+      <time datetime="2026-12-01T08:55:00+00:00">2026-12-01 UTC</time>
+      <span class="tag stable">stable</span>
+    </div>
+    <h3>Clone refresh timeout keeps builder jobs</h3>
+    <p class="detail">Files 3 · Lines 175 · Tests passed 385</p>
+  </li>
+  <li>
+    <div class="row-meta">
+      <time datetime="2026-12-01T05:42:00+00:00">2026-12-01 UTC</time>
+      <span class="tag stable">stable</span>
+    </div>
+    <h3>Stop signed-out Grok probe opening browsers</h3>
+    <p class="detail">Files 6 · Lines 390 · Tests passed 381</p>
+  </li>
+  <li>
+    <div class="row-meta">
+      <time datetime="2026-12-01T02:53:00+00:00">2026-12-01 UTC</time>
+      <span class="tag stable">stable</span>
+    </div>
+    <h3>Cache dashboard metrics.json with single-flight refresh</h3>
+    <p class="detail">Files 3 · Lines 392 · Tests passed 369</p>
+  </li>
+  <li>
+    <div class="row-meta">
+      <time datetime="2026-12-01T00:07:00+00:00">2026-12-01 UTC</time>
+      <span class="tag stable">stable</span>
+    </div>
+    <h3>Fix DB lock from saved draft retry lock-failed forecasts</h3>
+    <p class="detail">Files 9 · Lines 555 · Tests passed 356</p>
+  </li>
+  <li>
+    <div class="row-meta">
+      <time datetime="2026-11-30T17:52:00+00:00">2026-11-30 UTC</time>
+      <span class="tag stable">stable</span>
+    </div>
+    <h3>Metaculus DeepSeek output-limit stop retries instead of skip</h3>
+    <p class="detail">Files 7 · Lines 188 · Tests passed 339</p>
+  </li>
+  <li>
+    <div class="row-meta">
+      <time datetime="2026-11-30T16:55:00+00:00">2026-11-30 UTC</time>
+      <span class="tag stable">stable</span>
+    </div>
+    <h3>Metaculus burst 3 samples when the window is cool</h3>
+    <p class="detail">Files 2 · Lines 45 · Tests passed 334</p>
+  </li>
+  <li>
+    <div class="row-meta">
+      <time datetime="2026-11-30T15:22:00+00:00">2026-11-30 UTC</time>
+      <span class="tag stable">stable</span>
+    </div>
+    <h3>Scratch sweep skips unreadable proc entries instead of abort</h3>
+    <p class="detail">Files 2 · Lines 64 · Tests passed 330</p>
+  </li>
+  <li>
+    <div class="row-meta">
+      <time datetime="2026-11-30T13:46:00+00:00">2026-11-30 UTC</time>
+      <span class="tag stable">stable</span>
+    </div>
+    <h3>Sweep stale tmp scratch dirs off the SD card</h3>
+    <p class="detail">Files 2 · Lines 146 · Tests passed 329</p>
+  </li>
+  <li>
+    <div class="row-meta">
+      <time datetime="2026-11-30T11:21:00+00:00">2026-11-30 UTC</time>
+      <span class="tag stable">stable</span>
+    </div>
+    <h3>Market Pulse comments get receipts like the tournament bot</h3>
+    <p class="detail">Files 3 · Lines 224 · Tests passed 327</p>
+  </li>
+  <li>
+    <div class="row-meta">
+      <time datetime="2026-11-30T10:25:00+00:00">2026-11-30 UTC</time>
+      <span class="tag stable">stable</span>
+    </div>
+    <h3>Auto-refresh scorecard and public record when a Metaculus re</h3>
+    <p class="detail">Files 2 · Lines 119 · Tests passed 322</p>
+  </li>
+  <li>
+    <div class="row-meta">
+      <time datetime="2026-11-30T09:39:00+00:00">2026-11-30 UTC</time>
+      <span class="tag stable">stable</span>
+    </div>
+    <h3>Comment receipts recorded by wrapping the protected bot from</h3>
+    <p class="detail">Files 5 · Lines 466 · Tests passed 317</p>
+  </li>
+  <li>
+    <div class="row-meta">
+      <time datetime="2026-11-30T08:40:00+00:00">2026-11-30 UTC</time>
+      <span class="tag rejected">rejected</span>
+    </div>
+    <h3>Bot records every private-comment result and backfills missi</h3>
+    <p class="detail">Files 0 · Lines — · Tests passed —</p>
+  </li>
+  <li>
+    <div class="row-meta">
+      <time datetime="2026-11-30T07:40:00+00:00">2026-11-30 UTC</time>
+      <span class="tag stable">stable</span>
+    </div>
+    <h3>Outcome observer survives Cloudflare rate limits so resoluti</h3>
+    <p class="detail">Files 2 · Lines 154 · Tests passed 308</p>
+  </li>
+  <li>
+    <div class="row-meta">
+      <time datetime="2026-11-30T06:38:00+00:00">2026-11-30 UTC</time>
+      <span class="tag stable">stable</span>
+    </div>
+    <h3>Builder sweep kills orphaned processes from finished builder</h3>
+    <p class="detail">Files 2 · Lines 339 · Tests passed 305</p>
+  </li>
+  <li>
+    <div class="row-meta">
+      <time datetime="2026-11-30T05:50:00+00:00">2026-11-30 UTC</time>
+      <span class="tag stable">stable</span>
+    </div>
+    <h3>Burst downshift threshold matches the strategy 33 per 5h win</h3>
+    <p class="detail">Files 2 · Lines 73 · Tests passed 296</p>
+  </li>
+  <li>
+    <div class="row-meta">
+      <time datetime="2026-11-30T05:02:00+00:00">2026-11-30 UTC</time>
+      <span class="tag stable">stable</span>
+    </div>
+    <h3>Bot drops to 1 sample automatically in a MiniBench burst</h3>
+    <p class="detail">Files 3 · Lines 305 · Tests passed 294</p>
+  </li>
+  <li>
+    <div class="row-meta">
+      <time datetime="2026-11-30T04:45:00+00:00">2026-11-30 UTC</time>
+      <span class="tag stable">stable</span>
+    </div>
+    <h3>Auto-score resolved Metaculus questions retry commit-verifie</h3>
+    <p class="detail">Files 2 · Lines 169 · Tests passed 285</p>
+  </li>
+  <li>
+    <div class="row-meta">
+      <time datetime="2026-11-30T04:05:00+00:00">2026-11-30 UTC</time>
+      <span class="tag stable">stable</span>
+    </div>
+    <h3>Loop guard refuses near-duplicate tasks unless they name wha</h3>
+    <p class="detail">Files 5 · Lines 171 · Tests passed 279</p>
+  </li>
+  <li>
+    <div class="row-meta">
+      <time datetime="2026-11-30T02:57:00+00:00">2026-11-30 UTC</time>
+      <span class="tag stable">stable</span>
+    </div>
+    <h3>FRED quotes use a UA it answers and coverage reasons stop ly</h3>
+    <p class="detail">Files 2 · Lines 37 · Tests passed 274</p>
+  </li>
+  <li>
+    <div class="row-meta">
+      <time datetime="2026-11-30T01:59:00+00:00">2026-11-30 UTC</time>
+      <span class="tag stable">stable</span>
+    </div>
+    <h3>Market Pulse quotes cover HY OAS FRED gets a longer timeout</h3>
+    <p class="detail">Files 2 · Lines 168 · Tests passed 272</p>
+  </li>
+  <li>
+    <div class="row-meta">
+      <time datetime="2026-11-30T00:53:00+00:00">2026-11-30 UTC</time>
+      <span class="tag stable">stable</span>
+    </div>
+    <h3>Builder checkouts keep gits stat cache so add -A stops re-ha</h3>
+    <p class="detail">Files 2 · Lines 49 · Tests passed 269</p>
+  </li>
+  <li>
+    <div class="row-meta">
+      <time datetime="2026-11-30T00:05:00+00:00">2026-11-30 UTC</time>
+      <span class="tag stable">stable</span>
+    </div>
+    <h3>Market Pulse forecasts get live quotes in the prompt</h3>
+    <p class="detail">Files 2 · Lines 289 · Tests passed 267</p>
+  </li>
+  <li>
+    <div class="row-meta">
+      <time datetime="2026-11-29T23:09:00+00:00">2026-11-29 UTC</time>
+      <span class="tag stable">stable</span>
+    </div>
+    <h3>Market Pulse numeric prompts carry the Market Pulse guide</h3>
+    <p class="detail">Files 2 · Lines 104 · Tests passed 262</p>
+  </li>
+  <li>
+    <div class="row-meta">
+      <time datetime="2026-11-29T22:55:00+00:00">2026-11-29 UTC</time>
+      <span class="tag stable">stable</span>
+    </div>
+    <h3>Builder commits survive conflicts on append-only files</h3>
+    <p class="detail">Files 3 · Lines 3,669 · Tests passed 258</p>
+  </li>
+  <li>
+    <div class="row-meta">
+      <time datetime="2026-11-29T22:07:00+00:00">2026-11-29 UTC</time>
+      <span class="tag stable">stable</span>
+    </div>
+    <h3>Market Pulse logs why it sees 0 open and when the next perio</h3>
+    <p class="detail">Files 4 · Lines 203 · Tests passed 253</p>
+  </li>
+  <li>
+    <div class="row-meta">
+      <time datetime="2026-11-29T21:26:00+00:00">2026-11-29 UTC</time>
+      <span class="tag stable">stable</span>
+    </div>
+    <h3>Metaculus bot enters Market Pulse 26Q4 with refreshes near c</h3>
+    <p class="detail">Files 6 · Lines 661 · Tests passed 249</p>
+  </li>
+  <li>
+    <div class="row-meta">
+      <time datetime="2026-11-29T19:41:00+00:00">2026-11-29 UTC</time>
+      <span class="tag stable">stable</span>
+    </div>
+    <h3>Builder clones live on the USB drive and orphans over 3h are</h3>
+    <p class="detail">Files 4 · Lines 199 · Tests passed 239</p>
+  </li>
+  <li>
+    <div class="row-meta">
+      <time datetime="2026-11-29T18:58:00+00:00">2026-11-29 UTC</time>
+      <span class="tag stable">stable</span>
+    </div>
+    <h3>Daemon one-shot timed jobs register the Dec 3 CFB week-14 jo</h3>
+    <p class="detail">Files 6 · Lines 335 · Tests passed 234</p>
+  </li>
+  <li>
+    <div class="row-meta">
+      <time datetime="2026-11-29T18:07:00+00:00">2026-11-29 UTC</time>
+      <span class="tag stable">stable</span>
+    </div>
+    <h3>Metaculus fallback catch overload5xxcapacity errors honest n</h3>
+    <p class="detail">Files 6 · Lines 594 · Tests passed 225</p>
+  </li>
+  <li>
+    <div class="row-meta">
+      <time datetime="2026-11-29T17:25:00+00:00">2026-11-29 UTC</time>
+      <span class="tag stable">stable</span>
+    </div>
+    <h3>Task commits include only the files that task changed</h3>
+    <p class="detail">Files 5 · Lines 325 · Tests passed 212</p>
+  </li>
+  <li>
+    <div class="row-meta">
+      <time datetime="2026-11-29T16:37:00+00:00">2026-11-29 UTC</time>
+      <span class="tag stable">stable</span>
+    </div>
+    <h3>Metaculus bot falls back to DeepSeek V4 Pro when Claude is o</h3>
+    <p class="detail">Files 5 · Lines 450 · Tests passed 204</p>
+  </li>
+  <li>
+    <div class="row-meta">
+      <time datetime="2026-11-29T15:31:00+00:00">2026-11-29 UTC</time>
+      <span class="tag stable">stable</span>
+    </div>
+    <h3>Reserve Claude for the first MiniBench burst</h3>
+    <p class="detail">Files 4 · Lines 265 · Tests passed 194</p>
+  </li>
+  <li>
+    <div class="row-meta">
+      <time datetime="2026-11-29T14:48:00+00:00">2026-11-29 UTC</time>
+      <span class="tag stable">stable</span>
+    </div>
+    <h3>Metaculus bot records the cost of each question</h3>
+    <p class="detail">Files 5 · Lines 301 · Tests passed 192</p>
+  </li>
+  <li>
+    <div class="row-meta">
+      <time datetime="2026-11-29T13:34:00+00:00">2026-11-29 UTC</time>
+      <span class="tag stable">stable</span>
+    </div>
+    <h3>Metaculus bot drains open questions back-to-back instead of</h3>
+    <p class="detail">Files 3 · Lines 71 · Tests passed 187</p>
+  </li>
+  <li>
+    <div class="row-meta">
+      <time datetime="2026-11-29T13:01:00+00:00">2026-11-29 UTC</time>
+      <span class="tag stable">stable</span>
+    </div>
+    <h3>CLI adapters kill the whole process tree on timeout and the</h3>
+    <p class="detail">Files 4 · Lines 49 · Tests passed 185</p>
+  </li>
+  <li>
+    <div class="row-meta">
+      <time datetime="2026-11-29T11:54:00+00:00">2026-11-29 UTC</time>
+      <span class="tag stable">stable</span>
+    </div>
+    <h3>Metaculus bot forecasts date-type questions</h3>
+    <p class="detail">Files 2 · Lines 215 · Tests passed 184</p>
+  </li>
+  <li>
+    <div class="row-meta">
+      <time datetime="2026-11-29T08:39:00+00:00">2026-11-29 UTC</time>
+      <span class="tag stable">stable</span>
+    </div>
+    <h3>Publisher commits only the files each task touched</h3>
+    <p class="detail">Files 3 · Lines 188 · Tests passed 178</p>
+  </li>
+  <li>
+    <div class="row-meta">
+      <time datetime="2026-11-29T08:18:00+00:00">2026-11-29 UTC</time>
+      <span class="tag stable">stable</span>
+    </div>
+    <h3>Metaculus observer records resolutions community prediction</h3>
+    <p class="detail">Files 2 · Lines 167 · Tests passed 177</p>
+  </li>
+  <li>
+    <div class="row-meta">
+      <time datetime="2026-11-29T07:33:00+00:00">2026-11-29 UTC</time>
+      <span class="tag stable">stable</span>
+    </div>
+    <h3>Router holds new claude_cli work while the five-hour window</h3>
+    <p class="detail">Files 3 · Lines 731 · Tests passed 175</p>
+  </li>
+  <li>
+    <div class="row-meta">
+      <time datetime="2026-11-29T06:32:00+00:00">2026-11-29 UTC</time>
+      <span class="tag stable">stable</span>
+    </div>
+    <h3>Kaggle watcher locate the installed credential and report it</h3>
+    <p class="detail">Files 2 · Lines 178 · Tests passed 167</p>
+  </li>
+  <li>
+    <div class="row-meta">
+      <time datetime="2026-11-29T04:33:00+00:00">2026-11-29 UTC</time>
+      <span class="tag stable">stable</span>
+    </div>
+    <h3>Make the Kaggle watcher actually fetch rules</h3>
+    <p class="detail">Files 2 · Lines 136 · Tests passed 166</p>
+  </li>
+  <li>
+    <div class="row-meta">
+      <time datetime="2026-11-29T03:38:00+00:00">2026-11-29 UTC</time>
+      <span class="tag stable">stable</span>
+    </div>
+    <h3>System-side Kaggle rules fetcher</h3>
+    <p class="detail">Files 4 · Lines 232 · Tests passed 165</p>
+  </li>
+  <li>
+    <div class="row-meta">
+      <time datetime="2026-11-29T02:39:00+00:00">2026-11-29 UTC</time>
+      <span class="tag stable">stable</span>
+    </div>
+    <h3>Metaculus cadence observer outside the protected bot</h3>
+    <p class="detail">Files 2 · Lines 147 · Tests passed 162</p>
+  </li>
+  <li>
+    <div class="row-meta">
+      <time datetime="2026-11-29T01:34:00+00:00">2026-11-29 UTC</time>
+      <span class="tag stable">stable</span>
+    </div>
+    <h3>Mirror Metaculus forecasts into the workspace</h3>
+    <p class="detail">Files 3 · Lines 195 · Tests passed 158</p>
+  </li>
+  <li>
+    <div class="row-meta">
+      <time datetime="2026-11-28T21:28:00+00:00">2026-11-28 UTC</time>
+      <span class="tag stable">stable</span>
+    </div>
+    <h3>STATE deliverables list skips git-ignored files</h3>
+    <p class="detail">Files 2 · Lines 70 · Tests passed 137</p>
+  </li>
+  </ol>
+</section>
+</main>
+</body>
+</html>

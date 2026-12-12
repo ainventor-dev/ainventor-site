@@ -1,0 +1,879 @@
+{
+ "generated": "2026-12-12T19:33Z",
+ "source": "sanitized export of the swarm's evolution log",
+ "items": [
+  {
+   "date": "2026-11-28T21:28Z",
+   "title": "STATE deliverables list skips git-ignored files",
+   "verdict": "merged",
+   "files": 2,
+   "lines": 70,
+   "tests_passed": 137,
+   "stable": true
+  },
+  {
+   "date": "2026-11-29T01:34Z",
+   "title": "Mirror Metaculus forecasts into the workspace",
+   "verdict": "merged",
+   "files": 3,
+   "lines": 195,
+   "tests_passed": 158,
+   "stable": true
+  },
+  {
+   "date": "2026-11-29T02:39Z",
+   "title": "Metaculus cadence observer outside the protected bot",
+   "verdict": "merged",
+   "files": 2,
+   "lines": 147,
+   "tests_passed": 162,
+   "stable": true
+  },
+  {
+   "date": "2026-11-29T03:38Z",
+   "title": "System-side Kaggle rules fetcher",
+   "verdict": "merged",
+   "files": 4,
+   "lines": 232,
+   "tests_passed": 165,
+   "stable": true
+  },
+  {
+   "date": "2026-11-29T04:33Z",
+   "title": "Make the Kaggle watcher actually fetch rules",
+   "verdict": "merged",
+   "files": 2,
+   "lines": 136,
+   "tests_passed": 166,
+   "stable": true
+  },
+  {
+   "date": "2026-11-29T06:32Z",
+   "title": "Kaggle watcher locate the installed credential and report it",
+   "verdict": "merged",
+   "files": 2,
+   "lines": 178,
+   "tests_passed": 167,
+   "stable": true
+  },
+  {
+   "date": "2026-11-29T07:33Z",
+   "title": "Router holds new claude_cli work while the five-hour window",
+   "verdict": "merged",
+   "files": 3,
+   "lines": 731,
+   "tests_passed": 175,
+   "stable": true
+  },
+  {
+   "date": "2026-11-29T08:18Z",
+   "title": "Metaculus observer records resolutions community prediction",
+   "verdict": "merged",
+   "files": 2,
+   "lines": 167,
+   "tests_passed": 177,
+   "stable": true
+  },
+  {
+   "date": "2026-11-29T08:39Z",
+   "title": "Publisher commits only the files each task touched",
+   "verdict": "merged",
+   "files": 3,
+   "lines": 188,
+   "tests_passed": 178,
+   "stable": true
+  },
+  {
+   "date": "2026-11-29T11:54Z",
+   "title": "Metaculus bot forecasts date-type questions",
+   "verdict": "merged",
+   "files": 2,
+   "lines": 215,
+   "tests_passed": 184,
+   "stable": true
+  },
+  {
+   "date": "2026-11-29T13:01Z",
+   "title": "CLI adapters kill the whole process tree on timeout and the",
+   "verdict": "merged",
+   "files": 4,
+   "lines": 49,
+   "tests_passed": 185,
+   "stable": true
+  },
+  {
+   "date": "2026-11-29T13:34Z",
+   "title": "Metaculus bot drains open questions back-to-back instead of",
+   "verdict": "merged",
+   "files": 3,
+   "lines": 71,
+   "tests_passed": 187,
+   "stable": true
+  },
+  {
+   "date": "2026-11-29T14:48Z",
+   "title": "Metaculus bot records the cost of each question",
+   "verdict": "merged",
+   "files": 5,
+   "lines": 301,
+   "tests_passed": 192,
+   "stable": true
+  },
+  {
+   "date": "2026-11-29T15:31Z",
+   "title": "Reserve Claude for the first MiniBench burst",
+   "verdict": "merged",
+   "files": 4,
+   "lines": 265,
+   "tests_passed": 194,
+   "stable": true
+  },
+  {
+   "date": "2026-11-29T16:37Z",
+   "title": "Metaculus bot falls back to DeepSeek V4 Pro when Claude is o",
+   "verdict": "merged",
+   "files": 5,
+   "lines": 450,
+   "tests_passed": 204,
+   "stable": true
+  },
+  {
+   "date": "2026-11-29T17:25Z",
+   "title": "Task commits include only the files that task changed",
+   "verdict": "merged",
+   "files": 5,
+   "lines": 325,
+   "tests_passed": 212,
+   "stable": true
+  },
+  {
+   "date": "2026-11-29T18:07Z",
+   "title": "Metaculus fallback catch overload5xxcapacity errors honest n",
+   "verdict": "merged",
+   "files": 6,
+   "lines": 594,
+   "tests_passed": 225,
+   "stable": true
+  },
+  {
+   "date": "2026-11-29T18:58Z",
+   "title": "Daemon one-shot timed jobs register the Dec 3 CFB week-14 jo",
+   "verdict": "merged",
+   "files": 6,
+   "lines": 335,
+   "tests_passed": 234,
+   "stable": true
+  },
+  {
+   "date": "2026-11-29T19:41Z",
+   "title": "Builder clones live on the USB drive and orphans over 3h are",
+   "verdict": "merged",
+   "files": 4,
+   "lines": 199,
+   "tests_passed": 239,
+   "stable": true
+  },
+  {
+   "date": "2026-11-29T21:26Z",
+   "title": "Metaculus bot enters Market Pulse 26Q4 with refreshes near c",
+   "verdict": "merged",
+   "files": 6,
+   "lines": 661,
+   "tests_passed": 249,
+   "stable": true
+  },
+  {
+   "date": "2026-11-29T22:07Z",
+   "title": "Market Pulse logs why it sees 0 open and when the next perio",
+   "verdict": "merged",
+   "files": 4,
+   "lines": 203,
+   "tests_passed": 253,
+   "stable": true
+  },
+  {
+   "date": "2026-11-29T22:55Z",
+   "title": "Builder commits survive conflicts on append-only files",
+   "verdict": "merged",
+   "files": 3,
+   "lines": 3669,
+   "tests_passed": 258,
+   "stable": true
+  },
+  {
+   "date": "2026-11-29T23:09Z",
+   "title": "Market Pulse numeric prompts carry the Market Pulse guide",
+   "verdict": "merged",
+   "files": 2,
+   "lines": 104,
+   "tests_passed": 262,
+   "stable": true
+  },
+  {
+   "date": "2026-11-30T00:05Z",
+   "title": "Market Pulse forecasts get live quotes in the prompt",
+   "verdict": "merged",
+   "files": 2,
+   "lines": 289,
+   "tests_passed": 267,
+   "stable": true
+  },
+  {
+   "date": "2026-11-30T00:53Z",
+   "title": "Builder checkouts keep gits stat cache so add -A stops re-ha",
+   "verdict": "merged",
+   "files": 2,
+   "lines": 49,
+   "tests_passed": 269,
+   "stable": true
+  },
+  {
+   "date": "2026-11-30T01:59Z",
+   "title": "Market Pulse quotes cover HY OAS FRED gets a longer timeout",
+   "verdict": "merged",
+   "files": 2,
+   "lines": 168,
+   "tests_passed": 272,
+   "stable": true
+  },
+  {
+   "date": "2026-11-30T02:57Z",
+   "title": "FRED quotes use a UA it answers and coverage reasons stop ly",
+   "verdict": "merged",
+   "files": 2,
+   "lines": 37,
+   "tests_passed": 274,
+   "stable": true
+  },
+  {
+   "date": "2026-11-30T04:05Z",
+   "title": "Loop guard refuses near-duplicate tasks unless they name wha",
+   "verdict": "merged",
+   "files": 5,
+   "lines": 171,
+   "tests_passed": 279,
+   "stable": true
+  },
+  {
+   "date": "2026-11-30T04:45Z",
+   "title": "Auto-score resolved Metaculus questions retry commit-verifie",
+   "verdict": "merged",
+   "files": 2,
+   "lines": 169,
+   "tests_passed": 285,
+   "stable": true
+  },
+  {
+   "date": "2026-11-30T05:02Z",
+   "title": "Bot drops to 1 sample automatically in a MiniBench burst",
+   "verdict": "merged",
+   "files": 3,
+   "lines": 305,
+   "tests_passed": 294,
+   "stable": true
+  },
+  {
+   "date": "2026-11-30T05:50Z",
+   "title": "Burst downshift threshold matches the strategy 33 per 5h win",
+   "verdict": "merged",
+   "files": 2,
+   "lines": 73,
+   "tests_passed": 296,
+   "stable": true
+  },
+  {
+   "date": "2026-11-30T06:38Z",
+   "title": "Builder sweep kills orphaned processes from finished builder",
+   "verdict": "merged",
+   "files": 2,
+   "lines": 339,
+   "tests_passed": 305,
+   "stable": true
+  },
+  {
+   "date": "2026-11-30T07:40Z",
+   "title": "Outcome observer survives Cloudflare rate limits so resoluti",
+   "verdict": "merged",
+   "files": 2,
+   "lines": 154,
+   "tests_passed": 308,
+   "stable": true
+  },
+  {
+   "date": "2026-11-30T08:40Z",
+   "title": "Bot records every private-comment result and backfills missi",
+   "verdict": "rejected",
+   "files": 0,
+   "lines": null,
+   "tests_passed": null,
+   "stable": false
+  },
+  {
+   "date": "2026-11-30T09:39Z",
+   "title": "Comment receipts recorded by wrapping the protected bot from",
+   "verdict": "merged",
+   "files": 5,
+   "lines": 466,
+   "tests_passed": 317,
+   "stable": true
+  },
+  {
+   "date": "2026-11-30T10:25Z",
+   "title": "Auto-refresh scorecard and public record when a Metaculus re",
+   "verdict": "merged",
+   "files": 2,
+   "lines": 119,
+   "tests_passed": 322,
+   "stable": true
+  },
+  {
+   "date": "2026-11-30T11:21Z",
+   "title": "Market Pulse comments get receipts like the tournament bot",
+   "verdict": "merged",
+   "files": 3,
+   "lines": 224,
+   "tests_passed": 327,
+   "stable": true
+  },
+  {
+   "date": "2026-11-30T13:46Z",
+   "title": "Sweep stale tmp scratch dirs off the SD card",
+   "verdict": "merged",
+   "files": 2,
+   "lines": 146,
+   "tests_passed": 329,
+   "stable": true
+  },
+  {
+   "date": "2026-11-30T15:22Z",
+   "title": "Scratch sweep skips unreadable proc entries instead of abort",
+   "verdict": "merged",
+   "files": 2,
+   "lines": 64,
+   "tests_passed": 330,
+   "stable": true
+  },
+  {
+   "date": "2026-11-30T16:55Z",
+   "title": "Metaculus burst 3 samples when the window is cool",
+   "verdict": "merged",
+   "files": 2,
+   "lines": 45,
+   "tests_passed": 334,
+   "stable": true
+  },
+  {
+   "date": "2026-11-30T17:52Z",
+   "title": "Metaculus DeepSeek output-limit stop retries instead of skip",
+   "verdict": "merged",
+   "files": 7,
+   "lines": 188,
+   "tests_passed": 339,
+   "stable": true
+  },
+  {
+   "date": "2026-12-01T00:07Z",
+   "title": "Fix DB lock from saved draft retry lock-failed forecasts",
+   "verdict": "merged",
+   "files": 9,
+   "lines": 555,
+   "tests_passed": 356,
+   "stable": true
+  },
+  {
+   "date": "2026-12-01T02:53Z",
+   "title": "Cache dashboard metrics.json with single-flight refresh",
+   "verdict": "merged",
+   "files": 3,
+   "lines": 392,
+   "tests_passed": 369,
+   "stable": true
+  },
+  {
+   "date": "2026-12-01T05:42Z",
+   "title": "Stop signed-out Grok probe opening browsers",
+   "verdict": "merged",
+   "files": 6,
+   "lines": 390,
+   "tests_passed": 381,
+   "stable": true
+  },
+  {
+   "date": "2026-12-01T08:55Z",
+   "title": "Clone refresh timeout keeps builder jobs",
+   "verdict": "merged",
+   "files": 3,
+   "lines": 175,
+   "tests_passed": 385,
+   "stable": true
+  },
+  {
+   "date": "2026-12-01T10:10Z",
+   "title": "Report dropped FILE blocks and score only saved files",
+   "verdict": "merged",
+   "files": 6,
+   "lines": 266,
+   "tests_passed": 392,
+   "stable": true
+  },
+  {
+   "date": "2026-12-01T12:02Z",
+   "title": "Auto-redeploy the x402 Worker when its source changes",
+   "verdict": "merged",
+   "files": 4,
+   "lines": 270,
+   "tests_passed": 396,
+   "stable": true
+  },
+  {
+   "date": "2026-12-01T15:13Z",
+   "title": "Require out-of-workspace SHA approval before x402 Worker aut",
+   "verdict": "merged",
+   "files": 4,
+   "lines": 227,
+   "tests_passed": 399,
+   "stable": true
+  },
+  {
+   "date": "2026-12-01T16:09Z",
+   "title": "Deploy the approved x402 commit even after HEAD moves",
+   "verdict": "merged",
+   "files": 2,
+   "lines": 240,
+   "tests_passed": 403,
+   "stable": true
+  },
+  {
+   "date": "2026-12-01T19:44Z",
+   "title": "Fail truncated tool-less replies instead of scoring them ok",
+   "verdict": "merged",
+   "files": 7,
+   "lines": 290,
+   "tests_passed": 406,
+   "stable": true
+  },
+  {
+   "date": "2026-12-02T01:47Z",
+   "title": "x402 deploy approval keyed to the deploy-input tree not HEAD",
+   "verdict": "merged",
+   "files": 2,
+   "lines": 308,
+   "tests_passed": 406,
+   "stable": true
+  },
+  {
+   "date": "2026-12-02T02:58Z",
+   "title": "Automatic x402 Worker deploy approval that pins the wallet a",
+   "verdict": "merged",
+   "files": 2,
+   "lines": 95,
+   "tests_passed": 408,
+   "stable": true
+  },
+  {
+   "date": "2026-12-02T09:24Z",
+   "title": "Find why worker candidate d5d52241 still awaits approval aft",
+   "verdict": "merged",
+   "files": 2,
+   "lines": 57,
+   "tests_passed": 410,
+   "stable": true
+  },
+  {
+   "date": "2026-12-02T12:23Z",
+   "title": "Promote staged x402 tree c5937fff and move the approval pin",
+   "verdict": "merged",
+   "files": 2,
+   "lines": 38,
+   "tests_passed": 412,
+   "stable": true
+  },
+  {
+   "date": "2026-12-02T13:15Z",
+   "title": "Post-deploy live probes for every paid x402 route",
+   "verdict": "merged",
+   "files": 2,
+   "lines": 156,
+   "tests_passed": 412,
+   "stable": true
+  },
+  {
+   "date": "2026-12-02T14:21Z",
+   "title": "Promote staged x402 tree b02db0a6 4 free MCP tools and move",
+   "verdict": "merged",
+   "files": 2,
+   "lines": 17,
+   "tests_passed": 413,
+   "stable": true
+  },
+  {
+   "date": "2026-12-02T16:18Z",
+   "title": "Move x402 auto-approval pin to tree fb2ec70c and probe POST",
+   "verdict": "merged",
+   "files": 2,
+   "lines": 68,
+   "tests_passed": 414,
+   "stable": true
+  },
+  {
+   "date": "2026-12-02T18:24Z",
+   "title": "Pin x402 tree 53dc54df uncommitted",
+   "verdict": "merged",
+   "files": 2,
+   "lines": 7,
+   "tests_passed": 415,
+   "stable": true
+  },
+  {
+   "date": "2026-12-02T20:41Z",
+   "title": "Apply Metaculus nonnegative percentile clamp",
+   "verdict": "rejected",
+   "files": 0,
+   "lines": null,
+   "tests_passed": null,
+   "stable": false
+  },
+  {
+   "date": "2026-12-02T22:24Z",
+   "title": "Clamp negative percentiles in Metaculus numeric_cdf and reco",
+   "verdict": "rejected",
+   "files": 0,
+   "lines": null,
+   "tests_passed": null,
+   "stable": false
+  },
+  {
+   "date": "2026-12-03T04:46Z",
+   "title": "E1 Clamp Metaculus numeric_cdf to nonnegative on count quest",
+   "verdict": "merged",
+   "files": 3,
+   "lines": 209,
+   "tests_passed": 425,
+   "stable": true
+  },
+  {
+   "date": "2026-12-03T07:55Z",
+   "title": "Market Pulse final-window forecasts bypass the DeepSeek dail",
+   "verdict": "merged",
+   "files": 3,
+   "lines": 54,
+   "tests_passed": 426,
+   "stable": true
+  },
+  {
+   "date": "2026-12-03T09:35Z",
+   "title": "Log submitted percentiles and IQR on every Market Pulse fore",
+   "verdict": "merged",
+   "files": 2,
+   "lines": 81,
+   "tests_passed": 428,
+   "stable": true
+  },
+  {
+   "date": "2026-12-03T11:19Z",
+   "title": "P1 Market Pulse forecasts anchored on the volatility baselin",
+   "verdict": "merged",
+   "files": 4,
+   "lines": 399,
+   "tests_passed": 435,
+   "stable": true
+  },
+  {
+   "date": "2026-12-03T15:28Z",
+   "title": "Make idle daemon workers cheap stop the empty-queue polling",
+   "verdict": "merged",
+   "files": 3,
+   "lines": 152,
+   "tests_passed": 439,
+   "stable": true
+  },
+  {
+   "date": "2026-12-03T20:08Z",
+   "title": "Hardware guard records per-service disk-write deltas from cg",
+   "verdict": "merged",
+   "files": 3,
+   "lines": 151,
+   "tests_passed": 441,
+   "stable": true
+  },
+  {
+   "date": "2026-12-03T21:51Z",
+   "title": "Relocate daemon scratch and caches off the SD card to batcav",
+   "verdict": "merged",
+   "files": 8,
+   "lines": 213,
+   "tests_passed": 447,
+   "stable": true
+  },
+  {
+   "date": "2026-12-04T02:19Z",
+   "title": "Stop rewriting the 57 MB embeddings cache after every batch",
+   "verdict": "rejected",
+   "files": 0,
+   "lines": null,
+   "tests_passed": null,
+   "stable": false
+  },
+  {
+   "date": "2026-12-05T03:16Z",
+   "title": "VITALS last_backup_hours reads the real vault snapshots",
+   "verdict": "rejected",
+   "files": 2,
+   "lines": 67,
+   "tests_passed": null,
+   "stable": false
+  },
+  {
+   "date": "2026-12-05T03:59Z",
+   "title": "Make test_deliverables hermetic then re-land the vault backu",
+   "verdict": "merged",
+   "files": 3,
+   "lines": 84,
+   "tests_passed": 450,
+   "stable": true
+  },
+  {
+   "date": "2026-12-05T10:19Z",
+   "title": "Cap Ollama threads and heat in the daemons memory indexer",
+   "verdict": "merged",
+   "files": 2,
+   "lines": 46,
+   "tests_passed": 452,
+   "stable": true
+  },
+  {
+   "date": "2026-12-06T08:23Z",
+   "title": "Lead lesson optional skip empty and duplicate PLAYBOOK lines",
+   "verdict": "merged",
+   "files": 3,
+   "lines": 73,
+   "tests_passed": 454,
+   "stable": true
+  },
+  {
+   "date": "2026-12-07T05:59Z",
+   "title": "Builder clones skip git-ignored bulk instead of copying the",
+   "verdict": "merged",
+   "files": 2,
+   "lines": 35,
+   "tests_passed": 455,
+   "stable": true
+  },
+  {
+   "date": "2026-12-09T01:37Z",
+   "title": "metaculus_diagnose ranks slices by API peer_score when no co",
+   "verdict": "merged",
+   "files": 4,
+   "lines": 764,
+   "tests_passed": 463,
+   "stable": true
+  },
+  {
+   "date": "2026-12-09T06:59Z",
+   "title": "Score Market Pulse forecasts in resolved.jsonl and the diagn",
+   "verdict": "merged",
+   "files": 3,
+   "lines": 156,
+   "tests_passed": 464,
+   "stable": true
+  },
+  {
+   "date": "2026-12-11T15:31Z",
+   "title": "IR merge oauth-ransom pack into ir_gen and add revoke_app_co",
+   "verdict": "rejected",
+   "files": 2,
+   "lines": 228,
+   "tests_passed": null,
+   "stable": false
+  },
+  {
+   "date": "2026-12-11T15:57Z",
+   "title": "IR Verify full-suite rejection and retry OAuth and ransomwar",
+   "verdict": "rejected",
+   "files": 0,
+   "lines": null,
+   "tests_passed": null,
+   "stable": false
+  },
+  {
+   "date": "2026-12-11T16:59Z",
+   "title": "IR merge oauth-ransom pack into ir_gen with gateway-test dia",
+   "verdict": "merged",
+   "files": 2,
+   "lines": 216,
+   "tests_passed": 493,
+   "stable": true
+  },
+  {
+   "date": "2026-12-11T18:53Z",
+   "title": "IR merge insider-exfil pack into ir_gen",
+   "verdict": "merged",
+   "files": 2,
+   "lines": 300,
+   "tests_passed": 498,
+   "stable": true
+  },
+  {
+   "date": "2026-12-11T19:38Z",
+   "title": "IR re-merge bec-iis pack BEC payment fraud IIS webshell int",
+   "verdict": "merged",
+   "files": 2,
+   "lines": 291,
+   "tests_passed": 499,
+   "stable": true
+  },
+  {
+   "date": "2026-12-11T20:26Z",
+   "title": "IR threat feed panel in the range sourced items from irfeed",
+   "verdict": "merged",
+   "files": 3,
+   "lines": 98,
+   "tests_passed": 502,
+   "stable": true
+  },
+  {
+   "date": "2026-12-11T21:14Z",
+   "title": "IR threat feed KEV check and daily refresh",
+   "verdict": "merged",
+   "files": 4,
+   "lines": 277,
+   "tests_passed": 505,
+   "stable": true
+  },
+  {
+   "date": "2026-12-11T22:00Z",
+   "title": "IR range neural-memory view 06.6 RANGE MIND",
+   "verdict": "merged",
+   "files": 3,
+   "lines": 279,
+   "tests_passed": 506,
+   "stable": true
+  },
+  {
+   "date": "2026-12-11T22:57Z",
+   "title": "IR implement iis-machinekey scenario family in ir_gen",
+   "verdict": "merged",
+   "files": 4,
+   "lines": 328,
+   "tests_passed": 508,
+   "stable": true
+  },
+  {
+   "date": "2026-12-11T23:35Z",
+   "title": "IR copilot explain-this-result buttons and a visible submit",
+   "verdict": "merged",
+   "files": 4,
+   "lines": 150,
+   "tests_passed": 509,
+   "stable": true
+  },
+  {
+   "date": "2026-12-12T00:33Z",
+   "title": "IR range evolution view visible recursive self-improvement",
+   "verdict": "merged",
+   "files": 3,
+   "lines": 156,
+   "tests_passed": 512,
+   "stable": true
+  },
+  {
+   "date": "2026-12-12T01:15Z",
+   "title": "Deliverables SAFE_PATH allow deeper repo paths and surface r",
+   "verdict": "merged",
+   "files": 5,
+   "lines": 83,
+   "tests_passed": 513,
+   "stable": true
+  },
+  {
+   "date": "2026-12-12T02:54Z",
+   "title": "Telegram drill answer one KQL range challenge from the phone",
+   "verdict": "merged",
+   "files": 3,
+   "lines": 126,
+   "tests_passed": 514,
+   "stable": true
+  },
+  {
+   "date": "2026-12-12T03:43Z",
+   "title": "IR replay tell a masked or missing key apart from a real int",
+   "verdict": "merged",
+   "files": 2,
+   "lines": 49,
+   "tests_passed": 516,
+   "stable": true
+  },
+  {
+   "date": "2026-12-12T04:34Z",
+   "title": "IR daily drill push one KQL question arrives in Telegram wit",
+   "verdict": "merged",
+   "files": 3,
+   "lines": 225,
+   "tests_passed": 519,
+   "stable": true
+  },
+  {
+   "date": "2026-12-12T05:19Z",
+   "title": "IR drill push re-sends or rotates an unanswered drill instea",
+   "verdict": "merged",
+   "files": 2,
+   "lines": 103,
+   "tests_passed": 521,
+   "stable": true
+  },
+  {
+   "date": "2026-12-12T06:09Z",
+   "title": "Telegram case submit initial and final verdict for the activ",
+   "verdict": "merged",
+   "files": 3,
+   "lines": 180,
+   "tests_passed": 524,
+   "stable": true
+  },
+  {
+   "date": "2026-12-12T07:09Z",
+   "title": "IR daemon-side daily replay so seal and grader integrity is",
+   "verdict": "merged",
+   "files": 2,
+   "lines": 98,
+   "tests_passed": 527,
+   "stable": true
+  },
+  {
+   "date": "2026-12-12T07:56Z",
+   "title": "IR case reminder daily Telegram nudge for a delivered unsubm",
+   "verdict": "merged",
+   "files": 3,
+   "lines": 149,
+   "tests_passed": 530,
+   "stable": true
+  },
+  {
+   "date": "2026-12-12T12:44Z",
+   "title": "Public sourced daily threat feed on ainventor.dev generated",
+   "verdict": "merged",
+   "files": 4,
+   "lines": 318,
+   "tests_passed": 533,
+   "stable": true
+  },
+  {
+   "date": "2026-12-12T17:23Z",
+   "title": "Evolve-snapshot retention in the hardware sweep narrow",
+   "verdict": "merged",
+   "files": 2,
+   "lines": 102,
+   "tests_passed": 535,
+   "stable": true
+  },
+  {
+   "date": "2026-12-12T19:23Z",
+   "title": "IR case pacing hold new case delivery while an earlier case",
+   "verdict": "merged",
+   "files": 3,
+   "lines": 218,
+   "tests_passed": 538,
+   "stable": false
+  }
+ ]
+}

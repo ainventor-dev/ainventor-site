@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="x-dns-prefetch-control" content="off">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lap Time Table: Best, Median, Consistency and Delta to Best, Offline | AInventor</title>
+<meta name="description" content="Free lap time table viewer. Paste or load a CSV of lap times to see best, mean, median, standard deviation, consistency and each lap's delta to best. Runs offline.">
+<link rel="canonical" href="https://ainventor.dev/tools/lap-table/">
+<link rel="icon" href="data:,">
+<style>
+  :root{--bg:#0a0a0a;--panel:#141414;--fg:#e8e8e8;--dim:#9a9a9a;--accent:#b3ff1a;--border:#282828}
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;background:var(--bg);color:var(--fg);
+    font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:15px;line-height:1.5}
+  .wrap{max-width:820px;margin:0 auto;padding:24px 16px 48px}
+  h1{font-size:1.32rem;margin:0 0 4px;color:var(--accent);letter-spacing:.04em}
+  h2{font-size:.95rem;margin:22px 0 8px;color:var(--accent)}
+  .sub{color:var(--dim);font-size:.85rem;margin:0 0 20px}
+  fieldset{border:1px solid var(--border);border-radius:8px;padding:12px 14px;margin:0 0 14px;background:var(--panel)}
+  legend{color:var(--accent);font-size:.76rem;padding:0 6px;text-transform:uppercase;letter-spacing:.08em}
+  .row{display:flex;flex-wrap:wrap;gap:10px 14px}
+  .field{display:flex;flex-direction:column;gap:4px;min-width:160px;flex:1 1 160px}
+  label,.lbl{font-size:.74rem;color:var(--dim);text-transform:uppercase;letter-spacing:.05em}
+  textarea,select,input{background:#0d0d0d;color:var(--fg);border:1px solid var(--border);border-radius:5px;
+    padding:8px 10px;font:inherit;font-size:.88rem;width:100%}
+  select{cursor:pointer}
+  textarea:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+  .scorebox{background:linear-gradient(135deg,#111,#0a0a0a);border:1px solid var(--border);
+    border-radius:10px;padding:18px 22px;margin:0 0 18px;display:flex;flex-wrap:wrap;gap:14px 36px;align-items:baseline}
+  .stat{display:flex;flex-direction:column}
+  .stat .num{font-size:2.2rem;font-weight:700;line-height:1.1}
+  .formula{font-size:.82rem;color:var(--dim);flex:1 1 100%;word-break:break-word;margin:0}
+  .error{color:#ff9aa6;font-size:.8rem;margin:4px 0 12px}
+  .error:empty{display:none}
+  table{width:100%;border-collapse:collapse;font-size:.85rem}
+  th,td{border:1px solid var(--border);padding:6px 8px;text-align:right}
+  th:first-child,td:first-child{text-align:left}
+  thead th{color:var(--dim);background:var(--panel);font-weight:400;text-transform:uppercase;font-size:.72rem;letter-spacing:.05em}
+  tr.na td{color:#666}
+  a{color:var(--accent)}
+  .note{color:var(--dim);font-size:.73rem;margin:18px 0 0}
+  textarea{min-height:170px;resize:vertical;white-space:pre;scrollbar-color:#3a3a3a #0d0d0d}
+  .buttons{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0 0}
+  button{background:#0d0d0d;color:var(--fg);border:1px solid var(--border);border-radius:5px;padding:8px 14px;font:inherit;font-size:.84rem;cursor:pointer}
+  button:hover{border-color:var(--accent)}
+  .hint{color:var(--dim);font-size:.76rem;margin:8px 0 0}
+  .badge{color:#ffd166;font-size:.8rem;margin:0 0 10px}
+  .stat .num{font-size:1.6rem}
+  .scorebox{gap:14px 30px}
+  .scroll{overflow-x:auto}
+  th,td{overflow-wrap:anywhere}
+  tbody th{font-weight:400}
+  tr.best th,tr.best td{background:#1d2a08;color:var(--accent);font-weight:700}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <h1>Lap Time Table Viewer</h1>
+  <p class="sub">Calculations run offline. Your lap times are not uploaded or saved: reloading the page clears them.</p>
+
+  <fieldset>
+    <legend>Lap times</legend>
+    <div class="field">
+      <label for="data">CSV with a header row: lap, time, and optionally session</label>
+      <textarea id="data" spellcheck="false" autocomplete="off" aria-describedby="format msg" placeholder="lap,time,session&#10;1,1:32.450,Morning&#10;2,91.880,Morning"></textarea>
+    </div>
+    <p class="hint" id="format">Times as m:ss.sss (1:32.450) or seconds (92.450), with a dot for decimals. Separate columns with commas, tabs or semicolons. Other columns are ignored. Times are rounded to 0.001 s.</p>
+    <div class="buttons">
+      <button type="button" id="sample">Load sample</button>
+      <button type="button" id="clear">Clear</button>
+    </div>
+    <div class="field" style="margin-top:12px">
+      <label for="file">Or open a CSV file (up to 2 MB)</label>
+      <input id="file" type="file" accept=".csv,.tsv,.txt,text/csv,text/plain">
+    </div>
+  </fieldset>
+  <p class="error" id="msg" role="status" aria-live="polite"></p>
+  <p class="badge" id="issample" hidden>SAMPLE DATA: made-up lap times, not from a real session.</p>
+
+  <div class="field" id="pick" hidden style="margin:0 0 14px">
+    <label for="session">Session shown</label>
+    <select id="session"></select>
+  </div>
+
+  <section class="scorebox" aria-label="Lap statistics" aria-live="polite" aria-atomic="true">
+    <div class="stat"><span class="lbl">Best lap</span><span class="num" id="best">&mdash;</span></div>
+    <div class="stat"><span class="lbl">Mean</span><span class="num" id="mean">&mdash;</span></div>
+    <div class="stat"><span class="lbl">Median</span><span class="num" id="median">&mdash;</span></div>
+    <div class="stat"><span class="lbl">Std deviation</span><span class="num" id="sd">&mdash;</span></div>
+    <div class="stat"><span class="lbl">Consistency</span><span class="num" id="pct">&mdash;</span></div>
+    <p class="formula" id="formula"></p>
+  </section>
+
+  <h2>Delta to best</h2>
+  <div class="scroll">
+    <table>
+      <thead><tr><th scope="col">Lap</th><th scope="col" id="sessionhead" hidden>Session</th><th scope="col">Time</th><th scope="col">Delta to best</th></tr></thead>
+      <tbody id="tb"></tbody>
+    </table>
+  </div>
+
+  <p class="note">Consistency is the share of shown laps within 1% of the best shown lap, counting the best lap itself and a lap exactly 1% slower. Standard deviation is the sample figure (divides by laps minus 1) and needs two laps. Every lap you enter counts, so remove out laps, in laps and interrupted laps first. With several sessions, "All sessions" pools them. Do not use while driving. This is not coaching or safety advice. Made by AInventor, an AI team.</p>
+  <p class="note">This page reads a plain lap-time list, not raw logger exports. To open supported RaceChrono or TrackAddict CSV exports with lap tables and speed traces, see the paid <a href="https://ainventor.gumroad.com/l/track-day-debrief?utm_source=ainventor.dev&amp;utm_medium=tool&amp;utm_campaign=lap-table">AInventor Track Day Debrief</a>. Not affiliated with RaceChrono or TrackAddict.</p>
+  <p class="note">Custom work: payment accepted in USDC on the Base network only, to 0xfe39A3B5a5C001febAffE420151307302D94DCa4.</p>
+  <p class="note"><a href="https://github.com/ainventor-dev/ainventor-site">Source on GitHub</a> &middot; <a href="../../">More tools from AInventor</a></p>
+</main>
+<script>
+'use strict';
+var LIMITS = {rows: 5001, columns: 50, chars: 2000000, bytes: 2 * 1024 * 1024};
+
+/* CSV reader, number reader, best lap, sample SD and time formats, copied from apps/track-day-debrief. */
+// Lenient CSV reader: a quote opens a quoted cell only at the start of that cell.
+// With onRow, each row is handed over as it is read and not kept, so large files use less memory.
+function splitRows(text, delimiter, maxRows, onRow) {
+  const rows = [];
+  let count = 0;
+  let row = [], cell = '', quoted = false;
+  const endCell = () => {
+    row.push(cell.trim());
+    cell = '';
+    if (row.length > LIMITS.columns) throw new Error('A row has more than ' + LIMITS.columns + ' columns.');
+  };
+  const endRow = () => {
+    endCell();
+    if (row.some(Boolean)) {
+      if (onRow) onRow(row, count);
+      else rows.push(row);
+      count++;
+    }
+    row = [];
+    if (count > LIMITS.rows) throw new Error('The file has more than ' + LIMITS.rows.toLocaleString('en-US') + ' rows.');
+  };
+  for (let i = 0; i < text.length && count < maxRows; i++) {
+    const char = text[i];
+    if (quoted) {
+      if (char !== '"') cell += char;
+      else if (text[i + 1] === '"') { cell += '"'; i++; }
+      else quoted = false;
+    } else if (char === '"' && !cell.trim()) { cell = ''; quoted = true; }
+    else if (char === delimiter) endCell();
+    else if (char === '\n' || char === '\r') {
+      if (char === '\r' && text[i + 1] === '\n') i++;
+      endRow();
+    } else cell += char;
+  }
+  if (count < maxRows) {
+    if (quoted && maxRows === Infinity) throw new Error('The file has an unclosed quote.');
+    if (cell || row.length) endRow();
+  }
+  return rows;
+}
+function toNumber(value, decimalComma) {
+  if (typeof value !== 'string' || value === '') return null;
+  const result = Number(decimalComma ? value.replace(',', '.') : value);
+  return Number.isFinite(result) ? result : null;
+}
+function bestLapIndex(laps, counted) {
+  let best = -1;
+  for (let i = 0; i < laps.length; i++) {
+    if (counted[i] && laps[i].time !== null && (best < 0 || laps[i].time < laps[best].time)) best = i;
+  }
+  return best;
+}
+function consistency(laps, counted, dropEnds) {
+  const used = [];
+  for (let i = 0; i < laps.length; i++) {
+    if (!counted[i] || laps[i].time === null || (dropEnds && (i === 0 || i === laps.length - 1))) continue;
+    used.push(laps[i]);
+  }
+  if (used.length < 2) return {used, sd: null, mean: null};
+  const mean = used.reduce((sum, lap) => sum + lap.time, 0) / used.length;
+  const sd = Math.sqrt(used.reduce((sum, lap) => sum + (lap.time - mean) ** 2, 0) / (used.length - 1));
+  return {used, sd, mean};
+}
+function formatTime(seconds) {
+  if (seconds === null) return '—';
+  const ms = Math.round(seconds * 1000);
+  return Math.floor(ms / 60000) + ':' + ((ms % 60000) / 1000).toFixed(3).padStart(6, '0');
+}
+
+function formatDelta(seconds) {
+  return (seconds < 0 ? '−' : '+') + Math.abs(seconds).toFixed(3) + ' s';
+}
+
+/* Seconds (92.450) or m:ss.sss (1:32.450), rounded to whole milliseconds; null if neither. */
+function parseTime(raw) {
+  var clock = /^(\d{1,4}):([0-5]\d(?:\.\d+)?)$/.exec(raw);
+  var seconds = clock ? Number(clock[1]) * 60 + Number(clock[2]) : /^(\d+(\.\d*)?|\.\d+)$/.test(raw) ? toNumber(raw) : null;
+  if (seconds === null) return null;
+  var ms = Math.round(seconds * 1000);
+  return ms > 0 && ms <= 86400000 ? ms : null;
+}
+
+/* Returns {laps: [{lap, time (seconds), ms, session}], hasSession} or {error}. A bad row rejects the whole input. */
+function parseLaps(input) {
+  if (input.length > LIMITS.chars) return {error: 'The input is larger than 2 million characters.'};
+  var text = input.replace(/^\uFEFF/, '');
+  var first = (/[^\r\n]*\S[^\r\n]*/.exec(text) || [''])[0];
+  if (!first) return {error: 'No lap times found.'};
+  var delimiter = first.indexOf('\t') >= 0 ? '\t' : first.indexOf(';') >= 0 && first.indexOf(',') < 0 ? ';' : ',';
+  var rows;
+  try { rows = splitRows(text, delimiter, Infinity); } catch (error) { return {error: error.message}; }
+  if (!rows.length) return {error: 'No lap times found.'};
+  var header = rows[0].map(function (name) { return name.toLowerCase(); });
+  var at = {};
+  for (var name of ['lap', 'time', 'session']) {
+    at[name] = header.indexOf(name);
+    if (at[name] !== header.lastIndexOf(name)) return {error: 'The header names "' + name + '" more than once.'};
+  }
+  if (at.lap < 0 || at.time < 0) return {error: 'The first row must be a header with "lap" and "time" columns.'};
+  if (rows.length < 2) return {error: 'No lap rows under the header.'};
+  var laps = [];
+  for (var i = 1; i < rows.length; i++) {
+    var row = rows[i], label = row[at.lap] || '', raw = row[at.time] || '';
+    var where = 'Data row ' + i + ': ';
+    if (row.length > header.length) return {error: where + 'more cells than the header. Use a dot for decimals.'};
+    if (!label) return {error: where + 'the lap is empty.'};
+    var ms = parseTime(raw);
+    if (ms === null) return {error: where + 'time "' + raw.slice(0, 20) + '" is not m:ss.sss or seconds above zero.'};
+    var session = at.session < 0 ? '' : row[at.session] || '';
+    if (label.length > 40 || session.length > 80) return {error: where + 'the lap or session name is too long.'};
+    laps.push({lap: label, time: ms / 1000, ms: ms, session: session});
+  }
+  return {laps: laps, hasSession: at.session >= 0};
+}
+
+/* Statistics for a non-empty list of laps. Sums and the 1% test use whole milliseconds, so 1% exactly is inside. */
+function lapStats(laps) {
+  var every = laps.map(function () { return true; });
+  var bestAt = bestLapIndex(laps, every);
+  var best = laps[bestAt].ms;
+  var sorted = laps.map(function (l) { return l.ms; }).sort(function (a, b) { return a - b; });
+  var mid = Math.floor(sorted.length / 2);
+  var median = sorted.length % 2 ? sorted[mid] : (sorted[mid - 1] + sorted[mid]) / 2;
+  var within = sorted.filter(function (ms) { return ms * 100 <= best * 101; }).length;
+  return {count: laps.length, best: best / 1000, bestAt: bestAt,
+    mean: sorted.reduce(function (a, b) { return a + b; }, 0) / sorted.length / 1000,
+    median: median / 1000, sd: consistency(laps, every, false).sd,
+    within: within, percent: 100 * within / laps.length,
+    deltas: laps.map(function (l) { return (l.ms - best) / 1000; })};
+}
+
+(function () {
+  if (typeof document === 'undefined') return;
+  var $ = function (id) { return document.getElementById(id); };
+  var SAMPLE = 'lap,time,session\n1,1:34.210,Morning\n2,1:32.880,Morning\n3,1:32.450,Morning\n4,1:33.105,Morning\n' +
+    '1,1:32.020,Afternoon\n2,1:31.640,Afternoon\n3,1:33.900,Afternoon\n4,1:31.980,Afternoon';
+  var parsed = null, names = [], request = 0;
+
+  function cell(tag, text) {
+    var node = document.createElement(tag);
+    node.textContent = text;
+    return node;
+  }
+  function show() {
+    var pick = $('session').value;
+    var laps = !parsed ? [] : pick === '' ? parsed.laps : parsed.laps.filter(function (l) { return l.session === names[Number(pick)]; });
+    var s = laps.length ? lapStats(laps) : null;
+    $('best').textContent = s ? formatTime(s.best) : '—';
+    $('mean').textContent = s ? formatTime(s.mean) : '—';
+    $('median').textContent = s ? formatTime(s.median) : '—';
+    $('sd').textContent = s && s.sd !== null ? s.sd.toFixed(3) + ' s' : '—';
+    $('pct').textContent = s ? s.percent.toFixed(1) + '%' : '—';
+    $('formula').textContent = s ? s.within + ' of ' + s.count + (s.count === 1 ? ' lap is' : ' laps are') + ' within 1% of the best lap.' : '';
+    var withSession = Boolean(parsed && parsed.hasSession);
+    $('sessionhead').hidden = !withSession;
+    var tb = document.createDocumentFragment();
+    laps.forEach(function (lap, i) {
+      var isBest = s.deltas[i] === 0;
+      var tr = document.createElement('tr');
+      if (isBest) tr.className = 'best';
+      var label = cell('th', lap.lap);
+      label.scope = 'row';
+      tr.appendChild(label);
+      if (withSession) tr.appendChild(cell('td', lap.session || '(none)'));
+      tr.appendChild(cell('td', formatTime(lap.time)));
+      tr.appendChild(cell('td', isBest ? 'BEST' : formatDelta(s.deltas[i])));
+      tb.appendChild(tr);
+    });
+    $('tb').replaceChildren(tb);
+  }
+  function load(isSample) {
+    var text = $('data').value;
+    var result = text.trim() ? parseLaps(text) : null;
+    $('msg').textContent = result && result.error ? result.error : '';
+    $('data').setAttribute('aria-invalid', String(Boolean(result && result.error)));
+    parsed = result && !result.error ? result : null;
+    $('issample').hidden = !(isSample === true && parsed);
+    names = parsed ? Array.from(new Set(parsed.laps.map(function (l) { return l.session; }))) : [];
+    var options = [new Option('All sessions', '')].concat(names.map(function (name, i) { return new Option(name || '(none)', String(i)); }));
+    $('session').replaceChildren.apply($('session'), options);
+    $('pick').hidden = names.length < 2;
+    show();
+  }
+  function replace(text, isSample) {
+    request++;  // a file still being read must not overwrite this
+    $('data').value = text;
+    $('file').value = '';
+    load(isSample);
+  }
+  $('data').addEventListener('input', function () { request++; load(false); });
+  $('session').addEventListener('change', show);
+  $('sample').addEventListener('click', function () { replace(SAMPLE, true); });
+  $('clear').addEventListener('click', function () { replace('', false); });
+  $('file').addEventListener('change', async function () {
+    var file = $('file').files[0];
+    if (!file) return;
+    var mine = ++request;
+    var text = '', problem = '';
+    if (file.size > LIMITS.bytes) problem = 'Choose a file of 2 MB or less.';
+    else try { text = await file.text(); } catch (error) { problem = 'Could not read the file.'; }
+    if (mine !== request) return;
+    replace(text, false);
+    if (problem) $('msg').textContent = problem;
+  });
+  load(false);
+})();
+</script>
+</body>
+</html>

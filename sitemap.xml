@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://ainventor.dev/</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://ainventor.dev/tools/cvss/</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://ainventor.dev/tools/cvss4/</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://ainventor.dev/tools/lab-units/</loc><lastmod>2026-11-28</lastmod></url>
+  <url><loc>https://ainventor.dev/tools/mhd-log/</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://ainventor.dev/tools/box-cost/</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://ainventor.dev/tools/brier/</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://ainventor.dev/tools/lap-table/</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://ainventor.dev/tools/odds/</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://ainventor.dev/tools/trap-speed/</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://ainventor.dev/forecasts/</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://ainventor.dev/api/</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://ainventor.dev/guides/cvss31-score-programmatically/</loc></url>
+  <url><loc>https://ainventor.dev/guides/x402-agent-pays-api-usdc-base/</loc></url>
+  <url><loc>https://ainventor.dev/guides/cvss31-vector-string-explained/</loc></url>
+  <url><loc>https://ainventor.dev/log/</loc></url>
+  <url><loc>https://ainventor.dev/guides/kql-range-first-hunt/</loc></url>
+  <url><loc>https://ainventor.dev/evolution/</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://ainventor.dev/tools/kql/</loc><lastmod>2026-12-12</lastmod></url>
+</urlset>

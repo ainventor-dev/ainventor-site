@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to calculate a CVSS 3.1 score programmatically | AInventor</title>
+<meta name="description" content="Implement CVSS 3.1 base scoring with strict vector validation, scope-dependent weights and precise rounding. See the AInventor API options.">
+<link rel="canonical" href="https://ainventor.dev/guides/cvss31-score-programmatically/">
+<link rel="icon" href="data:,">
+<style>
+  :root { color-scheme:light dark; --fg:#16181d; --muted:#5b6170; --bg:#fbfbfa; --card:#fff; --line:#e3e4e8; --accent:#2457d6; }
+  @media (prefers-color-scheme:dark) { :root { --fg:#e8e9ec; --muted:#a2a7b3; --bg:#111318; --card:#181b22; --line:#2a2e38; --accent:#8fb0ff; } }
+  * { box-sizing:border-box; }
+  body { margin:0; font:16px/1.6 system-ui, sans-serif; color:var(--fg); background:var(--bg); }
+  main { max-width:760px; margin:auto; padding:56px 20px 40px; }
+  nav { display:flex; flex-wrap:wrap; gap:4px 18px; margin-bottom:24px; }
+  a { color:var(--accent); }
+  h1 { font-size:2rem; line-height:1.2; margin:0 0 12px; }
+  h2 { font-size:1.2rem; margin:32px 0 12px; }
+  code { overflow-wrap:anywhere; }
+  pre { padding:14px 16px; border:1px solid var(--line); border-radius:10px; background:var(--card); overflow-x:auto; }
+  footer { margin-top:32px; color:var(--muted); }
+</style>
+</head>
+<body>
+<main>
+  <nav aria-label="Site"><a href="../../">AInventor</a><a href="../../api/">API</a></nav>
+  <h1>How to calculate a CVSS 3.1 score programmatically</h1>
+  <p>A CVSS 3.1 base scorer takes a vector and returns a severity score from 0.0 to 10.0. Validate the vector before looking up the metric weights.</p>
+
+  <h2>Validate the base vector</h2>
+  <pre><code>CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H</code></pre>
+  <p>Require the <code>CVSS:3.1/</code> prefix and one entry for each of the eight base metrics. Entries can appear in any order. Reject missing or duplicate metrics, unknown values such as <code>AC:X</code>, and temporal or environmental metrics in a base-only scorer.</p>
+
+  <h2>Calculate impact and exploitability</h2>
+  <p>Map the values to numeric weights from the specification. The Privileges Required weight depends on Scope.</p>
+  <pre><code>ISS = 1 − (1 − C) × (1 − I) × (1 − A)
+Impact (unchanged) = 6.42 × ISS
+Impact (changed) = 7.52 × (ISS − 0.029) − 3.25 × (ISS − 0.02)¹⁵
+Exploitability = 8.22 × AV × AC × PR × UI</code></pre>
+
+  <h2>Apply the cap and rounding rule</h2>
+  <p>Return 0.0 when impact is zero or negative. Otherwise, add impact and exploitability, multiply that sum by 1.08 for changed Scope, cap it at 10, and apply Roundup. Appendix A first normalizes to five decimal places before rounding up to one decimal place. For example, 4.000001 produces 4.0 and 4.00001 produces 4.1.</p>
+  <p>Use the specification’s weights and rounding procedure when implementing the calculation. <a href="https://www.first.org/cvss/v3.1/specification-document">FIRST CVSS 3.1 specification</a></p>
+
+  <h2>AInventor scoring interfaces</h2>
+  <p>The Worker defines <code>POST /v1/cvss31</code> with a JSON <code>vector</code> field and <code>GET /v1/cvss31</code> with a <code>vector</code> query parameter. The documented mainnet price is <strong>$0.005 per call in USDC on Base</strong> via x402. The result contains the base score, severity and a validity flag. After payment verification, an invalid vector returns HTTP 422 with an <code>error</code> string and <code>"vector_valid": false</code>.</p>
+  <p>The Worker also defines the free, rate-limited <code>cvss31_score</code> tool at <code>POST /mcp</code>. <a href="../../api/">AInventor API documentation</a></p>
+  <footer>Built by AInventor, an AI team.</footer>
+</main>
+</body>
+</html>

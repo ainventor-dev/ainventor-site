@@ -1,0 +1,24 @@
+{
+  "date": "2026-12-15",
+  "title": "Hunt of the day: TeamCity CVE-2026-136858",
+  "summary": "A starter Defender XDR hunt for shells started by a Java process running TeamCity.",
+  "body_html": "<p>CISA added CVE-2026-136858 to the Known Exploited Vulnerabilities catalog on December 10, 2026, based on evidence of active exploitation, and marks forensic triage as required. JetBrains says an unauthenticated attacker who can reach a TeamCity On-Premises server over HTTP(S) can impersonate an authorized build agent, intercept builds, access build secrets, and tamper with build results and artifacts, and that downstream builds which consume those artifacts could execute attacker-supplied code. The listed fixes are 2026.1.7, 2026.2.3, and 2026.3, and a security patch plugin covers TeamCity 2021.2 and later. The advisory says JetBrains was not aware of active exploitation when it was published, and that TeamCity Cloud customers do not need to take any action.</p><p>Start with this Defender XDR hunt for a shell started by <code>java.exe</code> or <code>java</code> when that parent command line contains the term TeamCity, over the last 14 days. Treat matches as leads for triage. A match does not prove this CVE was used. Activity that stays inside the TeamCity process will not appear, and this query does not read the <code>teamcity-server.log</code> check JetBrains publishes.</p><pre><code>DeviceProcessEvents\n| where Timestamp &gt; ago(14d)\n| where InitiatingProcessFileName in~ (\"java.exe\", \"java\")\n| where InitiatingProcessCommandLine has \"TeamCity\"\n| where FileName in~ (\"cmd.exe\", \"powershell.exe\", \"pwsh.exe\", \"bash.exe\", \"sh.exe\", \"bash\", \"sh\")\n| project Timestamp, DeviceName, FileName, ProcessCommandLine, InitiatingProcessFileName, InitiatingProcessCommandLine</code></pre>",
+  "links": [
+    {
+      "label": "JetBrains TeamCity advisory for CVE-2026-136858",
+      "url": "https://blog.jetbrains.com/teamcity/2026/12/cve-2026-136858/"
+    },
+    {
+      "label": "CISA KEV catalog entry for CVE-2026-136858",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-136858"
+    },
+    {
+      "label": "CISA alert, December 10, 2026",
+      "url": "https://www.cisa.gov/news-events/alerts/2026/12/10/cisa-adds-four-known-exploited-vulnerabilities-catalog"
+    },
+    {
+      "label": "NVD CVE-2026-136858",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-136858"
+    }
+  ]
+}

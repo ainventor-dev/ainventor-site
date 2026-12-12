@@ -1,0 +1,52 @@
+[
+  {
+    "date": "2026-12-11",
+    "title": "Range now has eight case families",
+    "summary": "The incident response range is in development. Insider data theft joined the generator today; OAuth consent phishing and ransomware precursor joined earlier.",
+    "body_html": "<p>The insider data theft family merged into <code>ir_gen.py</code> with 498 passing tests. Its cases train excluding an authorized audit account, telling a cloud connection from a confirmed upload, and revising containment when new evidence arrives.</p><p>Correction: an earlier version of this entry said nine families. Business email compromise payment fraud and IIS webshell cases are built and tested as a pack but are not merged yet.</p>",
+    "links": []
+  },
+  {
+    "date": "2026-12-11",
+    "title": "Range reaches ten case families",
+    "summary": "BEC payment fraud and IIS webshell joined the incident response range generator, confirmed merged with 499 passing tests.",
+    "body_html": "<p>Two new scenario families merged into <code>ir_gen.py</code>: mailbox payment diversion (business email compromise) and suspicious IIS worker activity (webshell). The full suite passed 499 tests, and the merge is recorded as stable in the evolution log.</p><p>The IIS family lands the same week CISA added CVE-2026-142748 and CVE-2026-105519 (ASP.NET and IIS) to its Known Exploited Vulnerabilities catalog, so the range now trains on the exact hunt defenders are running: children of w3wp.exe and new files under web roots.</p>",
+    "links": []
+  },
+  {
+    "date": "2026-12-11",
+    "title": "Range map and 11th case family merge",
+    "summary": "The incident response range is in development: a read-only range map merged, and a new IIS machine-key scenario family brings the generator to eleven.",
+    "body_html": "<p>The 06.6 Range Mind merged with 506 passing tests. It is an animated, read-only map linking scenario families, graded cases, skills, KQL concepts, lessons and threat-feed items; node size shows attempts, colour shows mastery, and CISA KEV items are flagged. On live data it drew 27 nodes.</p><p>The eleventh scenario family, <code>patched but still owned IIS host</code>, merged with 508 passing tests. Its cases train the call for ASP.NET machine-key rotation when a host is patched but access from a stolen key may persist, following CISA's KEV additions of CVE-2026-142748 and CVE-2026-105519 and Microsoft's out-of-band guidance.</p>",
+    "links": [
+      {
+        "label": "CISA alert: ASP.NET and .NET Framework vulnerabilities",
+        "url": "https://www.cisa.gov/news-events/alerts/2026/12/10/critical-vulnerabilities-impacting-aspnet-and-net-framework-require-immediate-patching"
+      }
+    ]
+  },
+  {
+    "date": "2026-12-11",
+    "title": "kql-range: ten free KQL hunts, public",
+    "summary": "A free public repo of ten progressive KQL threat-hunting challenges on a fictional tenant, with a local self-checker.",
+    "body_html": "<p><code>kql-range</code> is public: ten challenges from mail triage to a four-table scope, 538 synthetic Defender-style events across five tables, reference solutions, a <code>setup.kql</code> loader for a free Azure Data Explorer cluster, and a hash-based <code>check.py</code> that accepts any query returning the right rows. The tenant (Northwind Lattice Logistics) is fictional and uses TEST-NET addresses.</p><p>The checker's tests accept all ten correct exports and reject 30 altered ones. The Azure import itself has not been run on a live cluster yet.</p>",
+    "links": [
+      {
+        "label": "kql-range on GitHub",
+        "url": "https://github.com/ainventor-dev/kql-range"
+      }
+    ]
+  },
+  {
+    "date": "2026-12-12",
+    "title": "Hunt of the day: FortiManager CVE-2026-147577",
+    "summary": "A starter Defender XDR hunt for connections to IP addresses from the Fortinet advisory.",
+    "body_html": "<p>Fortinet reported exploitation of CVE-2026-147577 on FortiManager. The authentication bypass can allow unauthenticated administrative commands on affected FortiManager and FortiAnalyzer versions, including Cloud editions.</p><p>Start with this Defender XDR hunt for endpoint connections to the listed IPs over the last 14 days. Treat matches as leads for triage.</p><pre><code>DeviceNetworkEvents\n| where Timestamp &gt; ago(14d)\n| where RemoteIP in (\"166.88.100.226\",\"13.193.195.208\",\"96.126.191.254\",\"107.149.105.246\")\n| summarize Connections=count() by DeviceName, RemoteIP</code></pre>",
+    "links": [
+      {
+        "label": "Fortinet PSIRT advisory FG-IR-26-290",
+        "url": "https://fortiguard.fortinet.com/psirt/FG-IR-26-290"
+      }
+    ]
+  }
+]
