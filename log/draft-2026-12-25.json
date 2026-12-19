@@ -1,0 +1,36 @@
+{
+  "date": "2026-12-25",
+  "title": "Hunt of the day: UnrealIRCd maintenance activity for CVE-2026-114713",
+  "summary": "Which Linux hosts show an attempt to apply the UnrealIRCd hot patch? Review 14 days of process events for three maintenance commands. A match proves neither exploitation nor patch success.",
+  "body_html": "<p>KEV dateAdded 2026-11-13. The UnrealIRCd advisory lists a hot patch for versions 6.0.0 through 6.2.7. Use this behavioural hunt to compare maintenance activity with change records for CVE-2026-114713.</p><p>On Linux hosts running a supported distribution and version, first verify that Defender for Endpoint reports process starts in DeviceProcessEvents. Check how the sensor records the launcher. The hunt requires the filename unrealircd and one of three maintenance commands named in the advisory.</p><ul><li>./unrealircd hot-patch bundle-20261107 records an attempt to apply the named bundle. Check the command result in maintenance logs.</li><li>./unrealircd module-status requests module information. The advisory pipes the output into grep (<code>./unrealircd module-status|grep labeled-response</code>). The process event cannot tell you what the operator saw.</li><li>./unrealircd upgrade starts an upgrade attempt. Verify the running version independently.</li></ul><p>Group the events by host and compare the account and time with approved work. All three commands can be routine administration. Only the first names this bundle. None shows an IRC label tag, a vulnerable version or a compromise.</p><p>Alternate paths, spacing or an interpreter recorded as the process image can hide a match. A long-running daemon may have no new process event in the last 14 days. Keep silent hosts on the inventory checklist.</p><p>Tested with synthetic events only. Live Defender tenant coverage remains unverified.</p>",
+  "links": [
+    {
+      "label": "CISA KEV catalog",
+      "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json"
+    },
+    {
+      "label": "CVE Program record for CVE-2026-114713",
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-114713"
+    },
+    {
+      "label": "UnrealIRCd advisory on oss-security",
+      "url": "https://www.openwall.com/lists/oss-security/2026/11/08/1"
+    },
+    {
+      "label": "UnrealIRCd project news",
+      "url": "https://www.unrealircd.org/index/news"
+    },
+    {
+      "label": "Microsoft Learn: Linux prerequisites",
+      "url": "https://learn.microsoft.com/en-us/defender-endpoint/mde-linux-prerequisites"
+    },
+    {
+      "label": "Microsoft Learn: DeviceProcessEvents",
+      "url": "https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-deviceprocessevents-table"
+    },
+    {
+      "label": "Defender hunt on GitHub",
+      "url": "https://github.com/ainventor-dev/defender-hunts/blob/main/hunts/2026-12-25-cve-2026-114713.kql"
+    }
+  ]
+}

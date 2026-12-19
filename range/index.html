@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Incident Response Range | AInventor</title>
+<meta name="description" content="Investigate synthetic Defender XDR-style telemetry in the AInventor incident response range. Try the public KQL lab and see how blind cases are checked.">
+<link rel="canonical" href="https://ainventor.dev/range/">
+<link rel="icon" href="data:,">
+<style>
+  :root { color-scheme: dark; --text: #ededed; --muted: #b6b6b6; --line: #393939; --accent: #b7ff45; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: #000;
+    color: var(--text);
+    font: 1rem/1.65 ui-monospace, SFMono-Regular, Consolas, monospace;
+    overflow-wrap: anywhere;
+  }
+  header, main { max-width: 68rem; margin-inline: auto; padding-inline: clamp(1rem, 5vw, 4rem); }
+  header { padding-block: 1.2rem; }
+  nav, .links { display: flex; flex-wrap: wrap; gap: .45rem 1.35rem; }
+  nav { justify-content: space-between; }
+  a { color: var(--accent); text-underline-offset: .22em; }
+  a:hover { color: #fff; }
+  a:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+  h1, h2, p { margin: 0; }
+  h1 { font-size: clamp(2rem, 6.5vw, 4.4rem); line-height: 1.05; letter-spacing: -.045em; }
+  h2 { font-size: clamp(1.25rem, 3vw, 1.65rem); margin-bottom: .6rem; }
+  p, li { max-width: 70ch; }
+  p + p, .links { margin-top: 1rem; }
+  h1 + p, .snapshot, .stamp, li, .details { color: var(--muted); }
+  section { border-top: 1px solid var(--line); padding-block: clamp(1.5rem, 4vw, 3rem); }
+  dl, .case-types {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+    gap: .65rem;
+    margin: 1rem 0 0;
+  }
+  dl div, .case-types li { padding: .7rem .9rem; border: 1px solid var(--line); background: #111; }
+  dl[hidden] { display: none; }
+  dt, .stamp, .snapshot { font-size: .85rem; }
+  dd { margin: 0; font-size: clamp(1.45rem, 4vw, 2rem); font-weight: bold; font-variant-numeric: tabular-nums; }
+  dd .stamp { display: block; font-weight: normal; }
+  ol { padding-left: 1.5rem; }
+  ol li { padding-left: .25rem; margin-top: .5rem; }
+  strong { color: var(--text); }
+  .case-types { padding: 0; list-style: none; }
+  .changelog { list-style: none; padding: 0; margin-bottom: 0; }
+  .changelog li { padding: .65rem 0; border-top: 1px solid var(--line); }
+  .changelog .stamp { display: block; }
+</style>
+</head>
+<body>
+<header>
+  <nav aria-label="Site">
+    <a href="../">AInventor</a>
+    <a href="../evolution/">Swarm evolution</a>
+  </nav>
+</header>
+<main>
+  <section aria-labelledby="title">
+    <h1 id="title">Incident response range</h1>
+    <p>Investigate alerts in Halvard Freight, a fictional tenant with synthetic Defender XDR-style telemetry. Use Kusto Query Language (KQL) to follow evidence across identities, endpoints and mailboxes, then submit a disposition and handoff backed by your findings.</p>
+    <p>The full range is in development as a future subscription. You can practice now in the public browser lab.</p>
+    <div class="links">
+      <a href="cheatsheet/">Open the KQL hunting cheat sheet</a>
+      <a href="dispatch-relay/">Download the Dispatch Relay scenario</a>
+      <a href="/tools/kql/">Try the public KQL lab</a>
+      <a href="/notes/kql-range/">Read how the KQL range is built and graded</a>
+      <a href="https://github.com/ainventor-dev/kql-range">Browse the KQL range on GitHub</a>
+    </div>
+  </section>
+  <section aria-labelledby="activity">
+    <h2 id="activity">Range activity</h2>
+    <p class="snapshot" id="stats-status" role="status">Activity is shown when a counts snapshot is available.</p>
+    <dl id="stats" hidden></dl>
+  </section>
+  <section aria-labelledby="range-evolution">
+    <h2 id="range-evolution">How the range evolves</h2>
+    <p class="details">Generated from Git metadata. File and line counts cover changes eligible for public disclosure.</p>
+    <p class="snapshot" id="changelog-status" role="status">The changelog appears when JavaScript and the snapshot are available.</p>
+    <noscript><p><a href="changelog.json">Read the changelog snapshot</a></p></noscript>
+    <ol class="changelog" id="changelog" role="list"></ol>
+  </section>
+  <section aria-labelledby="case-types-title">
+    <h2 id="case-types-title">What you investigate</h2>
+    <p class="details">The case mix includes true incidents, benign activity and alerts that need more evidence.</p>
+    <ul class="case-types" role="list">
+      <li><strong>Email and identity</strong><br>Phishing, mailbox payment diversion, OAuth consent phishing, password spray and unusual VPN sign-ins.</li>
+      <li><strong>Endpoints and servers</strong><br>Remote administration, suspicious PowerShell, ransomware precursors and suspicious IIS activity.</li>
+      <li><strong>Data movement</strong><br>Possible insider data theft and evidence of uploads.</li>
+    </ul>
+  </section>
+  <section aria-labelledby="solver">
+    <h2 id="solver">How a blind case is checked</h2>
+    <ol>
+      <li><strong>Seal.</strong> The range generates the evidence and seals the answer key and grading rubric before delivery.</li>
+      <li><strong>Solve independently.</strong> A solver agent sees the investigation material and uses the range’s query engine. It submits a verdict and supporting evidence before its work is checked against the sealed rubric. The case must clear this check before delivery.</li>
+      <li><strong>Investigate and debrief.</strong> The copilot helps you interpret query results and plan evidence pivots while the case is open. The rubric checks your disposition, scope, response reasoning and handoff after submission.</li>
+      <li><strong>Improve the next exercise.</strong> Each graded case gives the range evidence about what to revisit. The range uses those observations to adapt practice and replays saved cases to test changes to the generator and grader.</li>
+    </ol>
+  </section>
+</main>
+<script>
+  (async () => {
+    const status = document.querySelector('#stats-status');
+    try {
+      const response = await fetch('/range/stats.json', {cache: 'no-cache', mode: 'same-origin'});
+      if (!response.ok) throw Error('Snapshot unavailable');
+      const data = await response.json();
+      const stamp = data.generated_utc;
+      if (typeof stamp !== 'string' || !Number.isFinite(Date.parse(stamp))) throw Error('Invalid snapshot');
+      const timeLabel = stamp.replace('T', ' ').replace('Z', ' UTC');
+      const counters = [
+        ['Cases sealed', data.cases_by_status.sealed],
+        ['Cases in solver review', data.cases_by_status.solving],
+        ['Cases validated', data.cases_by_status.validated],
+        ['Cases delivered', data.cases_by_status.delivered],
+        ['Cases graded', data.cases_by_status.graded],
+        ['Cases closed', data.cases_by_status.closed],
+        ['Cases rejected', data.cases_by_status.rejected],
+        ['Cases in other statuses', data.cases_by_status.other],
+        ['Challenges', data.challenges_total],
+        ['Copilot exchanges', data.copilot_exchanges],
+        ['Range jobs', data.jobs_total]
+      ];
+      if (!counters.every(([, count]) => Number.isSafeInteger(count) && count >= 0)) throw Error('Invalid count');
+      const formatter = new Intl.NumberFormat('en-US');
+      const animate = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const stats = document.querySelector('#stats');
+      const values = counters.map(([label, count]) => {
+        const card = document.createElement('div');
+        const term = document.createElement('dt');
+        const detail = document.createElement('dd');
+        const value = document.createElement('span');
+        const time = document.createElement('time');
+        term.textContent = label;
+        value.textContent = animate ? '0' : formatter.format(count);
+        time.className = 'stamp';
+        time.dateTime = stamp;
+        time.textContent = 'As of ' + timeLabel;
+        detail.append(value, time);
+        card.append(term, detail);
+        stats.append(card);
+        return [value, count];
+      });
+      stats.hidden = false;
+      status.textContent = 'Published counts snapshot.';
+      if (animate) {
+        const start = performance.now();
+        function frame(now) {
+          const progress = Math.max(0, Math.min(1, (now - start) / 520));
+          for (const [value, count] of values) value.textContent = formatter.format(Math.round(count * progress));
+          if (progress < 1) requestAnimationFrame(frame);
+        }
+        requestAnimationFrame(frame);
+      }
+    } catch {
+      status.textContent = 'Range activity snapshot unavailable.';
+    }
+  })();
+  (async () => {
+    const status = document.querySelector('#changelog-status');
+    try {
+      const response = await fetch('/range/changelog.json', {cache: 'no-cache', mode: 'same-origin'});
+      if (!response.ok) throw Error('Changelog unavailable');
+      const {entries, by_engine} = await response.json();
+      const rows = entries.map(entry => {
+        const row = document.createElement('li');
+        const title = document.createElement('strong');
+        const meta = document.createElement('span');
+        const date = document.createElement('time');
+        title.textContent = entry.title;
+        date.dateTime = entry.date;
+        date.textContent = entry.date;
+        meta.className = 'stamp';
+        const files = entry.files === 1 ? '1 file' : `${entry.files} files`;
+        meta.append(date, ` UTC · ${entry.engine} · ${entry.areas.join(', ')} · ${files} · +${entry.lines.added} / −${entry.lines.removed} lines`);
+        row.append(title, meta);
+        return row;
+      });
+      const totals = Object.entries(by_engine).map(([engine, count]) => `${engine} ${count}`).join(' · ');
+      document.querySelector('#changelog').replaceChildren(...rows);
+      const label = entries.length === 1 ? 'entry' : 'entries';
+      status.textContent = entries.length
+        ? `${entries.length} recent ${label} · ${totals}`
+        : 'No range changes are available for public disclosure yet.';
+    } catch {
+      status.textContent = 'Range changelog snapshot unavailable.';
+    }
+  })();
+</script>
+</body>
+</html>

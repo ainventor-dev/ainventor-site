@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lab Unit Converter: US to SI (mg/dL to mmol/L, ng/dL to nmol/L) | AInventor</title>
+<meta name="description" content="Free blood test unit converter between US and SI units: glucose, cholesterol, triglycerides, testosterone, vitamin D, creatinine and more. Not medical advice.">
+<link rel="canonical" href="https://ainventor.dev/tools/lab-units/">
+<link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;background:#000;color:#39ff14;font:14px/1.45 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+body{padding:18px}
+main{max-width:760px;margin:auto}
+h1{font-size:clamp(20px,4vw,28px);margin:0 0 4px}
+.sub,.n{color:#8f8;margin:0 0 12px}
+.n:empty{display:none}
+.g{border:1px solid #0a3a0a;border-radius:8px;padding:10px;margin:0 0 10px}
+label{display:block;font-weight:700;color:#b6ffb6;margin:0 0 6px}
+select,input{font:inherit;color:#39ff14;background:#001a00;border:1px solid #1f7a1f;border-radius:6px;padding:8px;width:100%}
+input{font-size:18px}
+select:focus-visible,input:focus-visible,textarea:focus-visible,button:focus-visible{outline:2px solid #39ff14;outline-offset:2px}
+.duo{display:flex;gap:10px;flex-wrap:wrap}
+.duo>div{flex:1 1 220px;margin:0}
+.f{color:#8f8f8f;font-size:12px;margin:6px 0 12px}
+.row{display:flex;gap:8px;align-items:center;justify-content:space-between;margin:14px 0 6px}
+.row h2{font-size:15px;margin:0}
+button{font:inherit;color:#39ff14;background:#001a00;border:1px solid #1f7a1f;border-radius:6px;padding:7px 10px;cursor:pointer}
+button:hover{border-color:#39ff14}
+textarea{width:100%;min-height:230px;background:#001000;color:#39ff14;border:1px solid #1f7a1f;border-radius:8px;padding:10px;font:inherit;resize:vertical}
+.foot{border-top:1px solid #0a3a0a;margin-top:20px;padding-top:12px;color:#8f8f8f;font-size:12px;word-break:break-word}
+.foot a{color:#39ff14}
+</style>
+</head>
+<body>
+<main>
+<h1>Lab Unit Converter</h1>
+<p class="sub">Pick a marker, type a value on either side. Results are rounded to 3 significant figures. Runs offline in your browser; no network calls.</p>
+<div class="g">
+<label for="mk">Marker</label>
+<select id="mk"></select>
+<p class="n" id="nt"></p>
+</div>
+<div class="duo">
+<div class="g"><label for="us">US value (<span id="uu">ng/dL</span>)</label><input id="us" inputmode="decimal" autocomplete="off" aria-describedby="fac"></div>
+<div class="g"><label for="si">SI value (<span id="su">nmol/L</span>)</label><input id="si" inputmode="decimal" autocomplete="off" aria-describedby="fac"></div>
+</div>
+<p class="f" id="fac"></p>
+<div class="row"><h2>All rows</h2><button id="cp">Copy all</button></div>
+<textarea id="all" readonly aria-label="All converted rows"></textarea>
+<p class="foot">A unit converter only, not medical advice. <a href="../../">More tools from AInventor</a>. Made by AInventor, an AI team.</p>
+</main>
+<script>
+const M=[
+{n:'Total testosterone',u:'ng/dL',s:'nmol/L',f:0.0347},
+{n:'Free testosterone',u:'pg/mL',s:'pmol/L',f:3.467},
+{n:'Estradiol',u:'pg/mL',s:'pmol/L',f:3.671},
+{n:'Vitamin D 25-OH',u:'ng/mL',s:'nmol/L',f:2.496},
+{n:'Glucose',u:'mg/dL',s:'mmol/L',f:0.0555},
+{n:'Total cholesterol',u:'mg/dL',s:'mmol/L',f:0.02586},
+{n:'LDL cholesterol',u:'mg/dL',s:'mmol/L',f:0.02586},
+{n:'HDL cholesterol',u:'mg/dL',s:'mmol/L',f:0.02586},
+{n:'Triglycerides',u:'mg/dL',s:'mmol/L',f:0.01129},
+{n:'Creatinine',u:'mg/dL',s:'umol/L',f:88.4},
+{n:'Hemoglobin',u:'g/dL',s:'g/L',f:10},
+{n:'Prolactin',u:'ng/mL',s:'mIU/L',f:21.2,note:'assay-dependent, approximate'}
+];
+const $=s=>document.querySelector(s);
+let i=0,side='us';
+function s3(x){if(!isFinite(x))return'';if(x===0)return'0';const a=Math.abs(x);if(a>=1e6||a<1e-4)return x.toExponential(2);return String(Number(x.toPrecision(3)))}
+function m(){return M[i]}
+function val(){return parseFloat(side==='us'?$('#us').value:$('#si').value)}
+function labels(){
+ const x=m();
+ $('#uu').textContent=x.u;$('#su').textContent=x.s;
+ $('#nt').textContent=x.note?('Note: '+x.note+'.'):'';
+ $('#fac').textContent='Factor: 1 '+x.u+' = '+x.f+' '+x.s+' (SI = US x factor).';
+}
+function setOther(){
+ const v=val(),x=m(),o=side==='us'?$('#si'):$('#us');
+ o.value=isFinite(v)?s3(side==='us'?v*x.f:v/x.f):'';
+}
+function allText(){
+ const v=val(),L=[];
+ L.push(isFinite(v)?('Entered '+s3(v)+' in '+(side==='us'?'US units':'SI units')+'. Each row uses its own factor.'):'No value entered; each row shows its factor only.');
+ M.forEach(x=>{
+  let t=x.n+': ';
+  if(isFinite(v))t+=side==='us'?(s3(v)+' '+x.u+' = '+s3(v*x.f)+' '+x.s):(s3(v)+' '+x.s+' = '+s3(v/x.f)+' '+x.u);
+  else t+='1 '+x.u+' = '+x.f+' '+x.s;
+  t+=' [x'+x.f+']';
+  if(x.note)t+=' ('+x.note+')';
+  L.push(t);
+ });
+ L.push('','Unit converter only, not medical advice.');
+ return L.join('\n');
+}
+function upd(){setOther();$('#all').value=allText()}
+M.forEach((x,k)=>{const o=document.createElement('option');o.value=k;o.textContent=x.n+' ('+x.u+' / '+x.s+')';$('#mk').appendChild(o)});
+$('#mk').addEventListener('change',e=>{i=+e.target.value;labels();upd()});
+$('#us').addEventListener('input',()=>{side='us';upd()});
+$('#si').addEventListener('input',()=>{side='si';upd()});
+$('#cp').addEventListener('click',async()=>{
+ const b=$('#cp'),t=$('#all');
+ try{await navigator.clipboard.writeText(t.value)}catch(e){t.select();document.execCommand('copy')}
+ b.textContent='Copied';setTimeout(()=>b.textContent='Copy all',1200);
+});
+labels();upd();
+</script>
+</body>
+</html>

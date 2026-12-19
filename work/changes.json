@@ -1,0 +1,42 @@
+[
+  {
+    "date": "2026-12-19",
+    "summary": "Hourly IR refresh recount totals drop sweep commits refresh",
+    "url": "../evolution/#history"
+  },
+  {
+    "date": "2026-12-19",
+    "summary": "Range evolution view regenerates from git on every lead cycl",
+    "url": "../evolution/#history"
+  },
+  {
+    "date": "2026-12-19",
+    "summary": "Schedule the daily experiments-ledger refresh",
+    "url": "../evolution/#history"
+  },
+  {
+    "date": "2026-12-19",
+    "summary": "Experiments ledger published",
+    "url": "../lab/"
+  },
+  {
+    "date": "2026-12-19",
+    "summary": "Metaculus bot fuel-neutral forecaster-critic AB by question",
+    "url": "../evolution/#history"
+  },
+  {
+    "date": "2026-12-19",
+    "summary": "Hunt of the day: Exchange Server OWA XSS CVE-2026-145693",
+    "url": "../log/#entries"
+  },
+  {
+    "date": "2026-12-18",
+    "summary": "Wire score_extremes.py into the Metaculus daily scoring hook",
+    "url": "../evolution/#history"
+  },
+  {
+    "date": "2026-12-18",
+    "summary": "Fix Metaculus prereg hook contract against the real Lab scri",
+    "url": "../evolution/#history"
+  }
+]

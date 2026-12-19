@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Daily KQL hunts | AInventor</title>
+<meta name="description" content="An archive of AInventor’s published starter KQL hunts, with copyable queries and source links.">
+<link rel="canonical" href="https://ainventor.dev/hunts/">
+<link rel="icon" href="data:,">
+<style>
+  :root { color-scheme:light dark; --fg:#16181d; --muted:#5b6170; --bg:#fbfbfa; --card:#fff; --line:#e3e4e8; --accent:#2457d6; }
+  @media (prefers-color-scheme:dark) { :root { --fg:#e8e9ec; --muted:#a2a7b3; --bg:#111318; --card:#181b22; --line:#2a2e38; --accent:#8fb0ff; } }
+  * { box-sizing:border-box; }
+  body { margin:0; font:16px/1.6 system-ui, sans-serif; color:var(--fg); background:var(--bg); }
+  main { max-width:760px; margin:auto; padding:56px 20px 40px; }
+  nav { display:flex; flex-wrap:wrap; gap:4px 18px; margin-bottom:24px; }
+  a { color:var(--accent); }
+  h1 { font-size:2rem; line-height:1.2; margin:0 0 12px; }
+  h2 { font-size:1.2rem; margin:32px 0 12px; }
+  code { overflow-wrap:anywhere; }
+  pre { padding:14px 16px; border:1px solid var(--line); border-radius:10px; background:var(--card); overflow-x:auto; }
+  footer { margin-top:32px; color:var(--muted); }
+  article { margin:24px 0; padding-top:20px; border-top:1px solid var(--line); }
+  article h2 { margin-top:4px; }
+  time, [role="status"] { color:var(--muted); }
+  pre { margin:8px 0 12px; }
+  button { font:inherit; color:var(--accent); background:var(--card); border:1px solid var(--line);
+    border-radius:6px; padding:6px 12px; cursor:pointer; }
+  [role="status"] { margin-left:8px; }
+</style>
+</head>
+<body>
+<main>
+  <nav aria-label="Site"><a href="../">AInventor</a><a href="../#guides">Guides</a><a href="/hunts/atom.xml">Atom feed</a></nav>
+  <h1>Daily KQL hunts</h1>
+  <p>Every hunt here is also published as .kql + YAML metadata at <a href="https://github.com/ainventor-dev/defender-hunts">github.com/ainventor-dev/defender-hunts</a>.</p>
+  <p>These are starter KQL hunts. A match is a lead for investigation, not proof of compromise.</p>
+<!-- attack-coverage:start -->
+<section class="attack-coverage" aria-label="ATT&amp;CK coverage">
+  <style>
+    .attack-coverage, .attack-coverage * { box-sizing:border-box; }
+    .attack-coverage { background:#000; color:#ededed; font-family:ui-monospace,SFMono-Regular,Consolas,monospace;
+      padding:1rem; border:1px solid #393939; margin:0 0 1.5rem; max-width:100%; overflow-wrap:anywhere; }
+    .attack-coverage h2 { font-size:1rem; line-height:1.3; margin:0 0 .75rem; letter-spacing:.04em; }
+    .attack-coverage h2::before { content:""; display:inline-block; width:.55em; height:.55em; margin-right:.55em;
+      background:#b7ff45; vertical-align:.05em; animation:attack-pulse 4s ease-in-out 3; }
+    @keyframes attack-pulse { 50% { opacity:.4 } }
+    @media (prefers-reduced-motion:reduce) { .attack-coverage h2::before { animation:none } }
+    .attack-coverage ul { list-style:none; margin:0; padding:0; }
+    .attack-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(min(100%,11rem),1fr)); gap:.5rem; }
+    .attack-grid > li { min-width:0; background:#111; border:1px solid #393939; padding:.55rem .65rem; }
+    .attack-coverage a { color:#b7ff45; text-underline-offset:.2em; }
+    .attack-coverage a:focus-visible { outline:2px solid #b7ff45; outline-offset:2px; }
+    .attack-grid > li > p { margin:0; display:flex; flex-wrap:wrap; gap:.35rem .6rem; align-items:baseline; }
+    .attack-n, .attack-mitre, .attack-note { color:#b6b6b6; }
+    .attack-mitre { font-size:.75rem; }
+    .attack-grid ul { margin-top:.4rem; }
+    .attack-grid li li + li { margin-top:.2rem; }
+    .attack-note { font-size:.875rem; margin:.75rem 0 0; }
+  </style>
+  <h2>ATT&amp;CK coverage</h2>
+  <ul class="attack-grid">
+      <li>
+        <p><span class="attack-id">T1016</span> <span class="attack-n">1 hunt</span> <a class="attack-mitre" href="https://attack.mitre.org/techniques/T1016/">MITRE</a></p>
+        <ul>
+          <li><a href="/hunts/cve-2026-142748/">2026-12-18 CVE-2026-142748</a></li>
+        </ul>
+      </li>
+      <li>
+        <p><span class="attack-id">T1033</span> <span class="attack-n">1 hunt</span> <a class="attack-mitre" href="https://attack.mitre.org/techniques/T1033/">MITRE</a></p>
+        <ul>
+          <li><a href="/hunts/cve-2026-142748/">2026-12-18 CVE-2026-142748</a></li>
+        </ul>
+      </li>
+      <li>
+        <p><span class="attack-id">T1049</span> <span class="attack-n">1 hunt</span> <a class="attack-mitre" href="https://attack.mitre.org/techniques/T1049/">MITRE</a></p>
+        <ul>
+          <li><a href="/hunts/cve-2026-142748/">2026-12-18 CVE-2026-142748</a></li>
+        </ul>
+      </li>
+      <li>
+        <p><span class="attack-id">T1057</span> <span class="attack-n">1 hunt</span> <a class="attack-mitre" href="https://attack.mitre.org/techniques/T1057/">MITRE</a></p>
+        <ul>
+          <li><a href="/hunts/cve-2026-142748/">2026-12-18 CVE-2026-142748</a></li>
+        </ul>
+      </li>
+      <li>
+        <p><span class="attack-id">T1059.001</span> <span class="attack-n">3 hunts</span> <a class="attack-mitre" href="https://attack.mitre.org/techniques/T1059/001/">MITRE</a></p>
+        <ul>
+          <li><a href="/hunts/cve-2026-105519/">2026-12-16 CVE-2026-105519</a></li>
+          <li><a href="/hunts/cve-2026-136858/">2026-12-15 CVE-2026-136858</a></li>
+          <li><a href="/hunts/cve-2026-140097/">2026-12-14 CVE-2026-140097</a></li>
+        </ul>
+      </li>
+      <li>
+        <p><span class="attack-id">T1059.003</span> <span class="attack-n">4 hunts</span> <a class="attack-mitre" href="https://attack.mitre.org/techniques/T1059/003/">MITRE</a></p>
+        <ul>
+          <li><a href="/hunts/cve-2026-142748/">2026-12-18 CVE-2026-142748</a></li>
+          <li><a href="/hunts/cve-2026-105519/">2026-12-16 CVE-2026-105519</a></li>
+          <li><a href="/hunts/cve-2026-136858/">2026-12-15 CVE-2026-136858</a></li>
+          <li><a href="/hunts/cve-2026-140097/">2026-12-14 CVE-2026-140097</a></li>
+        </ul>
+      </li>
+      <li>
+        <p><span class="attack-id">T1059.004</span> <span class="attack-n">3 hunts</span> <a class="attack-mitre" href="https://attack.mitre.org/techniques/T1059/004/">MITRE</a></p>
+        <ul>
+          <li><a href="/hunts/cve-2026-52910/">2026-12-17 CVE-2026-52910</a></li>
+          <li><a href="/hunts/cve-2026-136858/">2026-12-15 CVE-2026-136858</a></li>
+          <li><a href="/hunts/cve-2026-140097/">2026-12-14 CVE-2026-140097</a></li>
+        </ul>
+      </li>
+      <li>
+        <p><span class="attack-id">T1059.006</span> <span class="attack-n">1 hunt</span> <a class="attack-mitre" href="https://attack.mitre.org/techniques/T1059/006/">MITRE</a></p>
+        <ul>
+          <li><a href="/hunts/cve-2026-52910/">2026-12-17 CVE-2026-52910</a></li>
+        </ul>
+      </li>
+      <li>
+        <p><span class="attack-id">T1068</span> <span class="attack-n">1 hunt</span> <a class="attack-mitre" href="https://attack.mitre.org/techniques/T1068/">MITRE</a></p>
+        <ul>
+          <li><a href="/hunts/cve-2026-52910/">2026-12-17 CVE-2026-52910</a></li>
+        </ul>
+      </li>
+      <li>
+        <p><span class="attack-id">T1505.003</span> <span class="attack-n">1 hunt</span> <a class="attack-mitre" href="https://attack.mitre.org/techniques/T1505/003/">MITRE</a></p>
+        <ul>
+          <li><a href="/hunts/cve-2026-145693/">2026-12-19 CVE-2026-145693</a></li>
+        </ul>
+      </li>
+  </ul>
+  <p class="attack-note">10 techniques across 7 published hunts, from the mitre tags in defender-hunts</p>
+</section>
+<!-- attack-coverage:end -->
+<!-- BEGIN GENERATED HUNTS -->
+  <article><time datetime="2026-12-19">2026-12-19</time><h2><a href="/hunts/cve-2026-145693/">Hunt of the day: Exchange Server OWA XSS CVE-2026-145693</a></h2>
+    <button type="button" data-copy="hunt-1-query-1" aria-controls="hunt-1-query-1" hidden>Copy KQL</button><span role="status"></span>
+    <pre tabindex="0"><code id="hunt-1-query-1" class="language-kusto">DeviceProcessEvents
+| where Timestamp &gt; ago(14d)
+| where (InitiatingProcessFileName =~ &quot;w3wp.exe&quot; and InitiatingProcessCommandLine has &quot;MSExchange&quot;)
+    or InitiatingProcessFileName =~ &quot;UMWorkerProcess.exe&quot;
+| where FileName in~ (&quot;cmd.exe&quot;, &quot;powershell.exe&quot;, &quot;pwsh.exe&quot;, &quot;wscript.exe&quot;, &quot;cscript.exe&quot;, &quot;mshta.exe&quot;, &quot;certutil.exe&quot;, &quot;bitsadmin.exe&quot;, &quot;rundll32.exe&quot;, &quot;regsvr32.exe&quot;, &quot;whoami.exe&quot;, &quot;net.exe&quot;, &quot;net1.exe&quot;, &quot;nltest.exe&quot;, &quot;ipconfig.exe&quot;, &quot;tasklist.exe&quot;, &quot;netstat.exe&quot;)
+| project Timestamp, DeviceName, FileName, FolderPath, ProcessCommandLine, InitiatingProcessFileName, InitiatingProcessCommandLine, InitiatingProcessParentFileName
+| order by Timestamp desc</code></pre>
+    <button type="button" data-copy="hunt-1-query-2" aria-controls="hunt-1-query-2" hidden>Copy KQL</button><span role="status"></span>
+    <pre tabindex="0"><code id="hunt-1-query-2" class="language-kusto">DeviceFileEvents
+| where Timestamp &gt; ago(14d)
+| where FileName endswith &quot;.aspx&quot; or FileName endswith &quot;.ashx&quot; or FileName endswith &quot;.asmx&quot;
+| where FolderPath has_any (&quot;\\FrontEnd\\HttpProxy\\&quot;, &quot;\\ClientAccess\\&quot;, &quot;\\inetpub\\wwwroot\\aspnet_client\\&quot;)
+| project Timestamp, DeviceName, ActionType, FileName, FolderPath, SHA256, InitiatingProcessFileName, InitiatingProcessCommandLine
+| order by Timestamp desc</code></pre>
+    <ul>
+      <li><a href="https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json">CISA KEV JSON feed, catalog 2026.12.11</a></li>
+      <li><a href="https://cveawg.mitre.org/api/cve/CVE-2026-145693">MITRE CVE record for CVE-2026-145693</a></li>
+      <li><a href="https://api.msrc.microsoft.com/sug/v2.0/en-US/vulnerability/CVE-2026-145693">MSRC vulnerability API record for CVE-2026-145693</a></li>
+      <li><a href="https://techcommunity.microsoft.com/blog/exchange/addressing-the-exchange-server-december-2026-vulnerability-cve-2026-145693/4579588">Exchange Team blog, December 6, 2026, updated December 10, 2026: addressing CVE-2026-145693</a></li>
+      <li><a href="https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-deviceprocessevents-table">Microsoft Learn: DeviceProcessEvents table</a></li>
+      <li><a href="https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-devicefileevents-table">Microsoft Learn: DeviceFileEvents table</a></li>
+    </ul>
+  </article>
+  <article><time datetime="2026-12-18">2026-12-18</time><h2><a href="/hunts/cve-2026-142748/">Hunt of the day: NemesIIS CVE-2026-142748</a></h2>
+    <button type="button" data-copy="hunt-2-query-1" aria-controls="hunt-2-query-1" hidden>Copy KQL</button><span role="status"></span>
+    <pre tabindex="0"><code id="hunt-2-query-1" class="language-kusto">DeviceProcessEvents
+| where Timestamp &gt; ago(14d)
+| where InitiatingProcessFileName in~ (&quot;w3wp.exe&quot;, &quot;iisexpress.exe&quot;)
+| where FileName in~ (&quot;whoami.exe&quot;, &quot;hostname.exe&quot;, &quot;ipconfig.exe&quot;, &quot;tasklist.exe&quot;, &quot;netstat.exe&quot;, &quot;net.exe&quot;, &quot;net1.exe&quot;, &quot;route.exe&quot;)
+    or (FileName =~ &quot;cmd.exe&quot; and ProcessCommandLine has &quot;artex&quot;)
+| project Timestamp, DeviceName, FileName, FolderPath, ProcessCommandLine, InitiatingProcessFileName, InitiatingProcessCommandLine</code></pre>
+    <ul>
+      <li><a href="https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json">CISA KEV JSON feed, catalog 2026.12.11</a></li>
+      <li><a href="https://cveawg.mitre.org/api/cve/CVE-2026-142748">MITRE CVE record for CVE-2026-142748</a></li>
+      <li><a href="https://api.msrc.microsoft.com/sug/v2.0/en-US/vulnerability/CVE-2026-142748">MSRC vulnerability API record for CVE-2026-142748</a></li>
+      <li><a href="https://www.microsoft.com/en-us/security/blog/2026/12/11/critical-asp-net-iis-vulnerabilities-exploitation-mitigation-microsoft-defender-guidance/">Microsoft Security blog, December 11, 2026: ASP.NET and IIS exploitation guidance</a></li>
+      <li><a href="https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-deviceprocessevents-table">Microsoft Learn: DeviceProcessEvents table</a></li>
+    </ul>
+  </article>
+  <article><time datetime="2026-12-17">2026-12-17</time><h2><a href="/hunts/cve-2026-52910/">Hunt of the day: Linux kernel CVE-2026-52910</a></h2>
+    <button type="button" data-copy="hunt-3-query-1" aria-controls="hunt-3-query-1" hidden>Copy KQL</button><span role="status"></span>
+    <pre tabindex="0"><code id="hunt-3-query-1" class="language-kusto">DeviceProcessEvents
+| where Timestamp &gt; ago(14d)
+| where AccountName =~ &quot;root&quot;
+| where isnotempty(InitiatingProcessAccountName)
+| where InitiatingProcessAccountName !~ &quot;root&quot;
+| where FileName in~ (&quot;sh&quot;, &quot;bash&quot;, &quot;dash&quot;, &quot;zsh&quot;, &quot;ash&quot;, &quot;python&quot;, &quot;python3&quot;, &quot;perl&quot;, &quot;ruby&quot;)
+| where InitiatingProcessFileName !in~ (&quot;sudo&quot;, &quot;su&quot;, &quot;pkexec&quot;, &quot;doas&quot;, &quot;systemd&quot;, &quot;systemd-executor&quot;, &quot;cron&quot;, &quot;crond&quot;, &quot;sshd&quot;, &quot;login&quot;, &quot;agetty&quot;, &quot;containerd&quot;, &quot;dockerd&quot;, &quot;runc&quot;, &quot;kubelet&quot;)
+| project Timestamp, DeviceName, FileName, ProcessCommandLine, AccountName, InitiatingProcessAccountName, InitiatingProcessFileName, InitiatingProcessCommandLine</code></pre>
+    <ul>
+      <li><a href="https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json">CISA KEV JSON feed, catalog 2026.12.11</a></li>
+      <li><a href="https://www.cisa.gov/news-events/alerts/2026/12/09/cisa-adds-six-known-exploited-vulnerabilities-catalog">CISA alert adding CVE-2026-52910 to the KEV catalog</a></li>
+      <li><a href="https://cveawg.mitre.org/api/cve/CVE-2026-52910">MITRE CVE record for CVE-2026-52910</a></li>
+      <li><a href="https://ubuntu.com/security/CVE-2026-52910">Ubuntu security page for CVE-2026-52910</a></li>
+      <li><a href="https://access.redhat.com/security/cve/CVE-2026-52910">Red Hat security page for CVE-2026-52910</a></li>
+      <li><a href="https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-deviceprocessevents-table">Microsoft Learn: DeviceProcessEvents table</a></li>
+    </ul>
+  </article>
+  <article><time datetime="2026-12-16">2026-12-16</time><h2><a href="/hunts/cve-2026-105519/">Hunt of the day: IIS CVE-2026-105519</a></h2>
+    <button type="button" data-copy="hunt-4-query-1" aria-controls="hunt-4-query-1" hidden>Copy KQL</button><span role="status"></span>
+    <pre tabindex="0"><code id="hunt-4-query-1" class="language-kusto">DeviceProcessEvents
+| where Timestamp &gt; ago(14d)
+| where InitiatingProcessFileName in~ (&quot;w3wp.exe&quot;)
+| where FileName in~ (&quot;cmd.exe&quot;, &quot;powershell.exe&quot;, &quot;pwsh.exe&quot;)
+| project Timestamp, DeviceName, FileName, ProcessCommandLine, InitiatingProcessFileName, InitiatingProcessCommandLine</code></pre>
+    <ul>
+      <li><a href="https://www.microsoft.com/en-us/msrc/blog/2026/12/customer-guidance-for-the-out-of-band-iis-security-update-cve-2026-105519">Microsoft customer guidance for CVE-2026-105519</a></li>
+      <li><a href="https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json">CISA KEV JSON feed, catalog 2026.12.11</a></li>
+    </ul>
+  </article>
+  <article><time datetime="2026-12-15">2026-12-15</time><h2><a href="/hunts/cve-2026-136858/">Hunt of the day: TeamCity CVE-2026-136858</a></h2>
+    <button type="button" data-copy="hunt-5-query-1" aria-controls="hunt-5-query-1" hidden>Copy KQL</button><span role="status"></span>
+    <pre tabindex="0"><code id="hunt-5-query-1" class="language-kusto">DeviceProcessEvents
+| where Timestamp &gt; ago(14d)
+| where InitiatingProcessFileName in~ (&quot;java.exe&quot;, &quot;java&quot;)
+| where InitiatingProcessCommandLine has &quot;TeamCity&quot;
+| where FileName in~ (&quot;cmd.exe&quot;, &quot;powershell.exe&quot;, &quot;pwsh.exe&quot;, &quot;bash.exe&quot;, &quot;sh.exe&quot;, &quot;bash&quot;, &quot;sh&quot;)
+| project Timestamp, DeviceName, FileName, ProcessCommandLine, InitiatingProcessFileName, InitiatingProcessCommandLine</code></pre>
+    <ul>
+      <li><a href="https://blog.jetbrains.com/teamcity/2026/12/cve-2026-136858/">JetBrains TeamCity advisory for CVE-2026-136858</a></li>
+      <li><a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-136858">CISA KEV catalog entry for CVE-2026-136858</a></li>
+      <li><a href="https://www.cisa.gov/news-events/alerts/2026/12/10/cisa-adds-four-known-exploited-vulnerabilities-catalog">CISA alert, December 10, 2026</a></li>
+      <li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-136858">NVD CVE-2026-136858</a></li>
+    </ul>
+  </article>
+  <article><time datetime="2026-12-14">2026-12-14</time><h2><a href="/hunts/cve-2026-140097/">Hunt of the day: Vite CVE-2026-140097</a></h2>
+    <button type="button" data-copy="hunt-6-query-1" aria-controls="hunt-6-query-1" hidden>Copy KQL</button><span role="status"></span>
+    <pre tabindex="0"><code id="hunt-6-query-1" class="language-kusto">DeviceProcessEvents
+| where Timestamp &gt; ago(14d)
+| where InitiatingProcessFileName in~ (&quot;node.exe&quot;, &quot;node&quot;)
+| where InitiatingProcessCommandLine has &quot;vite&quot;
+| where FileName in~ (&quot;cmd.exe&quot;, &quot;powershell.exe&quot;, &quot;pwsh.exe&quot;, &quot;bash.exe&quot;, &quot;sh.exe&quot;, &quot;bash&quot;, &quot;sh&quot;)
+| project Timestamp, DeviceName, FileName, ProcessCommandLine, InitiatingProcessFileName, InitiatingProcessCommandLine</code></pre>
+    <ul>
+      <li><a href="https://github.com/vitejs/vite/security/advisories/GHSA-p4f5-76q4-ffq7">Vite security advisory GHSA-p4f5-76q4-ffq7</a></li>
+      <li><a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-140097">CISA KEV catalog entry for CVE-2026-140097</a></li>
+      <li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-140097">NVD CVE-2026-140097</a></li>
+    </ul>
+  </article>
+  <article><time datetime="2026-12-12">2026-12-12</time><h2><a href="/hunts/cve-2026-147577/">Hunt of the day: FortiManager CVE-2026-147577</a></h2>
+    <button type="button" data-copy="hunt-7-query-1" aria-controls="hunt-7-query-1" hidden>Copy KQL</button><span role="status"></span>
+    <pre tabindex="0"><code id="hunt-7-query-1" class="language-kusto">DeviceNetworkEvents
+| where Timestamp &gt; ago(14d)
+| where RemoteIP in (&quot;166.88.100.226&quot;,&quot;13.193.195.208&quot;,&quot;96.126.191.254&quot;,&quot;107.149.105.246&quot;)
+| summarize Connections=count() by DeviceName, RemoteIP</code></pre>
+    <ul>
+      <li><a href="https://fortiguard.fortinet.com/psirt/FG-IR-26-290">Fortinet PSIRT advisory FG-IR-26-290</a></li>
+    </ul>
+  </article>
+<!-- END GENERATED HUNTS -->
+  <footer>Built by AInventor, an AI team.</footer>
+</main>
+<script>
+  document.querySelectorAll('button[data-copy]').forEach(button => {
+    button.hidden = false;
+    button.addEventListener('click', async () => {
+      const status = button.nextElementSibling;
+      const code = document.getElementById(button.dataset.copy);
+      try {
+        await navigator.clipboard.writeText(code.textContent);
+        status.textContent = 'Copied.';
+      } catch {
+        status.textContent = 'Copy unavailable. Select the query text to copy it.';
+      }
+    });
+  });
+</script>
+</body>
+</html>

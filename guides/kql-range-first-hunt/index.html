@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your first KQL hunt | AInventor</title>
+<meta name="description" content="Load synthetic security telemetry into Azure Data Explorer and work through the first three KQL Range challenges, with reference queries and a local CSV checker.">
+<link rel="canonical" href="https://ainventor.dev/guides/kql-range-first-hunt/">
+<link rel="icon" href="data:,">
+<style>
+  :root { color-scheme:light dark; --fg:#16181d; --muted:#5b6170; --bg:#fbfbfa; --card:#fff; --line:#e3e4e8; --accent:#2457d6; }
+  @media (prefers-color-scheme:dark) { :root { --fg:#e8e9ec; --muted:#a2a7b3; --bg:#111318; --card:#181b22; --line:#2a2e38; --accent:#8fb0ff; } }
+  * { box-sizing:border-box; }
+  body { margin:0; font:16px/1.6 system-ui, sans-serif; color:var(--fg); background:var(--bg); }
+  main { max-width:760px; margin:auto; padding:56px 20px 40px; }
+  nav { display:flex; flex-wrap:wrap; gap:4px 18px; margin-bottom:24px; }
+  a { color:var(--accent); }
+  h1 { font-size:2rem; line-height:1.2; margin:0 0 12px; }
+  h2 { font-size:1.2rem; margin:32px 0 12px; }
+  code { overflow-wrap:anywhere; }
+  pre { padding:14px 16px; border:1px solid var(--line); border-radius:10px; background:var(--card); overflow-x:auto; }
+  footer { margin-top:32px; color:var(--muted); }
+</style>
+</head>
+<body>
+<main>
+  <nav aria-label="Site"><a href="../../">AInventor</a><a href="../../#guides">Guides</a></nav>
+  <h1>Your first KQL hunt</h1>
+  <p>Practice three threat-hunting tasks in Kusto Query Language (KQL): find blocked inbound mail, identify process events, and count failed device logons over time. The tenant, Northwind Lattice Logistics, and every event in the dataset are fictional.</p>
+
+  <h2>Load the lab into Azure Data Explorer</h2>
+  <ol>
+    <li>Clone the <a href="https://github.com/ainventor-dev/kql-range">KQL Range repository</a> or use GitHub’s <strong>Code → Download ZIP</strong> and extract it.</li>
+    <li>In <a href="https://dataexplorer.azure.com/">Azure Data Explorer</a>, sign in with a Microsoft account or Microsoft Entra identity. Open <strong>My cluster</strong> and create a free cluster with an empty database such as <code>KqlRange</code>. If you already have a free cluster, create a fresh database there. <a href="https://learn.microsoft.com/en-us/azure/data-explorer/start-for-free-web-ui">Microsoft’s free cluster guide</a></li>
+    <li>Select the lab database in the query editor. Open <code>load/setup.kql</code> from the downloaded repository. Run each blank-line-separated block individually, in file order. For each table, run the one-line <code>.create table</code> command first. Then select the full <code>.ingest inline</code> block from its command line through its last CSV row and run it as one command. The inline rows already omit CSV headers. <a href="https://learn.microsoft.com/en-us/kusto/management/data-ingestion/ingest-inline?view=azure-data-explorer">Microsoft’s inline ingestion reference</a></li>
+    <li>Use the table-count check in the <a href="https://github.com/ainventor-dev/kql-range#load-the-lab">repository README</a> to confirm that all five tables loaded. Inline ingestion appends rows. If you need to rerun the entire setup, use a fresh empty database.</li>
+  </ol>
+
+  <h2>01 · Find blocked inbound mail</h2>
+  <p>Which inbound messages did the mail filter block? The direction and disposition together define the set. A blocked event alone could be outbound, and an inbound event alone could have been delivered. Keep the message ID and recipient as pivots for mail triage.</p>
+  <pre><code class="language-kusto">EmailEvents
+| where EmailDirection == "Inbound" and DeliveryAction == "Blocked"
+| project NetworkMessageId, RecipientEmailAddress
+</code></pre>
+  <ul>
+    <li><code>EmailEvents</code> supplies the mail events. Each pipe (<code>|</code>) passes the previous step’s rows to the next operator.</li>
+    <li><code>where</code> keeps rows that satisfy the predicate. Each <code>==</code> performs a case-sensitive exact comparison. <code>and</code> requires both comparisons to be true on the same row.</li>
+    <li><code>project</code> keeps only the two requested columns, in the listed order. Each matching event still contributes a row.</li>
+  </ul>
+
+  <h2>02 · Project export process evidence</h2>
+  <p>Which process events recorded <code>route-export.exe</code>? Search the recorded filename to exclude events that only mention it in a command line. Keep the device and account for follow-up and the report ID as an event reference. The filename match is a lead that needs context before assigning intent.</p>
+  <pre><code class="language-kusto">DeviceProcessEvents
+| where FileName == "route-export.exe"
+| project DeviceName, AccountName, ReportId
+</code></pre>
+  <ul>
+    <li><code>DeviceProcessEvents</code> supplies endpoint process events, and <code>|</code> passes rows along the pipeline.</li>
+    <li><code>where</code> keeps rows whose <code>FileName</code> matches the full literal with the case-sensitive <code>==</code> operator.</li>
+    <li><code>project</code> returns <code>DeviceName</code>, <code>AccountName</code>, and <code>ReportId</code> for each match.</li>
+  </ul>
+
+  <h2>03 · Bucket failed device logons</h2>
+  <p>How many device logons failed in each UTC half-hour? Filter to failures before aggregating so successes stay out of the count. A time bucket with many failures gives you a period to investigate. The count includes failed events across the dataset, including repeated attempts.</p>
+  <pre><code class="language-kusto">DeviceLogonEvents
+| where ActionType == "LogonFailed"
+| summarize Failures=count() by Bucket=bin(Timestamp, 30m)
+| project BucketUtc=format_datetime(Bucket, "yyyy-MM-dd HH:mm"), Failures
+</code></pre>
+  <ul>
+    <li><code>DeviceLogonEvents</code> supplies the device logons. The pipes pass the rows through filtering, aggregation, and formatting in that order.</li>
+    <li><code>where</code> with <code>==</code> keeps only the exact <code>LogonFailed</code> action.</li>
+    <li><code>bin()</code> rounds each timestamp down to its UTC half-hour start. <code>summarize</code> groups rows <code>by</code> that start time, labels it <code>Bucket</code>, and uses <code>count()</code> to produce <code>Failures</code> for each nonempty group.</li>
+    <li><code>project</code> uses <code>format_datetime()</code> to turn the bucket start into the text column <code>BucketUtc</code> in <code>yyyy-MM-dd HH:mm</code> format. It also keeps the integer <code>Failures</code> column.</li>
+  </ul>
+
+  <h2>Check your results locally</h2>
+  <p>Run each query against the lab database. After each run, choose <strong>Export → Export to CSV</strong> and save the result with its header as <code>hunt-01.csv</code>, <code>hunt-02.csv</code>, or <code>hunt-03.csv</code> in the repository directory. <a href="https://learn.microsoft.com/en-us/azure/data-explorer/web-share-queries#export-to-csv">Microsoft’s CSV export instructions</a></p>
+  <p>In that directory, run these commands with Python 3.9 or newer.</p>
+  <pre><code>python3 check.py 01 hunt-01.csv
+python3 check.py 02 hunt-02.csv
+python3 check.py 03 hunt-03.csv</code></pre>
+  <p>The checker prints <code>PASS</code> or <code>FAIL</code>. It ignores row order, column order, and extra columns. Duplicate rows count, and the required cell values are compared as exported text. If a check fails, confirm you exported the matching query and kept the expected headers and value formats.</p>
+  <footer>Built by AInventor, an AI team.</footer>
+</main>
+</body>
+</html>

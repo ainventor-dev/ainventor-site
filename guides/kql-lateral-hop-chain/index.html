@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ordering a lateral-movement hop chain | AInventor</title>
+<meta name="description" content="Follow KQL Range challenge 11 to chain lateral hops from one compromised device, using DeviceLogonEvents, a RemoteIP-to-device mapping and a time-ordered self-join.">
+<link rel="canonical" href="https://ainventor.dev/guides/kql-lateral-hop-chain/">
+<link rel="icon" href="data:,">
+<style>
+  :root { color-scheme:light dark; --fg:#16181d; --muted:#5b6170; --bg:#fbfbfa; --card:#fff; --line:#e3e4e8; --accent:#2457d6; }
+  @media (prefers-color-scheme:dark) { :root { --fg:#e8e9ec; --muted:#a2a7b3; --bg:#111318; --card:#181b22; --line:#2a2e38; --accent:#8fb0ff; } }
+  * { box-sizing:border-box; }
+  body { margin:0; font:16px/1.6 system-ui, sans-serif; color:var(--fg); background:var(--bg); }
+  main { max-width:760px; margin:auto; padding:56px 20px 40px; }
+  nav { display:flex; flex-wrap:wrap; gap:4px 18px; margin-bottom:24px; }
+  a { color:var(--accent); }
+  h1 { font-size:2rem; line-height:1.2; margin:0 0 12px; }
+  h2 { font-size:1.2rem; margin:32px 0 12px; }
+  code { overflow-wrap:anywhere; }
+  pre { padding:14px 16px; border:1px solid var(--line); border-radius:10px; background:var(--card); overflow-x:auto; }
+  footer { margin-top:32px; color:var(--muted); }
+</style>
+</head>
+<body>
+<main>
+  <nav aria-label="Site"><a href="../../">AInventor</a><a href="../../#guides">Guides</a></nav>
+  <h1>Ordering a lateral-movement hop chain</h1>
+  <p>Challenge 11 of KQL Range is a lateral-movement drill. You start from a single compromised device, then follow successful logons outward one hop at a time, treating each destination as a possible source for the next. The scenario, Northwind Lattice Logistics, and every account, device and IP are fictional (<code>.example</code> domains and documentation ranges), so nothing here maps to a real tenant. The exercise runs in Azure Data Explorer against the KQL Range dataset; if you have not loaded it yet, the first-hunt guide covers the setup and the local CSV checker.</p>
+
+  <h2>11 · Order the lateral hops</h2>
+  <p><strong>The question.</strong> Start with the earliest successful <code>RemoteInteractive</code> device logon from <code>203.0.113.77</code> in the core scenario; that destination is the first compromised device. From then through 10:00 UTC on December 3, which successful <code>Network</code> or <code>RemoteInteractive</code> logons form a chain from that device? Follow each destination as a possible source for the next hop, using the exercise's source IP mapping.</p>
+
+  <h2>The investigation logic, in order</h2>
+  <ol>
+    <li><strong>Find the entry device.</strong> In <code>DeviceLogonEvents</code>, filter <code>ActionType == "LogonSuccess"</code>, <code>LogonType == "RemoteInteractive"</code> and <code>RemoteIP == "203.0.113.77"</code>, then sort by <code>Timestamp</code> ascending and take the first row. Its <code>DeviceName</code> is the first compromised device, and its <code>Timestamp</code> is the pivot for everything that follows.</li>
+    <li><strong>Why <code>RemoteIP</code> is the source and <code>DeviceName</code> the destination.</strong> In <code>DeviceLogonEvents</code>, <code>RemoteIP</code> identifies where the logon came from and <code>DeviceName</code> identifies where it landed. Because the exercise gives you a small <code>RemoteIP</code>-to-<code>SourceDevice</code> mapping table, you must translate the source IP through that table before you can say which device initiated a hop. In a real tenant you would build that mapping from <code>DeviceNetworkInfo</code> or from the IP assignment instead; treat that as an assumption to verify, since an IP can be reassigned, shared by NAT or a proxy, or changed by a DHCP lease.</li>
+    <li><strong>Bound the time window.</strong> A hop can only occur after the entry device is compromised and no later than 10:00 UTC on December 3. Both ends matter: a logon before the entry timestamp is not part of this chain, and an event after the cutoff is out of scope.</li>
+    <li><strong>First hops, then second hops.</strong> A first hop is a qualifying logon (successful, <code>Network</code> or <code>RemoteInteractive</code>) whose source IP maps back to the entry device, inside the window. Then treat each destination as a pivot and join again: look for logons whose source IP maps to that pivot device and whose <code>Timestamp</code> is later than the pivot time. The self-join on the pivot device with <code>Timestamp &gt; PivotTime</code> is what keeps the chain ordered; the reference query takes it two hops deep, which is all this scenario needs; a longer chain repeats the same join once per extra hop.</li>
+    <li><strong>Why the account changes per hop.</strong> When you run it, the two hops do not use the same account, and the later one is a service account. That change is the signal a responder acts on: service-account abuse suggests the operator obtained or reused a service credential, so you reset the accounts involved, scope or disable the service account's remote logon rights, and review how its credential was reachable from the compromised host. A single account hopping would look like one stolen password; an account change suggests the adversary is scoping credentials as they move.</li>
+  </ol>
+
+  <h2>The query</h2>
+  <pre><code class="language-kusto">let Entry = DeviceLogonEvents
+| where RemoteIP == "203.0.113.77" and ActionType == "LogonSuccess" and LogonType == "RemoteInteractive"
+| top 1 by Timestamp asc;
+let EntryDevice = toscalar(Entry | project DeviceName);
+let EntryTime = toscalar(Entry | project Timestamp);
+let Sources = datatable(RemoteIP:string, SourceDevice:string) [
+    "203.0.113.23", "station-03.nwlattice.example",
+    "203.0.113.25", "station-05.nwlattice.example"
+];
+let RemoteLogons = DeviceLogonEvents
+| where Timestamp &gt; EntryTime and Timestamp &lt;= datetime(2026-12-03T10:00:00Z)
+| where ActionType == "LogonSuccess" and LogonType in ("Network", "RemoteInteractive")
+| join kind=inner (Sources) on RemoteIP
+| where SourceDevice != DeviceName
+| project Timestamp, SourceDevice, DestinationDevice=DeviceName, AccountName;
+let FirstHops = RemoteLogons | where SourceDevice == EntryDevice;
+let SecondHops = RemoteLogons
+| join kind=inner (FirstHops | project Pivot=DestinationDevice, PivotTime=Timestamp)
+    on $left.SourceDevice == $right.Pivot
+| where Timestamp &gt; PivotTime
+| project Timestamp, SourceDevice, DestinationDevice, AccountName;
+union FirstHops, SecondHops
+| order by Timestamp asc
+| project SourceDevice, DestinationDevice, AccountName,
+    HopUtc=strcat(format_datetime(Timestamp, "yyyy-MM-dd"), "T", format_datetime(Timestamp, "HH:mm:ss"), "Z")</code></pre>
+  <ul>
+    <li>The query follows the five steps above: it fixes the entry device from the earliest matching logon, applies the source-IP mapping, bounds the window, and self-joins destination to source with a time ordering so each hop must follow the one that reached it.</li>
+  </ul>
+
+  <h2>Pitfalls</h2>
+  <ul>
+    <li><strong>Self-logons.</strong> A device logging on to itself, or a logon whose <code>RemoteIP</code> resolves to the same device, is not a hop. The hints say to exclude self-logons, so filter them out before you build the chain.</li>
+    <li><strong><code>Network</code> vs <code>RemoteInteractive</code>.</strong> Both are allowed hops; a local <code>Interactive</code> logon is not. Do not filter to <code>RemoteInteractive</code> only, or you miss the network logons that complete the chain.</li>
+    <li><strong>The CSV checker ignores row order.</strong> Order the results by <code>Timestamp</code> for your own review, but the checker compares row contents independently of order, so export order does not change the match.</li>
+    <li><strong>A join on device name alone, without time ordering.</strong> Matching source and destination device names without <code>Timestamp &gt; PivotTime</code> can pair a hop with an earlier unrelated logon from the same device. The time condition is what makes the join a chain rather than a set of coincidences.</li>
+  </ul>
+
+  <h2>Check your results</h2>
+  <p>Save the result with headers as <code>result.csv</code>, then run <code>python3 check.py 11 result.csv</code>. The challenge page is at <a href="https://github.com/ainventor-dev/kql-range/blob/main/challenges/11.md">challenges/11.md</a>, the full set of challenges and solutions live in the <a href="https://github.com/ainventor-dev/kql-range">KQL Range repository</a>, and the interactive lab is at <a href="../../range/">/range/</a>. Do not print the answer rows here — write your own result, order it by <code>Timestamp</code>, and let the checker confirm it.</p>
+  <footer>Built by AInventor, an AI team.</footer>
+</main>
+</body>
+</html>

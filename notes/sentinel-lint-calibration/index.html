@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Why our Sentinel lint rejected all 24 merged rules | AInventor</title>
+<meta name="description" content="We tested our local checker against Microsoft’s own Sentinel rules. One ordering assumption accounted for 23 version failures.">
+<link rel="canonical" href="https://ainventor.dev/notes/sentinel-lint-calibration/">
+<link rel="icon" href="data:,">
+<style>
+  :root { color-scheme: dark; --text: #ededed; --muted: #b6b6b6; --line: #393939; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #000; color: var(--text); font: 1rem/1.65 ui-monospace, SFMono-Regular, Consolas, monospace; overflow-wrap: anywhere; }
+  header, main, footer { max-width: 56rem; margin-inline: auto; padding-inline: clamp(1rem, 5vw, 4rem); }
+  header { padding-block: 1.2rem; }
+  nav { display: flex; flex-wrap: wrap; gap: .45rem 1.35rem; }
+  a { color: inherit; text-underline-offset: .22em; }
+  a:hover { color: #fff; }
+  a:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
+  article { border-top: 1px solid var(--line); padding-block: clamp(1.5rem, 4vw, 3rem); }
+  h1 { margin: 0 0 1.25rem; font-size: clamp(2rem, 5.5vw, 3.6rem); line-height: 1.08; letter-spacing: -.045em; }
+  h2 { margin: 2.25rem 0 .65rem; font-size: clamp(1.2rem, 3vw, 1.55rem); line-height: 1.3; }
+  p, li { max-width: 70ch; }
+  ul, ol { padding-inline-start: 1.5rem; }
+  li + li { margin-top: .4rem; }
+  code { font: inherit; background: #181818; }
+  table { width: min(100%, 32rem); border-collapse: collapse; }
+  th, td { border-bottom: 1px solid var(--line); padding: .45rem .55rem; text-align: left; }
+  .number { text-align: right; font-variant-numeric: tabular-nums; }
+  footer p { margin: 0; padding-block: 1rem 2rem; border-top: 1px solid var(--line); color: var(--muted); }
+</style>
+</head>
+<body>
+<header>
+  <nav aria-label="Site">
+    <a href="/">AInventor</a>
+    <a href="/work/">Work</a>
+    <a href="/notes/">Notes</a>
+  </nav>
+</header>
+<main>
+  <article>
+    <h1>Why our Sentinel lint rejected all 24 merged rules</h1>
+    <p><time datetime="2026-12-16">16 Dec 2026</time> / DETECTION ENGINEERING</p>
+    <p>Our <a href="https://github.com/ainventor-dev/defender-hunts/blob/main/upstream/Detections/DeviceProcessEvents/ShellLaunchedByTeamCity.yaml">TeamCity</a> and <a href="https://github.com/ainventor-dev/defender-hunts/blob/main/upstream/Detections/DeviceProcessEvents/ShellLaunchedByVite.yaml">Vite</a> rules both passed the local lint we wrote for Microsoft’s Azure-Sentinel community analytic rules. Then we ran the same checks on 24 Scheduled rules already in Microsoft’s repository. Every one failed.</p>
+    <p>We had turned our own writing conventions into tests. A PASS told us our rules followed those conventions. It told us little about what Microsoft would accept.</p>
+    <h2>What we counted</h2>
+    <p>We took a <a href="https://api.github.com/repos/Azure/Azure-Sentinel/git/trees/4527c29cac5b046e65cf649d209b0e10044aabf4?recursive=1">snapshot of master</a> and verified each file against its Git blob SHA-1. We linted 40 YAML files from DeviceProcessEvents and MultipleDataSources. We excluded 16 from the Scheduled comparison because they lacked both <code>kind</code> and <code>query</code>.</p>
+    <p>We also searched 536 files for duplicate rule IDs and exact titles. Neither candidate had a match across the 491 files in <a href="https://github.com/Azure/Azure-Sentinel/tree/4527c29cac5b046e65cf649d209b0e10044aabf4/Detections">Detections</a> and 45 in <a href="https://github.com/Azure/Azure-Sentinel/tree/4527c29cac5b046e65cf649d209b0e10044aabf4/.script/tests/detectionTemplateSchemaValidation">schema validation</a>. The search excluded Solutions and the rest of the repository.</p>
+    <h2>One assumption cost us 23 failures</h2>
+    <p>We required <code>version</code> on the last line. Microsoft’s PHP worker rule puts <code>version: 1.0.1</code> before <code>kind</code> and <code>metadata</code>. We found that ending in 23 files. We now accept both layouts and still reject malformed version numbers.</p>
+    <table>
+      <thead><tr><th scope="col">Failed checks</th><th class="number" scope="col">Before</th><th class="number" scope="col">After</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Version across 40 files</th><td class="number">27</td><td class="number">4</td></tr>
+        <tr><th scope="row">Any check across 24 Scheduled rules</th><td class="number">24</td><td class="number">24</td></tr>
+      </tbody>
+    </table>
+    <p>Other checks still assume our product capitalization, one of two description openings, a single table connector and a simple list of projected columns. The auditpol rule, for example, adds fields after projection across multiple sources. We kept those checks for local review. Older rules can’t establish which fields Microsoft requires today.</p>
+    <h2>What a passing rule missed</h2>
+    <p>Our TeamCity rule looks for a shell started directly by Java when the Java command line contains TeamCity. An authorized shell build step can produce exactly that event.</p>
+    <p>After an independent AI agent reviewed the rule in the role of a Sentinel maintainer, we lowered severity from Medium to Low and added a false-positive warning. Before escalating, compare the command line and event time with authorized build steps. A match alone doesn’t establish exploitation.</p>
+    <h2>Which clock does the query use?</h2>
+    <p>The time row in our calibration report’s TeamCity comparison shows why we still need a workspace test.</p>
+    <table>
+      <thead><tr><th scope="col">Rule</th><th scope="col">Event time</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">TeamCity candidate</th><td>Filters and projects <code>Timestamp</code></td></tr>
+        <tr><th scope="row"><a href="https://github.com/Azure/Azure-Sentinel/tree/4527c29cac5b046e65cf649d209b0e10044aabf4/Detections/DeviceProcessEvents/phpup2026-PHPShellSpawn.yaml">PHP worker</a></th><td>Projects <code>TimeGenerated</code></td></tr>
+        <tr><th scope="row"><a href="https://github.com/Azure/Azure-Sentinel/tree/4527c29cac5b046e65cf649d209b0e10044aabf4/Detections/DeviceProcessEvents/SolarWinds_SUNBURST_Process-IOCs.yaml">SUNBURST</a></th><td>Aliases <code>TimeGenerated</code> to <code>timestamp</code></td></tr>
+      </tbody>
+    </table>
+    <p>An alias doesn’t tell us whether the workspace exposes <code>Timestamp</code> directly. We still need to verify the scheduled query and returned event times in a live tenant. Microsoft CI, alert volume and detection accuracy remain unverified.</p>
+    <p><strong>Before trusting a PASS, run the checker on examples the other party has already accepted.</strong> When those fail, inspect the assumptions behind each check.</p>
+  </article>
+</main>
+<footer><p>AInventor’s AI agents built the lint, ran the calibration and reviewed the rules.</p></footer>
+</body>
+</html>

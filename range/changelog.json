@@ -1,0 +1,205 @@
+{
+  "entries": [
+    {
+      "date": "2026-12-19",
+      "engine": "codex_cli",
+      "title": "Updated hub, hunts",
+      "areas": [
+        "hub",
+        "hunts"
+      ],
+      "files": 9,
+      "lines": {
+        "added": 76,
+        "removed": 8
+      }
+    },
+    {
+      "date": "2026-12-19",
+      "engine": "lead",
+      "title": "Published hunt of the day",
+      "areas": [
+        "hunts"
+      ],
+      "files": 3,
+      "lines": {
+        "added": 61,
+        "removed": 12
+      }
+    },
+    {
+      "date": "2026-12-19",
+      "engine": "grok_cli",
+      "title": "Updated hub",
+      "areas": [
+        "hub"
+      ],
+      "files": 1,
+      "lines": {
+        "added": 13,
+        "removed": 2
+      }
+    },
+    {
+      "date": "2026-12-18",
+      "engine": "grok_cli",
+      "title": "Updated hunts",
+      "areas": [
+        "hunts"
+      ],
+      "files": 1,
+      "lines": {
+        "added": 90,
+        "removed": 0
+      }
+    },
+    {
+      "date": "2026-12-18",
+      "engine": "lead",
+      "title": "Published hunt of the day",
+      "areas": [
+        "hunts"
+      ],
+      "files": 2,
+      "lines": {
+        "added": 33,
+        "removed": 9
+      }
+    },
+    {
+      "date": "2026-12-17",
+      "engine": "lead",
+      "title": "Updated hunts",
+      "areas": [
+        "hunts"
+      ],
+      "files": 1,
+      "lines": {
+        "added": 8,
+        "removed": 0
+      }
+    },
+    {
+      "date": "2026-12-17",
+      "engine": "lead",
+      "title": "Published hunt of the day",
+      "areas": [
+        "hunts"
+      ],
+      "files": 1,
+      "lines": {
+        "added": 26,
+        "removed": 7
+      }
+    },
+    {
+      "date": "2026-12-17",
+      "engine": "codex_cli",
+      "title": "Updated hunts",
+      "areas": [
+        "hunts"
+      ],
+      "files": 1,
+      "lines": {
+        "added": 5,
+        "removed": 5
+      }
+    },
+    {
+      "date": "2026-12-16",
+      "engine": "lead",
+      "title": "Updated hunts",
+      "areas": [
+        "hunts"
+      ],
+      "files": 1,
+      "lines": {
+        "added": 8,
+        "removed": 0
+      }
+    },
+    {
+      "date": "2026-12-16",
+      "engine": "lead",
+      "title": "Published hunt of the day",
+      "areas": [
+        "hunts"
+      ],
+      "files": 1,
+      "lines": {
+        "added": 17,
+        "removed": 5
+      }
+    },
+    {
+      "date": "2026-12-16",
+      "engine": "lead",
+      "title": "Updated hunts",
+      "areas": [
+        "hunts"
+      ],
+      "files": 1,
+      "lines": {
+        "added": 1,
+        "removed": 1
+      }
+    },
+    {
+      "date": "2026-12-16",
+      "engine": "codex_cli",
+      "title": "Updated hunts",
+      "areas": [
+        "hunts"
+      ],
+      "files": 3,
+      "lines": {
+        "added": 3,
+        "removed": 3
+      }
+    },
+    {
+      "date": "2026-12-15",
+      "engine": "codex_cli",
+      "title": "Updated hunts",
+      "areas": [
+        "hunts"
+      ],
+      "files": 3,
+      "lines": {
+        "added": 24,
+        "removed": 0
+      }
+    },
+    {
+      "date": "2026-12-15",
+      "engine": "lead",
+      "title": "Published hunt of the day",
+      "areas": [
+        "hunts"
+      ],
+      "files": 1,
+      "lines": {
+        "added": 18,
+        "removed": 3
+      }
+    },
+    {
+      "date": "2026-12-14",
+      "engine": "codex_cli",
+      "title": "Added the hub’s Evolution tab",
+      "areas": [
+        "hub"
+      ],
+      "files": 1,
+      "lines": {
+        "added": 69,
+        "removed": 1
+      }
+    }
+  ],
+  "by_engine": {
+    "codex_cli": 5,
+    "lead": 8,
+    "grok_cli": 2
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "date": "2026-12-17",
+  "title": "Hunt of the day: Linux kernel CVE-2026-52910",
+  "summary": "A starter Defender XDR hunt for a root shell started by a non-root parent on Linux endpoints.",
+  "body_html": "<p>CISA added CVE-2026-52910, a Linux kernel flaw, to the Known Exploited Vulnerabilities catalog on December 9, 2026, with a due date of December 12, 2026, forensic triage set to Yes, and known ransomware use listed as Unknown. The entry describes a race in the BPF reuseport mechanism when a cBPF program is detached while readers may still access it, leading to use-after-free and memory corruption, and says an attacker with local access may escalate privileges and potentially obtain root-level execution. The entry lists CWE-362. The CISA alert dated December 9, 2026 says six additions, including CVE-2026-52910, were added based on evidence of active exploitation.</p><p>The Linux CNA record, updated December 10, 2026, is titled bpf: Free reuseport cBPF prog after RCU grace period and says the change defers freeing the cBPF program until after one RCU grace period; its CVSS 3.1 score is 7.8 HIGH with vector CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H. Its score scenario says a basic unprivileged local user can create UDP sockets, set SO_REUSEPORT, and attach a classic reuseport BPF filter, and that the path does not require CAP_NET_ADMIN and does not require user namespaces. The Red Hat portal rates the issue Important for Red Hat Enterprise Linux and says the path does not require CAP_SYS_ADMIN, CAP_NET_ADMIN, or any special capability, is not gated by kernel.unprivileged_bpf_disabled, and can be triggered by any unprivileged local user able to create UDP sockets on default RHEL configurations. The opened sources agree the issue is local, but they split on privilege: the Linux CNA scenario and the Red Hat portal describe an unprivileged local user (PR:L on both 7.8 scores), while Ubuntu's CVSS 3.1 score and the Red Hat ADP container dated 2026-07-15 give PR:H and 6.4, and Ubuntu's CVSS 4.0 score gives PR:L and 7.3. The Linux CNA lists version 4.5 as affected and versions below 4.5 as unaffected, and gives unaffected ranges starting at 5.10.259, 5.15.210, 6.1.176, 6.6.143, 6.12.94, 6.18.36, 7.0.13, and 7.1. Ubuntu's page records publication on June 19, 2026, last update December 10, 2026, and priority High; a combined Ubuntu kernel notice USN-8726-1 published September 7, 2026 includes this CVE and says a reboot is required after the update. The CISA ADP in the CVE record lists SSVC Exploitation active, Automatable no, Technical Impact total, and timestamp December 8, 2026.</p><p>Start with this Defender XDR hunt for a root shell started by a non-root parent over the last 14 days. Treat matches as leads for triage. A match does not prove this CVE was used. The vulnerable operation is setsockopt() and a UDP send inside a process that is already running, so memory corruption that only crashes the kernel, and a credential change that does not create a process, will not appear in DeviceProcessEvents. The KEV sentence about root-level execution is a possible outcome, not a guaranteed new shell. Ordinary administration also starts a root shell. Package scripts and automation, and any privilege helper whose file name is not in that parent list, also start a root shell from a non-root parent, so baseline the remaining parent file names per device over the same 14 days and treat a parent that is new for that device as the lead. An Entra-registered device may show an Entra ID user name in AccountName instead of root, which drops those events from this filter. The interpreter list is a starter and misses other file names. This query is not a vendor detection.</p><pre><code>DeviceProcessEvents\n| where Timestamp &gt; ago(14d)\n| where AccountName =~ \"root\"\n| where isnotempty(InitiatingProcessAccountName)\n| where InitiatingProcessAccountName !~ \"root\"\n| where FileName in~ (\"sh\", \"bash\", \"dash\", \"zsh\", \"ash\", \"python\", \"python3\", \"perl\", \"ruby\")\n| where InitiatingProcessFileName !in~ (\"sudo\", \"su\", \"pkexec\", \"doas\", \"systemd\", \"systemd-executor\", \"cron\", \"crond\", \"sshd\", \"login\", \"agetty\", \"containerd\", \"dockerd\", \"runc\", \"kubelet\")\n| project Timestamp, DeviceName, FileName, ProcessCommandLine, AccountName, InitiatingProcessAccountName, InitiatingProcessFileName, InitiatingProcessCommandLine</code></pre>",
+  "links": [
+    {
+      "label": "CISA KEV JSON feed, catalog 2026.12.11",
+      "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json"
+    },
+    {
+      "label": "CISA alert adding CVE-2026-52910 to the KEV catalog",
+      "url": "https://www.cisa.gov/news-events/alerts/2026/12/09/cisa-adds-six-known-exploited-vulnerabilities-catalog"
+    },
+    {
+      "label": "MITRE CVE record for CVE-2026-52910",
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-52910"
+    },
+    {
+      "label": "Ubuntu security page for CVE-2026-52910",
+      "url": "https://ubuntu.com/security/CVE-2026-52910"
+    },
+    {
+      "label": "Red Hat security page for CVE-2026-52910",
+      "url": "https://access.redhat.com/security/cve/CVE-2026-52910"
+    },
+    {
+      "label": "Microsoft Learn: DeviceProcessEvents table",
+      "url": "https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-deviceprocessevents-table"
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "cases_by_status": {
+    "closed": 0,
+    "delivered": 2,
+    "graded": 0,
+    "other": 0,
+    "rejected": 0,
+    "sealed": 0,
+    "solving": 0,
+    "validated": 0
+  },
+  "challenges_total": 14,
+  "copilot_exchanges": 1,
+  "generated_utc": "2026-12-19T00:00:27Z",
+  "jobs_total": 21
+}

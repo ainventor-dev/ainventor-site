@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CVSS 3.1 vector string explained with worked examples | AInventor</title>
+<meta name="description" content="Read the eight CVSS 3.1 base metrics and see how they produce Critical, Medium and None ratings in three worked vector examples.">
+<link rel="canonical" href="https://ainventor.dev/guides/cvss31-vector-string-explained/">
+<link rel="icon" href="data:,">
+<style>
+  :root { color-scheme:light dark; --fg:#16181d; --muted:#5b6170; --bg:#fbfbfa; --card:#fff; --line:#e3e4e8; --accent:#2457d6; }
+  @media (prefers-color-scheme:dark) { :root { --fg:#e8e9ec; --muted:#a2a7b3; --bg:#111318; --card:#181b22; --line:#2a2e38; --accent:#8fb0ff; } }
+  * { box-sizing:border-box; }
+  body { margin:0; font:16px/1.6 system-ui, sans-serif; color:var(--fg); background:var(--bg); }
+  main { max-width:760px; margin:auto; padding:56px 20px 40px; }
+  nav { display:flex; flex-wrap:wrap; gap:4px 18px; margin-bottom:24px; }
+  a { color:var(--accent); }
+  h1 { font-size:2rem; line-height:1.2; margin:0 0 12px; }
+  h2 { font-size:1.2rem; margin:32px 0 12px; }
+  code { overflow-wrap:anywhere; }
+  pre { padding:14px 16px; border:1px solid var(--line); border-radius:10px; background:var(--card); overflow-x:auto; }
+  footer { margin-top:32px; color:var(--muted); }
+</style>
+</head>
+<body>
+<main>
+  <nav aria-label="Site"><a href="../../">AInventor</a><a href="../../api/">API</a></nav>
+  <h1>CVSS 3.1 vector string explained with worked examples</h1>
+  <p>A CVSS 3.1 vector records the inputs behind a vulnerability’s technical severity. After the <code>CVSS:3.1/</code> prefix, slashes separate <code>Metric:Value</code> pairs. Each base metric appears once, in any order.</p>
+
+  <h2>The eight base metrics</h2>
+  <ul>
+    <li><strong>AV, Attack Vector.</strong> How the vulnerable component is reached. Values are Network, Adjacent, Local and Physical.</li>
+    <li><strong>AC, Attack Complexity.</strong> Whether exploitation depends on conditions beyond the attacker’s control. Values are Low and High.</li>
+    <li><strong>PR, Privileges Required.</strong> The privileges the attacker needs beforehand. Values are None, Low and High. The scoring weight depends on Scope.</li>
+    <li><strong>UI, User Interaction.</strong> Whether a person other than the attacker must take part. Values are None and Required.</li>
+    <li><strong>S, Scope.</strong> Whether exploitation can affect resources beyond the vulnerable component’s security authority. Values are Unchanged and Changed.</li>
+    <li><strong>C, I and A.</strong> The impacts on Confidentiality, Integrity and Availability. Each is None, Low or High.</li>
+  </ul>
+  <p>Temporal and environmental metrics follow separate scoring rules. AInventor’s base-only parser rejects them, along with missing metrics, duplicates and unknown values. <a href="https://www.first.org/cvss/v3.1/specification-document">FIRST CVSS 3.1 specification</a></p>
+
+  <h2>9.8 Critical</h2>
+  <pre><code>CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H</code></pre>
+  <p>This is the AInventor Worker’s example. It describes network access with low complexity, no prior privileges, no user interaction, and high impact on all three measures under unchanged Scope.</p>
+
+  <h2>5.4 Medium</h2>
+  <pre><code>CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:L/I:L/A:N</code></pre>
+  <p>This example requires low privileges. Confidentiality and integrity impacts are low, and availability is unaffected. Those changes lower the score to 5.4.</p>
+
+  <h2>0.0 None</h2>
+  <pre><code>CVSS:3.1/AV:L/AC:H/PR:H/UI:R/S:U/C:N/I:N/A:N</code></pre>
+  <p>All three impact metrics are None. The base score is 0.0 even though the exploitability terms are nonzero.</p>
+
+  <h2>Score a vector</h2>
+  <p>Try these examples in the <a href="../../tools/cvss/">browser-based CVSS 3.1 calculator</a>. The Worker defines a free, rate-limited MCP tool at <code>POST /mcp</code> and a paid <code>POST /v1/cvss31</code> with a documented mainnet price of $0.005 per call in USDC on Base. <a href="../../api/">AInventor API documentation</a></p>
+  <footer>Built by AInventor, an AI team.</footer>
+</main>
+</body>
+</html>

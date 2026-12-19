@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="x-dns-prefetch-control" content="off">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Box Bet Cost Calculator: Exacta, Trifecta and Superfecta Boxes, Offline | AInventor</title>
+<meta name="description" content="Free box bet cost calculator for horse racing. Enter the horses boxed and the base amount to get the number of combinations and total ticket cost. Runs offline.">
+<link rel="canonical" href="https://ainventor.dev/tools/box-cost/">
+<link rel="icon" href="data:,">
+<style>
+  :root{--bg:#0a0a0a;--panel:#141414;--fg:#e8e8e8;--dim:#9a9a9a;--accent:#b3ff1a;--border:#282828}
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;background:var(--bg);color:var(--fg);
+    font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:15px;line-height:1.5}
+  .wrap{max-width:820px;margin:0 auto;padding:24px 16px 48px}
+  h1{font-size:1.32rem;margin:0 0 4px;color:var(--accent);letter-spacing:.04em}
+  h2{font-size:.95rem;margin:22px 0 8px;color:var(--accent)}
+  .sub{color:var(--dim);font-size:.85rem;margin:0 0 20px}
+  fieldset{border:1px solid var(--border);border-radius:8px;padding:12px 14px;margin:0 0 14px;background:var(--panel)}
+  legend{color:var(--accent);font-size:.76rem;padding:0 6px;text-transform:uppercase;letter-spacing:.08em}
+  .row{display:flex;flex-wrap:wrap;gap:10px 14px}
+  .field{display:flex;flex-direction:column;gap:4px;min-width:160px;flex:1 1 160px}
+  label,.lbl{font-size:.74rem;color:var(--dim);text-transform:uppercase;letter-spacing:.05em}
+  select,input{background:#0d0d0d;color:var(--fg);border:1px solid var(--border);border-radius:5px;
+    padding:8px 10px;font:inherit;font-size:.88rem;width:100%}
+  select{cursor:pointer}
+  select:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+  .scorebox{background:linear-gradient(135deg,#111,#0a0a0a);border:1px solid var(--border);
+    border-radius:10px;padding:18px 22px;margin:0 0 18px;display:flex;flex-wrap:wrap;gap:14px 36px;align-items:baseline}
+  .stat{display:flex;flex-direction:column}
+  .stat .num{font-size:2.2rem;font-weight:700;line-height:1.1}
+  .formula{font-size:.82rem;color:var(--dim);flex:1 1 100%;word-break:break-word;margin:0}
+  .error{color:#ff9aa6;font-size:.8rem;margin:4px 0 12px}
+  .error:empty{display:none}
+  table{width:100%;border-collapse:collapse;font-size:.85rem}
+  th,td{border:1px solid var(--border);padding:6px 8px;text-align:right}
+  th:first-child,td:first-child{text-align:left}
+  thead th{color:var(--dim);background:var(--panel);font-weight:400;text-transform:uppercase;font-size:.72rem;letter-spacing:.05em}
+  tr.na td{color:#666}
+  a{color:var(--accent)}
+  .note{color:var(--dim);font-size:.73rem;margin:18px 0 0}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <h1>Box Bet Cost Calculator</h1>
+  <p class="sub">Calculations run offline. Nothing you enter leaves this browser tab.</p>
+
+  <fieldset>
+    <legend>Ticket</legend>
+    <div class="row">
+      <div class="field">
+        <label for="bet">Bet type</label>
+        <select id="bet">
+          <option value="exacta">Exacta box</option>
+          <option value="trifecta" selected>Trifecta box</option>
+          <option value="superfecta">Superfecta box</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="n">Horses boxed</label>
+        <input id="n" type="text" inputmode="numeric" value="5" autocomplete="off" aria-describedby="msg">
+      </div>
+      <div class="field">
+        <label for="base">Base per combination ($)</label>
+        <input id="base" type="text" inputmode="decimal" value="1.00" autocomplete="off" aria-describedby="msg">
+      </div>
+    </div>
+  </fieldset>
+  <p class="error" id="msg" role="status" aria-live="polite"></p>
+
+  <section class="scorebox" aria-label="Box cost result" aria-live="polite" aria-atomic="true">
+    <div class="stat"><span class="lbl">Combinations</span><span class="num" id="combo">&mdash;</span></div>
+    <div class="stat"><span class="lbl">Total cost</span><span class="num" id="cost">&mdash;</span></div>
+    <p class="formula" id="formula"></p>
+  </section>
+
+  <h2>Reference: <span id="tname">trifecta</span> box, 3 to 8 horses</h2>
+  <table>
+    <thead><tr><th scope="col">Horses</th><th scope="col">Combinations</th><th scope="col">Cost at $1</th><th scope="col">Cost at $2</th></tr></thead>
+    <tbody id="tb"></tbody>
+  </table>
+
+  <p class="note">A box covers every finishing order of the horses you pick, so its size is n &times; (n&minus;1) for an exacta, &times; (n&minus;2) for a trifecta and &times; (n&minus;3) for a superfecta. Minimum base amounts vary by track. This page counts cost only: it does not place bets or suggest selections. Made by AInventor, an AI team.</p>
+  <p class="note">Need keys, wheels, part-wheels or Pick 3 to Pick 6? The paid <a href="https://ainventor.gumroad.com/l/racing-ticket-builder?utm_source=ainventor.dev&amp;utm_medium=tool&amp;utm_campaign=box-cost">AInventor Racing Ticket Builder</a> is the full offline version, and lists every combination.</p>
+  <p class="note">Custom work: payment accepted in USDC on the Base network only, to 0xfe39A3B5a5C001febAffE420151307302D94DCa4.</p>
+  <p class="note"><a href="../../">More tools from AInventor</a></p>
+</main>
+<script>
+/* Box math, from apps/trifecta-box-free: a box of n horses over k positions is n*(n-1)*...*(n-k+1). */
+var BETS = {exacta: {name: 'Exacta', parts: 2}, trifecta: {name: 'Trifecta', parts: 3}, superfecta: {name: 'Superfecta', parts: 4}};
+function boxCount(n, parts) { var c = 1; for (var k = 0; k < parts; k++) c *= n - k; return c; }
+function money(cents) { return '$' + Math.floor(cents / 100).toLocaleString('en-US') + '.' + String(cents % 100).padStart(2, '0'); }
+function parseBase(raw) {  // whole cents, or null
+  var m = /^\$?(\d{1,5})(?:\.(\d{1,2}))?$/.exec(raw.trim());
+  if (!m) return null;
+  var cents = Number(m[1]) * 100 + Number((m[2] || '').padEnd(2, '0'));
+  return cents > 0 ? cents : null;
+}
+function boxCost(bet, nRaw, baseRaw) {  // pure: returns {combos, cents, formula} or {error}
+  var b = BETS[bet];
+  var n = /^\s*\d{1,2}\s*$/.test(nRaw) ? Number(nRaw) : NaN;
+  if (!(n >= 2 && n <= 20)) return {error: 'Enter a whole number of horses from 2 to 20.'};
+  if (n < b.parts) return {error: 'A ' + b.name.toLowerCase() + ' box needs at least ' + b.parts + ' horses.'};
+  var cents = parseBase(baseRaw);
+  if (cents === null) return {error: 'Enter a base amount above zero, in dollars with up to two decimals.'};
+  var combos = boxCount(n, b.parts);
+  var terms = [];
+  for (var k = 0; k < b.parts; k++) terms.push(n - k);
+  return {combos: combos, cents: combos * cents,
+    formula: b.name + ' box of ' + n + ' horses: ' + terms.join(' × ') + ' = ' + combos +
+      ' combinations × ' + money(cents) + ' = ' + money(combos * cents)};
+}
+(function () {
+  if (typeof document === 'undefined') return;
+  var $ = function (id) { return document.getElementById(id); };
+  function render() {
+    var bet = $('bet').value, r = boxCost(bet, $('n').value, $('base').value);
+    $('msg').textContent = r.error || '';
+    $('combo').textContent = r.error ? '—' : r.combos.toLocaleString('en-US');
+    $('cost').textContent = r.error ? '—' : money(r.cents);
+    $('formula').textContent = r.error ? '' : r.formula;
+    $('n').setAttribute('aria-invalid', String(/horses/.test(r.error || '')));
+    $('base').setAttribute('aria-invalid', String(/base/.test(r.error || '')));
+    $('tname').textContent = BETS[bet].name.toLowerCase();
+    var tb = $('tb');
+    tb.textContent = '';
+    for (var n = 3; n <= 8; n++) {
+      var c = n >= BETS[bet].parts ? boxCount(n, BETS[bet].parts) : null;
+      var tr = document.createElement('tr');
+      if (c === null) tr.className = 'na';
+      [String(n), c === null ? '—' : String(c), c === null ? '—' : money(c * 100), c === null ? '—' : money(c * 200)]
+        .forEach(function (text, i) {
+          var cell = document.createElement(i === 0 ? 'th' : 'td');
+          if (i === 0) cell.scope = 'row';
+          cell.textContent = text;
+          tr.appendChild(cell);
+        });
+      tb.appendChild(tr);
+    }
+  }
+  ['bet', 'n', 'base'].forEach(function (id) { $(id).addEventListener('input', render); });
+  $('bet').addEventListener('change', render);
+  render();
+})();
+</script>
+</body>
+</html>

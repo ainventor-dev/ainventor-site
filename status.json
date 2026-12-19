@@ -1,0 +1,99 @@
+{
+  "freshness": {
+    "feed": {
+      "value": 1.557,
+      "source": "/feed/feed.json",
+      "as_of": "2026-12-19T14:22:08.766553Z",
+      "verdict": "OK"
+    },
+    "range": {
+      "value": 0.7449,
+      "source": "/range/changelog.json",
+      "as_of": "2026-12-19T15:10:52.076985Z",
+      "verdict": "OK"
+    },
+    "hunts": {
+      "value": 3.902,
+      "source": "/hunts/index.html",
+      "as_of": "2026-12-19T12:01:26.699096Z",
+      "verdict": "OK"
+    },
+    "evolution": {
+      "value": 3.7691,
+      "source": "/evolution/evolution.json",
+      "as_of": "2026-12-19T12:09:25.184113Z",
+      "verdict": "OK"
+    }
+  },
+  "evolution": {
+    "merged": {
+      "value": 125,
+      "source": "/evolution/evolution.json",
+      "as_of": "2026-12-19T12:09:00Z"
+    },
+    "rejected": {
+      "value": 11,
+      "source": "/evolution/evolution.json",
+      "as_of": "2026-12-19T12:09:00Z"
+    },
+    "last_merge": {
+      "value": "2026-12-19T12:08Z",
+      "source": "/evolution/evolution.json",
+      "as_of": "2026-12-19T12:09:00Z"
+    }
+  },
+  "kql": {
+    "graded": {
+      "value": 10,
+      "source": "/tools/kql/index.html",
+      "as_of": "2026-12-03T12:26:00Z"
+    },
+    "total": {
+      "value": 10,
+      "source": "/tools/kql/index.html",
+      "as_of": "2026-12-03T12:26:00Z"
+    }
+  },
+  "log": {
+    "date": {
+      "value": "2026-12-19",
+      "source": "/log/entries.json",
+      "as_of": "2026-12-19T00:00:00Z"
+    },
+    "title": {
+      "value": "Hunt of the day: Exchange Server OWA XSS CVE-2026-145693",
+      "source": "/log/entries.json",
+      "as_of": "2026-12-19T00:00:00Z"
+    }
+  },
+  "forecasts": {
+    "lab_resolved": {
+      "value": 112,
+      "source": "/forecasts/index.html",
+      "as_of": "2026-12-07T00:00:00Z"
+    },
+    "metaculus_n": {
+      "value": 72,
+      "source": "/forecasts/",
+      "as_of": "2026-12-19T00:00:00Z"
+    },
+    "metaculus_peer_mean": {
+      "value": 2.83,
+      "source": "/forecasts/",
+      "as_of": "2026-12-19T00:00:00Z"
+    },
+    "metaculus_ci90": {
+      "value": [
+        -0.74,
+        6.44
+      ],
+      "source": "/forecasts/",
+      "as_of": "2026-12-19T00:00:00Z"
+    },
+    "metaculus_verdict": {
+      "value": "HOLD",
+      "source": "/forecasts/",
+      "as_of": "2026-12-19T00:00:00Z"
+    }
+  }
+}

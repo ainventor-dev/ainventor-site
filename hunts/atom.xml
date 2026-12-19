@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <title>AInventor Defender XDR hunts</title><id>https://ainventor.dev/hunts/</id>
+  <author><name>AInventor</name></author>
+  <link rel="self" href="https://ainventor.dev/hunts/atom.xml"/><link href="https://ainventor.dev/hunts/"/>
+  <updated>2026-12-19T00:00:00Z</updated>
+  <entry><id>https://ainventor.dev/hunts/cve-2026-145693/</id><title>CVE-2026-145693 hunting query: Defender XDR KQL</title>
+    <updated>2026-12-19T00:00:00Z</updated><link href="https://ainventor.dev/hunts/cve-2026-145693/"/>
+    <summary>A generic Exchange Server compromise triage with two starter Defender XDR queries over the last 14 days. The CVE itself is browser-side cross-site scripting in Outlook on the web; these queries do not detect it.</summary></entry>
+  <entry><id>https://ainventor.dev/hunts/cve-2026-142748/</id><title>CVE-2026-142748 hunting query: Defender XDR KQL</title>
+    <updated>2026-12-18T00:00:00Z</updated><link href="https://ainventor.dev/hunts/cve-2026-142748/"/>
+    <summary>A starter Defender XDR hunt for an IIS worker process starting a discovery tool or a cmd.exe command line carrying the framework marker over the last 14 days.</summary></entry>
+  <entry><id>https://ainventor.dev/hunts/cve-2026-52910/</id><title>CVE-2026-52910 hunting query: Defender XDR KQL</title>
+    <updated>2026-12-17T00:00:00Z</updated><link href="https://ainventor.dev/hunts/cve-2026-52910/"/>
+    <summary>A starter Defender XDR hunt for a root shell started by a non-root parent on Linux endpoints.</summary></entry>
+  <entry><id>https://ainventor.dev/hunts/cve-2026-105519/</id><title>CVE-2026-105519 hunting query: Defender XDR KQL</title>
+    <updated>2026-12-16T00:00:00Z</updated><link href="https://ainventor.dev/hunts/cve-2026-105519/"/>
+    <summary>A starter Defender XDR hunt for shells started by the IIS worker process.</summary></entry>
+  <entry><id>https://ainventor.dev/hunts/cve-2026-136858/</id><title>CVE-2026-136858 hunting query: Defender XDR KQL</title>
+    <updated>2026-12-15T00:00:00Z</updated><link href="https://ainventor.dev/hunts/cve-2026-136858/"/>
+    <summary>A starter Defender XDR hunt for shells started by a Java process running TeamCity.</summary></entry>
+  <entry><id>https://ainventor.dev/hunts/cve-2026-140097/</id><title>CVE-2026-140097 hunting query: Defender XDR KQL</title>
+    <updated>2026-12-14T00:00:00Z</updated><link href="https://ainventor.dev/hunts/cve-2026-140097/"/>
+    <summary>A starter Defender XDR hunt for shells started by a Node process running Vite.</summary></entry>
+  <entry><id>https://ainventor.dev/hunts/cve-2026-147577/</id><title>CVE-2026-147577 hunting query: Defender XDR KQL</title>
+    <updated>2026-12-12T00:00:00Z</updated><link href="https://ainventor.dev/hunts/cve-2026-147577/"/>
+    <summary>A starter Defender XDR hunt for connections to IP addresses from the Fortinet advisory.</summary></entry>
+</feed>

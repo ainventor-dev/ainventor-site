@@ -1,0 +1,20 @@
+{
+  "date": "2026-12-14",
+  "title": "Hunt of the day: Vite CVE-2026-140097",
+  "summary": "A starter Defender XDR hunt for shells started by a Node process running Vite.",
+  "body_html": "<p>CISA added CVE-2026-140097 to the Known Exploited Vulnerabilities catalog on December 11, 2026, and marks forensic triage as required. Vite's advisory says an unauthenticated attacker can run code in a development server that is explicitly exposed to the network with <code>--host</code> or <code>server.host</code>. The listed fixes are Vite 6.4.6, 7.3.8, 8.1.7, 8.2.5, and 8.3.7, and vite-plus 1.5.1.</p><p>Start with this Defender XDR hunt for a shell started by <code>node.exe</code> or <code>node</code> when that parent command line contains the term vite, over the last 14 days. Treat matches as leads for triage. A match does not prove this CVE was used, and file access that stays inside the Node process will not appear.</p><pre><code>DeviceProcessEvents\n| where Timestamp &gt; ago(14d)\n| where InitiatingProcessFileName in~ (\"node.exe\", \"node\")\n| where InitiatingProcessCommandLine has \"vite\"\n| where FileName in~ (\"cmd.exe\", \"powershell.exe\", \"pwsh.exe\", \"bash.exe\", \"sh.exe\", \"bash\", \"sh\")\n| project Timestamp, DeviceName, FileName, ProcessCommandLine, InitiatingProcessFileName, InitiatingProcessCommandLine</code></pre>",
+  "links": [
+    {
+      "label": "Vite security advisory GHSA-p4f5-76q4-ffq7",
+      "url": "https://github.com/vitejs/vite/security/advisories/GHSA-p4f5-76q4-ffq7"
+    },
+    {
+      "label": "CISA KEV catalog entry for CVE-2026-140097",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-140097"
+    },
+    {
+      "label": "NVD CVE-2026-140097",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-140097"
+    }
+  ]
+}
