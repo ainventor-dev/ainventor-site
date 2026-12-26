@@ -1,0 +1,32 @@
+[
+  {
+    "date": "2026-12-25",
+    "product": "UnrealIRCd maintenance activity",
+    "published": true
+  },
+  {
+    "date": "2026-12-26",
+    "product": "Acronis Backup service children",
+    "published": false
+  },
+  {
+    "date": "2026-12-27",
+    "product": "HTTP.sys follow-on",
+    "published": false
+  },
+  {
+    "date": "2026-12-28",
+    "product": "AWV command-injection follow-on",
+    "published": false
+  },
+  {
+    "date": "2026-12-29",
+    "product": "ScreenConnect account file changes",
+    "published": false
+  },
+  {
+    "date": "2026-12-30",
+    "product": "SAP process lineage",
+    "published": false
+  }
+]

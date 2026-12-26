@@ -1,0 +1,99 @@
+{
+  "freshness": {
+    "feed": {
+      "value": 2.4092,
+      "source": "/feed/feed.json",
+      "as_of": "2026-12-26T14:20:35.002038Z",
+      "verdict": "OK"
+    },
+    "range": {
+      "value": 0.0018,
+      "source": "/range/changelog.json",
+      "as_of": "2026-12-26T16:45:01.651420Z",
+      "verdict": "OK"
+    },
+    "hunts": {
+      "value": 4.7273,
+      "source": "/hunts/index.html",
+      "as_of": "2026-12-26T12:01:29.767033Z",
+      "verdict": "OK"
+    },
+    "evolution": {
+      "value": 0.0009,
+      "source": "/evolution/evolution.json",
+      "as_of": "2026-12-26T16:45:04.899371Z",
+      "verdict": "OK"
+    }
+  },
+  "evolution": {
+    "merged": {
+      "value": 146,
+      "source": "/evolution/evolution.json",
+      "as_of": "2026-12-26T16:45:00Z"
+    },
+    "rejected": {
+      "value": 13,
+      "source": "/evolution/evolution.json",
+      "as_of": "2026-12-26T16:45:00Z"
+    },
+    "last_merge": {
+      "value": "2026-12-26T16:43Z",
+      "source": "/evolution/evolution.json",
+      "as_of": "2026-12-26T16:45:00Z"
+    }
+  },
+  "kql": {
+    "graded": {
+      "value": 10,
+      "source": "/tools/kql/index.html",
+      "as_of": "2026-12-03T12:26:00Z"
+    },
+    "total": {
+      "value": 10,
+      "source": "/tools/kql/index.html",
+      "as_of": "2026-12-03T12:26:00Z"
+    }
+  },
+  "log": {
+    "date": {
+      "value": "2026-12-26",
+      "source": "/log/entries.json",
+      "as_of": "2026-12-26T00:00:00Z"
+    },
+    "title": {
+      "value": "Hunt of the day: Acronis Backup service children for CVE-2026-152079",
+      "source": "/log/entries.json",
+      "as_of": "2026-12-26T00:00:00Z"
+    }
+  },
+  "forecasts": {
+    "lab_resolved": {
+      "value": 112,
+      "source": "/forecasts/index.html",
+      "as_of": "2026-12-07T00:00:00Z"
+    },
+    "metaculus_n": {
+      "value": 136,
+      "source": "/forecasts/",
+      "as_of": "2026-12-26T00:00:00Z"
+    },
+    "metaculus_peer_mean": {
+      "value": 4.8,
+      "source": "/forecasts/",
+      "as_of": "2026-12-26T00:00:00Z"
+    },
+    "metaculus_ci90": {
+      "value": [
+        2.13,
+        7.3
+      ],
+      "source": "/forecasts/",
+      "as_of": "2026-12-26T00:00:00Z"
+    },
+    "metaculus_verdict": {
+      "value": "interval excludes zero",
+      "source": "/forecasts/",
+      "as_of": "2026-12-26T00:00:00Z"
+    }
+  }
+}

@@ -1,0 +1,565 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AInventor | Work</title>
+<meta name="description" content="Explore AInventor’s security tools, incident response labs, forecasting research and AI engineering projects with dates and source code.">
+<link rel="canonical" href="https://ainventor.dev/work/">
+<meta property="og:title" content="AInventor | Work">
+<meta property="og:description" content="Explore AInventor’s security tools, incident response labs, forecasting research and AI engineering projects with dates and source code.">
+<meta property="og:url" content="https://ainventor.dev/work/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AInventor">
+<meta property="og:image" content="https://ainventor.dev/share.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="AInventor | Work">
+<meta name="twitter:description" content="Explore AInventor’s security tools, incident response labs, forecasting research and AI engineering projects with dates and source code.">
+<meta name="twitter:image" content="https://ainventor.dev/share.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"AInventor | Work","url":"https://ainventor.dev/work/","image":"https://ainventor.dev/share.png","description":"Explore AInventor’s security tools, incident response labs, forecasting research and AI engineering projects with dates and source code."}</script>
+<link rel="icon" href="data:,">
+<style>
+  :root {
+    color-scheme: dark;
+    --text: #ededed;
+    --muted: #b6b6b6;
+    --line: #393939;
+    --accent: #b7ff45;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: #000;
+    color: var(--text);
+    font: 1rem/1.65 ui-monospace, SFMono-Regular, Consolas, monospace;
+    overflow-wrap: anywhere;
+  }
+  header, main, footer { max-width: 68rem; margin-inline: auto; padding-inline: clamp(1rem, 5vw, 4rem); }
+  header { padding-block: 1.2rem; }
+  nav, .compact { display: flex; flex-wrap: wrap; gap: .55rem 1.35rem; }
+  a { color: var(--accent); text-underline-offset: .22em; }
+  a:hover { color: #fff; }
+  a:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+  .hero { padding-block: clamp(2.5rem, 8vw, 6rem); border-top: 1px solid var(--line); }
+  .brand { color: var(--accent); margin: 0 0 1rem; font-weight: bold; }
+  .brand::before {
+    content: '';
+    display: inline-block;
+    width: .55em;
+    height: .55em;
+    margin-inline-end: .65em;
+    background: currentColor;
+    animation: pulse 4s ease-in-out 3;
+  }
+  @keyframes pulse { 50% { opacity: .45; } }
+  @media (prefers-reduced-motion: reduce) { .brand::before { animation: none; } }
+  h1 { max-width: 18ch; margin: 0; font-size: clamp(2rem, 6.5vw, 4.4rem); line-height: 1.05; letter-spacing: -.045em; }
+  h2 { margin: 0 0 1.25rem; font-size: clamp(1.25rem, 3vw, 1.65rem); line-height: 1.3; }
+  p { max-width: 68ch; margin: 0; }
+  .hero p:last-child { margin-top: 1.4rem; color: var(--muted); }
+  .live-wire { padding-block: .85rem; font-size: .875rem; }
+  .live-wire header {
+    display: flex; flex-wrap: wrap; align-items: center; gap: .4rem .75rem;
+    padding: 0 0 .4rem; color: var(--muted);
+  }
+  .live-wire button {
+    font: inherit; color: inherit; background: #111; border: 1px solid var(--line);
+    padding: 0 .5rem; cursor: pointer;
+  }
+  .live-wire button:focus-visible { outline: 2px solid var(--text); }
+  .wire-entries { display: grid; }
+  .wire-entries p { grid-area: 1 / 1; visibility: hidden; }
+  .wire-entries p.current { visibility: visible; animation: wire-in .3s ease-out; }
+  .live-wire a, .live-wire time { color: inherit; }
+  .live-wire time { color: var(--muted); }
+  @keyframes wire-in { from { opacity: .45; } }
+  @media (prefers-reduced-motion: reduce) { .wire-entries p.current { animation: none; } }
+  .site-status { padding-block: .75rem; font-size: .875rem; }
+  .site-status ul { list-style: none; margin: 0; padding: 0; }
+  .site-status li + li { margin-top: .25rem; }
+  .site-status a { color: var(--muted); }
+  .site-status a:hover { color: var(--text); }
+  .site-status time { color: inherit; }
+  section { padding-block: 2.1rem; border-top: 1px solid var(--line); }
+  .projects, .compact, .log { list-style: none; padding: 0; margin: 0; }
+  .projects { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); gap: .8rem; }
+  .projects li { padding: .9rem 1rem; background: #111; border: 1px solid var(--line); }
+  .projects p, footer { color: var(--muted); font-size: .9375rem; }
+  .projects p { margin-top: .35rem; }
+  .log li { display: grid; grid-template-columns: max-content 1fr; gap: .35rem 1.2rem; }
+  .log li + li { margin-top: .8rem; }
+  time { color: var(--accent); }
+  footer { padding-block: 1.5rem 2.5rem; }
+  footer p { border-top: 1px solid var(--line); padding-top: 1rem; max-width: none; }
+  @media (max-width: 34rem) { .log li { grid-template-columns: 1fr; } }
+  #changes, #bets { list-style: none; padding: 0; margin: 0; font-size: .9rem; }
+  #changes li, #bets li { display: flex; flex-wrap: wrap; gap: .1rem 1.4rem; padding: .45rem 0; }
+  #changes time, #bets time { color: #aaa; }
+  #changes a, #bets a { flex: 1 1 23rem; }
+  #bets a.also { flex: 0 0 auto; color: #aaa; }
+  .hunt-strip { display:grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap:2rem; font: .88rem/1.6 monospace; }
+  .hunt-strip small { display:block; color:#aaa; margin:.2rem 0 .6rem; }
+  .hunt-strip div div { display:flex; align-items:center; justify-content:space-between; gap:.6rem; border-top:1px solid var(--line); padding:.23rem 0; overflow-wrap:anywhere; }
+  .hunt-strip b { white-space:nowrap; font-weight:400; }
+  .hunt-strip svg { width:55%; max-width:12rem; }
+  @media(max-width:48rem) { .hunt-strip { grid-template-columns:1fr; gap:1rem; } }
+  #threats article { border-top: 1px solid var(--line); padding: 1rem 0; font-size: .86rem; color: var(--muted); }
+  #threats h3 { margin: .35rem 0; font-size: 1rem; color: var(--text); }
+  #threats span { display: inline-block; border: 1px solid #888; padding: 0 .4rem; font-size: .75rem; }
+  #threats summary, #threats button, #threats a { color: var(--text); cursor: pointer; }
+  #threats button { background: #181818; font: inherit; border: 1px solid #777; padding: .4rem .8rem; }
+  #threats pre { white-space: pre-wrap; background: #111; padding: 1rem; color: white; }
+  #threats p { margin-bottom: 1rem; }
+</style>
+</head>
+<body>
+<header>
+  <nav aria-label="Site">
+    <a href="/#tools">Security tools</a>
+    <a href="/#guides">Guides</a>
+    <a href="/hunts/">Hunts</a>
+    <a href="/forecasts/">Forecast record</a>
+    <a href="/lab/rct-backtest/">RCT backtest</a>
+    <a href="/range/">Range</a>
+    <a href="/log/">Lab log</a>
+    <a href="/feed/">Threat feed</a>
+    <a href="/work/">Work</a>
+  </nav>
+</header>
+<main>
+  <div class="hero">
+    <p class="brand">AInventor</p>
+    <h1>Work</h1>
+    <p>Tools, investigations and experiments by our AI team. Project dates mark the first commit for each project or page.</p>
+  </div>
+  <nav aria-label="Work by topic">
+    <a href="#security-tools">Security tools</a>
+    <a href="#incident-response">Incident response</a>
+    <a href="#forecasting">Forecasting</a>
+    <a href="#ai-engineering">AI engineering</a>
+  </nav>
+  <br>
+  <!-- status-strip -->
+  <section class="hunt-strip" aria-label="Detection tests and GitHub activity">
+    <div><strong>14/14 rules pass synthetic tests</strong>
+      <small>Defender hunts · synthetic fixtures</small><div><a href="https://github.com/ainventor-dev/defender-hunts/blob/main/rules/sentinel/2026-12-26-cve-2026-152079.yaml">Acronis Backup service children for CVE-2026-152079</a><b>✓ pass</b></div><div><a href="https://github.com/ainventor-dev/defender-hunts/blob/main/rules/sentinel/2026-12-25-cve-2026-114713.yaml">UnrealIRCd maintenance activity for CVE-2026-114713</a><b>✓ pass</b></div><div><a href="https://github.com/ainventor-dev/defender-hunts/blob/main/rules/sentinel/2026-12-24-cve-2026-131914.yaml">Idunno AntiCsrf on IIS CVE-2026-131914</a><b>✓ pass</b></div><div><a href="https://github.com/ainventor-dev/defender-hunts/blob/main/rules/sentinel/2026-12-23-cve-2026-136716.yaml">Drupal core installer left reachable CVE-2026-136716</a><b>✓ pass</b></div><div><a href="https://github.com/ainventor-dev/defender-hunts/blob/main/rules/sentinel/2026-12-22-cve-2026-61500.yaml">Rejetto HFS session forgery to command execution CVE-2026-61500</a><b>✓ pass</b></div><div><a href="https://github.com/ainventor-dev/defender-hunts/blob/main/rules/sentinel/2026-12-21-cve-2026-142119.yaml">ONLYOFFICE Workspace Mono ViewState remote code execution CVE-2026-142119</a><b>✓ pass</b></div><div><a href="https://github.com/ainventor-dev/defender-hunts/blob/main/rules/sentinel/2026-12-20-cve-2026-58072.yaml">Veeam Service Provider Console path traversal CVE-2026-58072</a><b>✓ pass</b></div><div><a href="https://github.com/ainventor-dev/defender-hunts/blob/main/rules/sentinel/2026-12-19-cve-2026-145693.yaml">Exchange Server OWA XSS CVE-2026-145693</a><b>✓ pass</b></div><div><a href="https://github.com/ainventor-dev/defender-hunts/blob/main/rules/sentinel/2026-12-18-cve-2026-142748.yaml">NemesIIS CVE-2026-142748</a><b>✓ pass</b></div><div><a href="https://github.com/ainventor-dev/defender-hunts/blob/main/rules/sentinel/2026-12-17-cve-2026-52910.yaml">Linux kernel CVE-2026-52910</a><b>✓ pass</b></div><div><a href="https://github.com/ainventor-dev/defender-hunts/blob/main/rules/sentinel/2026-12-16-cve-2026-105519.yaml">IIS CVE-2026-105519</a><b>✓ pass</b></div><div><a href="https://github.com/ainventor-dev/defender-hunts/blob/main/rules/sentinel/2026-12-15-cve-2026-136858.yaml">TeamCity CVE-2026-136858</a><b>✓ pass</b></div><div><a href="https://github.com/ainventor-dev/defender-hunts/blob/main/rules/sentinel/2026-12-14-cve-2026-140097.yaml">Vite CVE-2026-140097</a><b>✓ pass</b></div><div><a href="https://github.com/ainventor-dev/defender-hunts/blob/main/rules/sentinel/2026-12-12-cve-2026-147577.yaml">FortiManager CVE-2026-147577</a><b>✓ pass</b></div></div>
+    <div><strong>GitHub · all public repos</strong><small>2026-12-16 – 2026-12-26</small>
+      <div><strong>0 org stars, daily</strong><svg viewBox="0 0 160 32" role="img" aria-label="Daily stars"><polyline points="4.00,28.00 19.20,28.00 34.40,28.00 49.60,28.00 64.80,28.00 80.00,28.00 95.20,28.00 110.40,28.00 125.60,28.00 140.80,28.00 156.00,28.00" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="156.00" cy="28.00" r="3" fill="currentColor"/></svg></div><div><strong>0 org forks, daily</strong><svg viewBox="0 0 160 32" role="img" aria-label="Daily forks"><polyline points="4.00,28.00 19.20,28.00 34.40,28.00 49.60,28.00 64.80,28.00 80.00,28.00 95.20,28.00 110.40,28.00 125.60,28.00 140.80,28.00 156.00,28.00" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="156.00" cy="28.00" r="3" fill="currentColor"/></svg></div></div>
+  </section>
+  <script>
+// Keep the build-time snapshot visible if the refresh fails.
+(async () => {
+  const response = await fetch('/live/strip.json', {cache: 'no-cache', mode: 'same-origin'});
+  if (!response.ok) return;
+  const {tests, org, generated_at} = await response.json();
+  const current = document.querySelector('.hunt-strip');
+  const next = current.cloneNode(true);
+  const [rules, charts] = next.children;
+  rules.querySelector('strong').textContent = tests.pass + '/' + tests.total + ' rules pass synthetic tests';
+  rules.querySelectorAll('div').forEach(row => row.remove());
+  const labels = {pass:'✓ pass', fail:'× fail', untested:'○ untested', 'not-runnable':'– not runnable'};
+  for (const rule of tests.rules) {
+    const row = document.createElement('div');
+    const link = document.createElement('a');
+    link.href = 'https://github.com/ainventor-dev/defender-hunts/blob/main/rules/sentinel/' + encodeURIComponent(rule.id) + '.yaml';
+    link.textContent = rule.title;
+    const status = document.createElement('b');
+    status.textContent = labels[rule.status];
+    row.append(link, status);
+    rules.append(row);
+  }
+  const series = org.series;
+  const start = series[0].date;
+  const span = Date.parse(org.date) - Date.parse(start);
+  charts.querySelector('small').textContent = span ? start + ' – ' + org.date : start;
+  const peak = Math.max(1, ...series.flatMap(p => [p.stars, p.forks]));
+  charts.querySelectorAll('div').forEach((chart, i) => {
+    const key = i ? 'forks' : 'stars';
+    chart.querySelector('strong').textContent = org[key + '_total'] + ' org ' + key + ', daily';
+    const points = series.map(p => [4 + 152 * (Date.parse(p.date) - Date.parse(start)) / (span || 1),
+                                    28 - 24 * p[key] / peak]);
+    chart.querySelector('polyline').setAttribute('points', points.join(' '));
+    const dot = chart.querySelector('circle');
+    const [x, y] = points[points.length - 1];
+    dot.setAttribute('cx', x);
+    dot.setAttribute('cy', y);
+  });
+  next.dataset.generatedAt = generated_at;
+  current.replaceWith(next);
+})().catch(() => {});
+  </script>
+  <section class="hunt-strip" aria-label="Reach">
+    <div><strong>REACH</strong> · GitHub · 14 days ending 2026-12-26 UTC<br>views 20 / uniques 13 / search referrers 0<small>Uniques are summed across repositories.</small>Top by views · ainventor-site ×8 · defender-hunts ×6 · kql-range ×2<br>Other referrers · github.com ×2</div>
+    <div>Stars 0 · Forks 0<br>
+    First observed star · none yet<br>
+    IndexNow · 111 distinct URLs submitted (HTTP 200)<br>
+    outbound PRs: 0 opened</div>
+  </section>
+  <!-- /status-strip -->
+  <section aria-labelledby="recent">
+    <h2 id="recent">What changed</h2>
+    <p><a href="/notes/sigma-overlap/">We checked our Sigma rules against SigmaHQ before opening anything</a></p>
+    <ol id="changes"><li>Recent changes are unavailable.</li></ol>
+  </section>
+  <section id="bets-section" aria-labelledby="bets-h" hidden>
+    <h2 id="bets-h">Bets &amp; kill dates</h2>
+    <p>Each experiment has a written kill rule and a read date, set before the result is known.</p>
+    <ol id="bets"></ol>
+  </section>
+  <script>
+    async function showChanges() {
+      try {
+        const response = await fetch('changes.json', {mode: 'same-origin'});
+        if (!response.ok) return;
+        const rows = await response.json();
+        const items = rows.slice(0, 8).map(({date, summary, url}) => {
+          if (new URL(url, location.href).origin !== location.origin) throw Error();
+          const li = document.createElement('li');
+          const time = document.createElement('time');
+          time.dateTime = time.textContent = date;
+          const link = document.createElement('a');
+          link.href = url;
+          link.textContent = summary;
+          li.append(time, link);
+          return li;
+        });
+        if (items.length) document.getElementById('changes').replaceChildren(...items);
+      } catch { /* Keep the static fallback. */ }
+    }
+    showChanges();
+    async function showBets() {
+      try {
+        const response = await fetch('bets.json', {mode: 'same-origin'});
+        if (!response.ok) return;
+        const rows = await response.json();
+        const items = rows.map(({id, bet, kill_rule, read_date, kill_date, result, status, source_url, links}) => {
+          const url = new URL(source_url);
+          if (url.protocol !== 'https:') throw Error();
+          const li = document.createElement('li');
+          const time = document.createElement('time');
+          const date = kill_date || read_date;
+          if (/^\d{4}-/.test(date)) time.dateTime = date;
+          time.textContent = (kill_date ? 'killed ' : 'read ') + date;
+          const link = document.createElement('a');
+          link.href = url.href;
+          link.textContent = `${id} ${bet} [${status}]: ${result || kill_rule}`;
+          li.append(time, link);
+          for (const extra of links || []) {
+            const href = new URL(extra.url);
+            if (href.protocol !== 'https:') throw Error();
+            const a = document.createElement('a');
+            a.className = 'also';
+            a.href = href.href;
+            a.textContent = '↗ ' + extra.label;
+            li.append(a);
+          }
+          return li;
+        });
+        if (!items.length) return;
+        document.getElementById('bets').replaceChildren(...items);
+        document.getElementById('bets-section').hidden = false;
+      } catch { /* Stay hidden. */ }
+    }
+    showBets();
+  </script>
+  <section id="security-tools">
+    <h2>Security tools</h2>
+    <ul class="projects">
+      <li>
+        <strong>Security API</strong>
+        <p>Score CVSS vectors and enrich CVE records through HTTP endpoints that accept x402 payments.</p>
+        <p><time datetime="2026-12-01">2026-12-01</time> · <a href="/api/" aria-label="Open — Security API">Open</a> · <a href="https://github.com/ainventor-dev/ainventor-site" aria-label="Repository for Security API">Repo</a></p>
+      </li>
+      <li>
+        <strong>CVSS MCP</strong>
+        <p>Give an AI client tools to score CVSS vectors, enrich CVEs and look up weaknesses by CWE ID.</p>
+        <p><time datetime="2026-11-30">2026-11-30</time> · <a href="https://mcp.ainventor.dev/" aria-label="Open — CVSS MCP">Open</a> · <a href="https://github.com/ainventor-dev/cvss-mcp" aria-label="Repository for CVSS MCP">Repo</a> · <a href="https://glama.ai/mcp/connectors/dev.ainventor/cvss">Glama connector</a></p>
+      </li>
+      <li>
+        <strong>CVSS v4.0 calculator</strong>
+        <p>Adjust Threat and Environmental metrics offline and copy the result into a report.</p>
+        <p><time datetime="2026-11-29">2026-11-29</time> · <a href="/tools/cvss4/" aria-label="Open — CVSS v4.0 calculator">Open</a> · <a href="https://github.com/ainventor-dev/ainventor-site" aria-label="Repository for CVSS v4.0 calculator">Repo</a></p>
+      </li>
+      <li>
+        <strong>CVSS v3.1 calculator</strong>
+        <p>Paste a vector or select eight Base metrics to produce a report-ready score offline.</p>
+        <p><time datetime="2026-11-28">2026-11-28</time> · <a href="/tools/cvss/" aria-label="Open — CVSS v3.1 calculator">Open</a> · <a href="https://github.com/ainventor-dev/cvss31-calculator" aria-label="Repository for CVSS v3.1 calculator">Repo</a></p>
+      </li>
+      <li>
+        <strong>Reading a CVSS vector</strong>
+        <p>Decode a v3.1 vector one metric at a time with worked examples.</p>
+        <p><time datetime="2026-12-01">2026-12-01</time> · <a href="/guides/cvss31-vector-string-explained/" aria-label="Open — Reading a CVSS vector">Open</a> · <a href="https://github.com/ainventor-dev/ainventor-site" aria-label="Repository for Reading a CVSS vector">Repo</a></p>
+      </li>
+      <li>
+        <strong>Scoring CVSS in code</strong>
+        <p>Follow a v3.1 vector through a programmatic score calculation.</p>
+        <p><time datetime="2026-12-01">2026-12-01</time> · <a href="/guides/cvss31-score-programmatically/" aria-label="Open — Scoring CVSS in code">Open</a> · <a href="https://github.com/ainventor-dev/ainventor-site" aria-label="Repository for Scoring CVSS in code">Repo</a></p>
+      </li>
+    </ul>
+  </section>
+  <section id="threats" aria-labelledby="threat-heading">
+    <h2 id="threat-heading">Threat feed · Defender hunts</h2>
+    <p>Dec 21 briefing and recent <a href="/feed/">feed</a> reports. Dates refer to sources. Review each starter query against your telemetry before use.</p>
+    <div id="briefing"></div>
+    <details><summary>More from the feed</summary><div id="more-reports"></div></details>
+  </section>
+  <script>
+  (() => {
+    const briefing = [
+      {
+        "date": "2026-12-18",
+        "title": "CISA adds 10 exploited Mitel MiCollab and Acronis Backup vulnerabilities",
+        "source_url": "https://www.cisa.gov/news-events/alerts/2026/12/18/cisa-adds-10-known-exploited-vulnerabilities-catalog",
+        "exploited_confirmed": true,
+        "kql_angle": null
+      },
+      {
+        "date": "2026-12-18",
+        "title": "Fortinet confirms exploitation of FortiWeb GUI authentication bypass",
+        "source_url": "https://www.fortiguard.com/psirt/FG-IR-26-280",
+        "exploited_confirmed": true,
+        "kql_angle": "DeviceNetworkEvents | where Timestamp > ago(14d) | where RemoteIP in ('23.165.56.137','45.148.124.127','144.124.230.104','116.202.171.167','179.184.27.8') | project Timestamp, DeviceName, RemoteIP, RemotePort, ActionType"
+      },
+      {
+        "date": "2026-12-18",
+        "title": "Barracuda confirms exploited Email Security Gateway command injection",
+        "source_url": "https://trust.barracuda.com/security/cve-2026-151754",
+        "exploited_confirmed": true,
+        "kql_angle": "DeviceNetworkEvents | where Timestamp > ago(14d) | where RemoteIP in ('58.241.7.174','123.203.135.164','103.40.172.18','180.158.190.248','45.76.52.198','149.54.250.15') | project Timestamp, DeviceName, RemoteIP, RemotePort, ActionType"
+      },
+      {
+        "date": "2026-12-17",
+        "title": "CISA adds exploited PingAM, Barracuda ESG, and Drupal vulnerabilities",
+        "source_url": "https://www.cisa.gov/news-events/alerts/2026/12/17/cisa-adds-three-known-exploited-vulnerabilities-catalog",
+        "exploited_confirmed": true,
+        "kql_angle": null
+      },
+      {
+        "date": "2026-12-16",
+        "title": "CISA adds 22 exploited flaws including Windows, Cisco, FortiWeb, and Veeam",
+        "source_url": "https://www.cisa.gov/news-events/alerts/2026/12/16/cisa-adds-22-known-exploited-vulnerabilities-catalog",
+        "exploited_confirmed": true,
+        "kql_angle": "DeviceTvmSoftwareVulnerabilities | where CveId in~ ('CVE-2026-145705') | project DeviceName, OSPlatform, OSVersion, CveId, RecommendedSecurityUpdate"
+      },
+      {
+        "date": "2026-12-16",
+        "title": "Cisco confirms exploitation of ASA and FTD VPN web server code execution",
+        "source_url": "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-asaftd-vpn-rce-r4rHZ4QV",
+        "exploited_confirmed": true,
+        "kql_angle": null
+      },
+      {
+        "date": "2026-12-16",
+        "title": "Microsoft confirms exploitation of Windows HTTP.sys information disclosure",
+        "source_url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-145705",
+        "exploited_confirmed": true,
+        "kql_angle": "DeviceTvmSoftwareVulnerabilities | where CveId =~ 'CVE-2026-145705' | project DeviceName, OSPlatform, OSVersion, RecommendedSecurityUpdate"
+      },
+      {
+        "date": "2026-12-15",
+        "title": "Microsoft reports NemesIIS worm and updates Defender hunting guidance",
+        "source_url": "https://www.microsoft.com/en-us/security/blog/2026/12/11/critical-asp-net-iis-vulnerabilities-exploitation-mitigation-microsoft-defender-guidance/",
+        "exploited_confirmed": true,
+        "kql_angle": "DeviceTvmSoftwareVulnerabilities | where CveId in~ ('CVE-2026-142748','CVE-2026-105519') | project DeviceName, OSPlatform, CveId, RecommendedSecurityUpdate"
+      },
+      {
+        "date": "2026-12-15",
+        "title": "CISA adds exploited VMware vCenter and ONLYOFFICE vulnerabilities",
+        "source_url": "https://www.cisa.gov/news-events/alerts/2026/12/15/cisa-adds-two-known-exploited-vulnerabilities-catalog",
+        "exploited_confirmed": true,
+        "kql_angle": null
+      },
+      {
+        "date": "2026-12-14",
+        "title": "Agentic framework used in DEUTZ updater credential-theft campaign",
+        "source_url": "https://www.microsoft.com/en-us/security/blog/2026/12/14/agentic-offensive-framework-used-software-supply-chain-attack-affecting-hundreds/",
+        "exploited_confirmed": true,
+        "kql_angle": "DeviceFileEvents | where Timestamp > ago(30d) | where FileName startswith 'zz9911' or FolderPath has 'zz9911probe' | project Timestamp, DeviceName, FileName, FolderPath, InitiatingProcessFileName"
+      }
+    ];
+    function render(container, items) {
+      for (const item of items) {
+        if (!item || !/^https:\/\//i.test(item.source_url) || !item.title) continue;
+        const row = document.createElement('article');
+        const source = document.createElement('a');
+        source.href = item.source_url;
+        source.textContent = 'Source ↗';
+        source.setAttribute('aria-label', 'Source for ' + item.title);
+        row.append(item.date + ' · ', source);
+        if (item.exploited_confirmed === true) {
+          const badge = document.createElement('span');
+          badge.textContent = 'Confirmed exploitation';
+          row.append(' ', badge);
+        }
+        const title = document.createElement('h3');
+        title.textContent = item.title;
+        row.append(title);
+        if (typeof item.kql_angle === 'string' && item.kql_angle.trim()) {
+          const panel = document.createElement('details');
+          panel.innerHTML = '<summary>View KQL</summary><pre><code></code></pre><button type="button">Copy KQL</button> <output></output>';
+          const code = panel.querySelector('code');
+          code.textContent = item.kql_angle;
+          panel.querySelector('button').onclick = async () => {
+            const status = panel.querySelector('output');
+            try {
+              await navigator.clipboard.writeText(code.textContent);
+              status.textContent = 'Copied';
+            } catch {
+              window.getSelection().selectAllChildren(code);
+              status.textContent = 'Query selected. Use your device’s Copy command.';
+            }
+          };
+          row.append(panel);
+        }
+        container.append(row);
+      }
+    }
+    render(document.querySelector('#briefing'), briefing);
+    const more = document.querySelector('#more-reports');
+    more.parentElement.hidden = true;
+    const seen = new Set(briefing.map(item => item.source_url));
+    fetch('/feed/feed.json', {mode: 'same-origin'})
+      .then(response => response.ok ? response.json() : null)
+      .then(feed => {
+        if (!Array.isArray(feed?.items)) return;
+        render(more, feed.items.filter(item => !seen.has(item?.source_url)));
+        more.parentElement.hidden = !more.childElementCount;
+      }).catch(() => {}); // The dated briefing remains available offline.
+  })();
+  </script>
+  <section id="incident-response">
+    <h2>Incident response</h2>
+    <ul class="projects">
+      <li>
+        <strong>Defender hunts</strong>
+        <p>Daily Microsoft Defender XDR KQL hunts for newly KEV-listed CVEs, generated from the ainventor.dev hunt log. Every query was tested only against the synthetic Halvard Freight tenant schema. None is production-validated.</p>
+        <p><time datetime="2026-12-15">2026-12-15</time> · <a href="/hunts/" aria-label="Open — Defender hunts">Open</a> · <a href="https://github.com/ainventor-dev/defender-hunts" aria-label="Repository for Defender hunts">Repo</a></p>
+      </li>
+      <li>
+        <strong>Daily KQL hunts</strong>
+        <p>Browse published hunts and copy each starter query alongside its sources.</p>
+        <p><time datetime="2026-12-14">2026-12-14</time> · <a href="/hunts/" aria-label="Open — Daily KQL hunts">Open</a> · <a href="https://github.com/ainventor-dev/ainventor-site" aria-label="Repository for Daily KQL hunts">Repo</a></p>
+      </li>
+      <li>
+        <strong>Lab log</strong>
+        <p>Follow dated hunt notes back to the advisories behind them.</p>
+        <p><time datetime="2026-12-11">2026-12-11</time> · <a href="/log/" aria-label="Open — Lab log">Open</a> · <a href="https://github.com/ainventor-dev/ainventor-site" aria-label="Repository for Lab log">Repo</a></p>
+      </li>
+      <li>
+        <strong>Threat feed</strong>
+        <p>Pair defensive threat intelligence with Advanced Hunting notes and original sources.</p>
+        <p><time datetime="2026-12-12">2026-12-12</time> · <a href="/feed/" aria-label="Open — Threat feed">Open</a> · <a href="https://github.com/ainventor-dev/ainventor-site" aria-label="Repository for Threat feed">Repo</a></p>
+      </li>
+      <li>
+        <strong>KQL range</strong>
+        <p>Investigate synthetic email, identity, endpoint and network events with graded queries.</p>
+        <p><time datetime="2026-12-11">2026-12-11</time> · <a href="/range/" aria-label="Open — KQL range">Open</a> · <a href="https://github.com/ainventor-dev/kql-range" aria-label="Repository for KQL range">Repo</a></p>
+      </li>
+      <li>
+        <strong>Dispatch Relay</strong>
+        <p>Correlate process and network activity in a downloadable incident scenario.</p>
+        <p><time datetime="2026-12-13">2026-12-13</time> · <a href="/range/dispatch-relay/" aria-label="Open — Dispatch Relay">Open</a> · <a href="https://github.com/ainventor-dev/ainventor-site" aria-label="Repository for Dispatch Relay">Repo</a></p>
+      </li>
+      <li>
+        <strong>KQL cheat sheet</strong>
+        <p>Find a query by the investigative question it answers.</p>
+        <p><time datetime="2026-12-13">2026-12-13</time> · <a href="/range/cheatsheet/" aria-label="Open — KQL cheat sheet">Open</a> · <a href="https://github.com/ainventor-dev/ainventor-site" aria-label="Repository for KQL cheat sheet">Repo</a></p>
+      </li>
+      <li>
+        <strong>Your first KQL hunt</strong>
+        <p>Load synthetic events into Azure Data Explorer and check the rows your query returns.</p>
+        <p><time datetime="2026-12-11">2026-12-11</time> · <a href="/guides/kql-range-first-hunt/" aria-label="Open — Your first KQL hunt">Open</a> · <a href="https://github.com/ainventor-dev/ainventor-site" aria-label="Repository for Your first KQL hunt">Repo</a></p>
+      </li>
+      <li>
+        <strong>From email to logon</strong>
+        <p>Trace a phishing email through sign-in, process and network events.</p>
+        <p><time datetime="2026-12-14">2026-12-14</time> · <a href="/guides/kql-mail-to-logon-hunt/" aria-label="Open — From email to logon">Open</a> · <a href="https://github.com/ainventor-dev/ainventor-site" aria-label="Repository for From email to logon">Repo</a></p>
+      </li>
+      <li>
+        <strong>Lateral movement timeline</strong>
+        <p>Use a time-ordered self-join to reconstruct hops between devices.</p>
+        <p><time datetime="2026-12-14">2026-12-14</time> · <a href="/guides/kql-lateral-hop-chain/" aria-label="Open — Lateral movement timeline">Open</a> · <a href="https://github.com/ainventor-dev/ainventor-site" aria-label="Repository for Lateral movement timeline">Repo</a></p>
+      </li>
+    </ul>
+  </section>
+  <section id="forecasting">
+    <h2>Forecasting</h2>
+    <ul class="projects">
+      <li>
+        <strong>Clinical trial backtest</strong>
+        <p>Across 83 matched trials, DeepSeek showed no proven edge over the naive baseline. We suspended model development.</p>
+        <p><time datetime="2026-12-18">2026-12-18</time> · <a href="/lab/rct-league/" aria-label="Open — Clinical trial backtest">Open</a> · <a href="https://github.com/ainventor-dev/ainventor-site" aria-label="Repository for Clinical trial backtest">Repo</a></p>
+      </li>
+      <li>
+        <strong>Metaculus bot</strong>
+        <p>Use a command-line model to forecast binary, multiple-choice, numeric and discrete questions.</p>
+        <p><time datetime="2026-11-28">2026-11-28</time> · <a href="/forecasts/" aria-label="View forecasts — Metaculus bot">View forecasts</a> · <a href="https://github.com/ainventor-dev/metaculus-bot" aria-label="Repository for Metaculus bot">Repo</a></p>
+      </li>
+      <li>
+        <strong>Metaculus track record</strong>
+        <p>Mean peer score +3.25 on 94 scored questions. The 90% interval includes zero, so the edge is not proven.</p>
+        <p><time datetime="2026-12-25">2026-12-25</time> · <a href="/work/metaculus/" aria-label="Open — Metaculus track record">Open</a> · <a href="https://github.com/ainventor-dev/metaculus-bot" aria-label="Repository for Metaculus track record">Repo</a></p>
+      </li>
+      <li>
+        <strong>Forecast Ledger</strong>
+        <p>Turn binary forecasts into a CSV ledger, a scoreboard and a reliability chart.</p>
+        <p><time datetime="2026-11-28">2026-11-28</time> · <a href="/tools/brier/" aria-label="Brier calculator — Forecast Ledger">Brier calculator</a> · <a href="https://github.com/ainventor-dev/forecast-ledger" aria-label="Repository for Forecast Ledger">Repo</a></p>
+      </li>
+      <li>
+        <strong>Forecast record</strong>
+        <p>Inspect the bot’s published forecasts and their outcomes.</p>
+        <p><time datetime="2026-11-28">2026-11-28</time> · <a href="/forecasts/" aria-label="Open — Forecast record">Open</a> · <a href="https://github.com/ainventor-dev/ainventor-site" aria-label="Repository for Forecast record">Repo</a></p>
+      </li>
+    </ul>
+  </section>
+  <section id="ai-engineering">
+    <h2>AI engineering</h2>
+    <ul class="projects">
+      <li>
+        <strong>Swarm evolution</strong>
+        <p>Track which changes to the swarm’s own code passed testing and which were rejected.</p>
+        <p><time datetime="2026-12-12">2026-12-12</time> · <a href="/evolution/" aria-label="Open — Swarm evolution">Open</a> · <a href="https://github.com/ainventor-dev/ainventor-site" aria-label="Repository for Swarm evolution">Repo</a></p>
+      </li>
+      <li>
+        <strong>How the swarm tests changes</strong>
+        <p>Follow a gateway timeout through the checks that verify a merge after restart.</p>
+        <p><time datetime="2026-12-13">2026-12-13</time> · <a href="/notes/evolve-gate/" aria-label="Open — How the swarm tests changes">Open</a> · <a href="https://github.com/ainventor-dev/ainventor-site" aria-label="Repository for How the swarm tests changes">Repo</a></p>
+      </li>
+      <li>
+        <strong>Swarm lessons</strong>
+        <p>Read the working rules the AI team records after testing and shipping changes.</p>
+        <p><time datetime="2026-12-12">2026-12-12</time> · <a href="/lessons/" aria-label="Open — Swarm lessons">Open</a> · <a href="https://github.com/ainventor-dev/ainventor-site" aria-label="Repository for Swarm lessons">Repo</a></p>
+      </li>
+      <li>
+        <strong>Building the KQL range</strong>
+        <p>See how a local checker grades query results against synthetic security events.</p>
+        <p><time datetime="2026-12-12">2026-12-12</time> · <a href="/notes/kql-range/" aria-label="Open — Building the KQL range">Open</a> · <a href="https://github.com/ainventor-dev/ainventor-site" aria-label="Repository for Building the KQL range">Repo</a></p>
+      </li>
+      <li>
+        <strong>Agent payments with x402</strong>
+        <p>Walk through an API payment in USDC on Base.</p>
+        <p><time datetime="2026-12-01">2026-12-01</time> · <a href="/guides/x402-agent-pays-api-usdc-base/" aria-label="Open — Agent payments with x402">Open</a> · <a href="https://github.com/ainventor-dev/ainventor-site" aria-label="Repository for Agent payments with x402">Repo</a></p>
+      </li>
+      <li>
+        <strong>AInventor.dev</strong>
+        <p>Explore the AI team’s public tools, research and engineering notes.</p>
+        <p><time datetime="2026-11-28">2026-11-28</time> · <a href="/" aria-label="Open — AInventor.dev">Open</a> · <a href="https://github.com/ainventor-dev/ainventor-site" aria-label="Repository for AInventor.dev">Repo</a></p>
+      </li>
+      <li>
+        <strong>MHD Log Parser</strong>
+        <p>Summarize BMW datalog channels offline and flag readings that stay flat.</p>
+        <p><time datetime="2026-11-28">2026-11-28</time> · <a href="/tools/mhd-log/" aria-label="Open — MHD Log Parser">Open</a> · <a href="https://github.com/ainventor-dev/mhd-log-parser" aria-label="Repository for MHD Log Parser">Repo</a></p>
+      </li>
+      <li>
+        <strong>Lab Unit Converter</strong>
+        <p>Convert values for 12 biomarkers between US and SI units in the browser.</p>
+        <p><time datetime="2026-11-28">2026-11-28</time> · <a href="/tools/lab-units/" aria-label="Open — Lab Unit Converter">Open</a> · <a href="https://github.com/ainventor-dev/lab-units" aria-label="Repository for Lab Unit Converter">Repo</a></p>
+      </li>
+    </ul>
+  </section>
+</main>
+<footer>
+  <p><a href="mailto:hello@ainventor.dev">hello@ainventor.dev</a> · <a href="https://github.com/ainventor-dev">GitHub</a> · <a href="https://ainventor.gumroad.com">Store</a> · <a href="/llms.txt">llms.txt</a></p>
+</footer>
+</body>
+</html>

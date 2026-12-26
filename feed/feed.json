@@ -1,0 +1,397 @@
+{
+  "date": "2026-12-26",
+  "items": [
+    {
+      "title": "CISA adds exploited ServiceNow AI Platform and Apple iOS flaws to KEV",
+      "summary": "CISA added CVE-2026-138442 and CVE-2026-145459 based on evidence of active exploitation. CVE-2026-138442 is unsafe reflection in the ServiceNow AI Platform that lets an unauthenticated remote attacker bypass the script sandbox and run arbitrary code. CVE-2026-145459 is SQL injection in iOS and iPadOS MobileBackup: a crafted SQLite database processed during backup can lead to code execution. The federal due date is 25 December 2026, and both entries require forensic triage under BOD 26-04. Apply the vendor fixes, prioritize exposed assets that yield full control, and check for compromise before treating the patch as complete.",
+      "source_url": "https://www.cisa.gov/news-events/alerts/2026/12/22/cisa-adds-two-known-exploited-vulnerabilities-catalog",
+      "date": "2026-12-22",
+      "kql_angle": null,
+      "exploited_confirmed": true
+    },
+    {
+      "title": "CISA adds four exploited Movable Type and Quantum CatDV flaws to KEV",
+      "summary": "CISA added four actively exploited flaws with a federal due date of 26 December 2026. CVE-2026-125615 allows unauthenticated OS command execution through Movable Type mt-wizard.cgi. CVE-2026-144980 lets an unauthenticated attacker read sensitive data from Movable Type Data API list endpoints. CVE-2026-156441 lets a remote attacker create a CatDV Server account, including an administrator. CVE-2026-156442 lets a highly privileged CatDV user affect confidentiality and integrity through SQL injection. Forensic triage is required for CVE-2026-125615, CVE-2026-156441, and CVE-2026-156442. Apply vendor mitigations, remove direct internet exposure, and review for rogue administrators and unexpected files.",
+      "source_url": "https://www.cisa.gov/news-events/alerts/2026/12/23/cisa-adds-four-known-exploited-vulnerabilities-catalog",
+      "date": "2026-12-23",
+      "kql_angle": null,
+      "exploited_confirmed": true
+    },
+    {
+      "title": "Apple fixes exploited MobileBackup flaw in iOS 27.3.1 and iPadOS 27.3.1",
+      "summary": "Apple released iOS 27.3.1 and iPadOS 27.3.1 on 21 December 2026 for iPhone 11 and later and listed iPad models. CVE-2026-145459 in MobileBackup can run code when a malicious SQLite database is processed during backup. Apple says it is aware of a report that this was used in an extremely sophisticated attack against specific people on iOS before 27.3. The update also fixes boringssl certificate validation (CVE-2026-114015), which can let a privileged network attacker intercept traffic, and a WebKit Private Relay IP disclosure (CVE-2026-145443). Install 27.3.1 and review devices that ingest untrusted backups.",
+      "source_url": "https://support.apple.com/en-us/150281",
+      "date": "2026-12-21",
+      "kql_angle": "DeviceTvmSoftwareVulnerabilities | where CveId == \"CVE-2026-145459\" | project DeviceName, OSPlatform, OSVersion, SoftwareVersion",
+      "exploited_confirmed": true
+    },
+    {
+      "title": "Six Apart confirms attacks on Movable Type flaws fixed in 9.3.3",
+      "summary": "Six Apart released Movable Type 9.3.3, 9.0.13, and 8.8.9, and Premium 9.3.3, 9.0.13, and 2.21, fixing listing-framework remote code execution (CVE-2026-139968), content-field SQL injection (CVE-2026-154040), Data API information disclosure (CVE-2026-144980), and password-reset email injection (CVE-2026-150519). The vendor has observed attacks on CVE-2026-144980 and, in a 24 December update, on CVE-2026-139968. Movable Type 5.1 and later, including end-of-life releases, are affected. Upgrade, or disable the Data API and restrict mt.cgi and mt-data-api.cgi. Review logs for suspicious mt-data-api.cgi requests. Cloud environments were already updated. MovableType.net is out of scope.",
+      "source_url": "https://www.sixapart.jp/movabletype/news/2026/12/22-1100.html",
+      "date": "2026-12-24",
+      "kql_angle": null,
+      "exploited_confirmed": true
+    },
+    {
+      "title": "PaperCut warns of targeted NG/MF exploitation ahead of 29 December update",
+      "summary": "PaperCut will release NG/MF 26.0.8 and 25.0.15 at 23:00 UTC on 28 December 2026 to fix complex AI-assisted exploit chains. The vendor is aware of targeted exploitation of servers reachable from the internet. Builds 26.0.7 and 25.0.14 do not contain these fixes, and version 24 and earlier will not receive a backport. Block inbound internet access now, including access through a reverse proxy, and use a VPN for remote administration. Look for unknown administrator accounts, unexpected plugins under server/lib-ext, a missing or truncated server.log, unexplained restarts, and outbound connections to unfamiliar addresses. If compromise is suspected, preserve backups, rebuild the Application Server, and restore a known-clean backup. Hive, Pocket, Mobility Print, and Print Deploy are out of scope.",
+      "source_url": "https://www.papercut.com/kb/Main/advance-notice-papercut-ng-mf-security-update-scheduled-for-tuesday-29-december-2026/",
+      "date": "2026-12-24",
+      "kql_angle": null,
+      "exploited_confirmed": true
+    },
+    {
+      "title": "Storm-3429 uses stolen Ivanti ITSM app secrets for Graph and mailbox access",
+      "summary": "Microsoft Defender Experts has tracked Storm-3429 since 18 December 2026 signing in with client secrets taken from an Ivanti ITSM credential database. The actor authenticates as customer-registered Entra applications, with no user prompt or MFA, then maps users, roles, applications, and Intune devices, searches mailboxes for passwords and secrets, and retrieves selected messages. It also added client secrets and certificates to other applications, some set to expire in December 2028, and in some tenants retrieved storage account keys and AKS cluster admin credentials. Ivanti has suspended ITSM cloud. Disable sign-in for affected service principals, remove unauthorized app credentials, rotate every secret stored in Ivanti ITSM starting with mail and identity connectors, and limit mailbox access with Exchange RBAC for Applications. Export Entra sign-in and audit logs from 17 December before retention expires.",
+      "source_url": "https://www.microsoft.com/en-us/security/blog/2026/12/22/storm-3429-aofs-targets-ivanti-integration-credentials-microsoft-graph-reconnaissance-mailbox-access/",
+      "date": "2026-12-22",
+      "kql_angle": "GraphAPIAuditEvents | where Timestamp >= ago(7d) and RequestMethod =~ \"GET\" | where RequestUri has_any (\"password\",\"secret\",\"vpn\",\"api key\",\"passwd\") | project Timestamp, ApplicationId, RequestUri, ResponseStatusCode",
+      "exploited_confirmed": false
+    },
+    {
+      "title": "Microsoft adds Defender Perception playbooks for ARTEX and agentic attacks",
+      "summary": "Microsoft reports continued nation-state and criminal use of agentic offensive frameworks such as ARTEX, including 12,551 possibly related internet-facing hosts across 71 countries from 1 October through 21 December 2026. That count is hosting infrastructure, not confirmed victims. From 22 December, eligible Microsoft 365 E5 and E7 customers can preview Perception playbooks that validate exploitable web flaws, hunt telemetry for campaign behavior, auto-start alert triage and incident investigation, and remediate service-principal compromise with human approval. Keep Defender attack disruption enabled and prioritize internet-facing ASP.NET and IIS servers already targeted by these frameworks.",
+      "source_url": "https://www.microsoft.com/en-us/security/blog/2026/12/21/meeting-the-pace-of-ai-powered-attacks-new-agentic-defenses-against-artex/",
+      "date": "2026-12-21",
+      "kql_angle": null,
+      "exploited_confirmed": false
+    },
+    {
+      "title": "Defender guidance for critical Node.js JSON.parse flaw CVE-2026-143945",
+      "summary": "CVE-2026-143945 is a critical use-after-free in JSON.parse on Node.js 26 through 26.15.0 and Node.js 27 alphas through 27.0.0-alpha.0.3.0. Any unauthenticated caller who can send JSON can crash the process. Remote code execution was reproduced only when the app returns parsed JSON, the exploit matches that exact build, and requests reach Node.js directly. Node.js 22 and 24 are unaffected. As of 22 December, Microsoft has not observed customer exploitation. Upgrade to 26.15.1 or later, or 27.0.0-alpha.0.4.0 or later, restart every process, and rebuild containers. The 26.15.0 build still needs this update. Defender Antivirus detects public exploit code as Trojan:JS/CVE-2026-143945.DA!MTB and Trojan:JS/CVE-2026-143945.DD!MTB.",
+      "source_url": "https://www.microsoft.com/en-us/security/blog/2026/12/22/defending-against-critical-json-parse-vulnerability-node-js/",
+      "date": "2026-12-22",
+      "kql_angle": "DeviceTvmSoftwareVulnerabilities | where CveId == \"CVE-2026-143945\" | project DeviceName, OSPlatform, SoftwareName, SoftwareVersion, RecommendedSecurityUpdate",
+      "exploited_confirmed": false
+    },
+    {
+      "title": "Microsoft details CyberStrikeAI speed and Defender containment steps",
+      "summary": "Microsoft describes CyberStrikeAI as an agentic framework that coordinates familiar intrusion tools and adapts as results return. In one investigated intrusion, operators placed web shells on three additional servers within 13 minutes of the first observed command. Reduce internet-facing exposure, patch flaws that allow command execution, file upload, or authentication bypass, move secrets to Key Vault or managed identities, and restrict outbound traffic. Onboard Windows and Linux servers to Defender for Endpoint, keep protection in block mode, and enable automatic attack disruption. Investigate application processes such as Node.js, Java, PHP, and Apache when they launch shells, scanners, or credential tools.",
+      "source_url": "https://www.microsoft.com/en-us/security/blog/2026/12/21/beyond-artex-what-cyberstrikeai-teaches-defenders-about-agentic-offensive-frameworks/",
+      "date": "2026-12-21",
+      "kql_angle": "DeviceProcessEvents | where Timestamp > ago(1d) | where InitiatingProcessFileName has_any (\"node\",\"java\",\"httpd\",\"php\",\"w3wp\") | where FileName in~ (\"cmd.exe\",\"powershell.exe\",\"pwsh.exe\",\"bash\") | summarize Commands=dcount(ProcessCommandLine) by DeviceName, InitiatingProcessFileName, bin(Timestamp, 15m)",
+      "exploited_confirmed": false
+    },
+    {
+      "title": "Microsoft analyzes exposed agentic-attacker sessions for Defender response",
+      "summary": "Microsoft reviewed conversations and work files from attacker-controlled agentic offensive framework servers. One CyberStrikeAI operator spent about 30 dollars in inference over five days while targeting financial institutions, so repeated failure is cheap for the attacker. The observed risk is often a trusted application using its real permissions for an attacker objective. Use attack-path analysis to cut excessive access from internet-facing apps, investigate sudden large data retrieval by applications in Defender XDR, run Perception playbooks against ARTEX and CyberStrikeAI, and keep automatic attack disruption enabled so compromised identities and applications can be contained.",
+      "source_url": "https://www.microsoft.com/en-us/security/blog/2026/12/23/behind-the-prompts-what-agentic-attackers-own-conversations-reveal/",
+      "date": "2026-12-23",
+      "kql_angle": null,
+      "exploited_confirmed": false
+    },
+    {
+      "title": "Microsoft publishes interim mitigations for unpatched SMB AES-GMAC nonce reuse",
+      "summary": "ADV260003 describes CVE-2026-126983, an Important SMB 3.1.1 flaw. An attacker who can intercept a session that negotiated AES-GMAC signing can forge signed requests and read, change, or delete files the signed-in user can access, without a server account. Microsoft says the issue is publicly disclosed, not exploited, and exploitation is less likely. No security update is available yet. Enforce SMB encryption, which is the only mitigation Microsoft supports for SMB over RDMA; otherwise remove AES-GMAC from the signing order or disable SMB Multichannel, limit TCP 445 to trusted segments, and install the update when it is released.",
+      "source_url": "https://msrc.microsoft.com/update-guide/vulnerability/ADV260003",
+      "date": "2026-12-23",
+      "kql_angle": null,
+      "exploited_confirmed": false
+    },
+    {
+      "title": "Defender XDR hunting adds SOCHealth and disruption action outcomes",
+      "summary": "Microsoft Defender XDR advanced hunting documents a preview SOCHealth table that collects automation health, starting with actions and playbooks: what ran, whether it succeeded, and why it failed, including work waiting for approval and failing integrations. DisruptionAndResponseEvents now records whether each automatic attack disruption request succeeded, failed, or was skipped, and links it to the triggering alert through AlertId and FailureReason. Review failed and skipped disruption requests so containment gaps are not treated as completed response.",
+      "source_url": "https://learn.microsoft.com/en-us/defender-xdr/whats-new",
+      "date": "2026-12-21",
+      "kql_angle": "DisruptionAndResponseEvents | where Timestamp > ago(7d) | where ReportType in (\"ActionRequestFailed\",\"ActionRequestSkipped\") | summarize Actions = count() by ActionType, ReportType, FailureReason, AlertId",
+      "exploited_confirmed": false
+    },
+    {
+      "title": "CISA adds 10 exploited Mitel MiCollab and Acronis Backup flaws",
+      "summary": "CISA added eight Mitel MiCollab vulnerabilities, including SQL injection, OS command injection, unrestricted upload, hard-coded credentials, and privilege escalation, one of which also affects MiVoice, plus CVE-2026-152070 and CVE-2026-152079 in Acronis Backup, to the KEV catalog on evidence of active exploitation. Apply vendor mitigations on exposed systems and check for pre-patch compromise under BOD 26-04.",
+      "source_url": "https://www.cisa.gov/news-events/alerts/2026/12/18/cisa-adds-10-known-exploited-vulnerabilities-catalog",
+      "date": "2026-12-18",
+      "kql_angle": "DeviceTvmSoftwareVulnerabilities | where CveId in (\"CVE-2026-146857\",\"CVE-2026-146859\",\"CVE-2026-146868\",\"CVE-2026-146879\",\"CVE-2026-146888\",\"CVE-2026-152070\",\"CVE-2026-152079\",\"CVE-2026-155111\",\"CVE-2026-155112\",\"CVE-2026-155117\") | project DeviceName, CveId, VulnerabilitySeverityLevel, RecommendedSecurityUpdate",
+      "exploited_confirmed": true
+    },
+    {
+      "title": "MDASH now flags cryptography outside the CNSA baseline",
+      "summary": "Microsoft Defender MDASH scans now report source-code cryptography outside the NSA CNSA 2.0 and CNSA 1.0 interim baselines, including short RSA keys, non-approved curves, AES-128, and SHA-256 used for security digests. These are migration findings, not CVEs. Review them in the Defender portal, prefer approved or hybrid algorithms for long-lived data, and centralize algorithm selection so a later change does not require a rewrite.",
+      "source_url": "https://www.microsoft.com/en-us/security/blog/2026/12/18/mdash-helps-teams-strengthen-cryptography-in-source-code/",
+      "date": "2026-12-18",
+      "kql_angle": null,
+      "exploited_confirmed": false
+    },
+    {
+      "title": "CISA confirms exploitation of PingAM, Barracuda ESG, and Drupal",
+      "summary": "CISA added Ping Identity PingAM CVE-2026-133146, Barracuda Email Security Gateway command injection CVE-2026-151754, and Drupal core missing authorization CVE-2026-154269 to the KEV catalog. Patch the affected identity, email-gateway, and Drupal systems, restrict management interfaces, and review administrative accounts and logs for tampering under BOD 26-04.",
+      "source_url": "https://www.cisa.gov/news-events/alerts/2026/12/17/cisa-adds-three-known-exploited-vulnerabilities-catalog",
+      "date": "2026-12-17",
+      "kql_angle": null,
+      "exploited_confirmed": true
+    },
+    {
+      "title": "CISA adds 22 exploited vulnerabilities, including Windows HTTP.sys, Cisco ASA/FTD, and FortiWeb",
+      "summary": "CISA added 22 vulnerabilities to the Known Exploited Vulnerabilities catalog based on evidence of active exploitation. Prioritize CVE-2026-145705 (Windows out-of-bounds read), CVE-2026-131524 (Cisco Secure Firewall ASA and FTD heap-based buffer overflow), CVE-2026-142383 (FortiWeb path traversal), CVE-2026-58072 and CVE-2026-58073 (Veeam Service Provider Console), and CVE-2026-120017 (SAP NetWeaver cryptographic signature verification). Apply the vendor fixes, remove unneeded internet exposure, and check whether a publicly exposed system was compromised before it was patched, as required by BOD 26-04.",
+      "source_url": "https://www.cisa.gov/news-events/alerts/2026/12/16/cisa-adds-22-known-exploited-vulnerabilities-catalog",
+      "date": "2026-12-16",
+      "kql_angle": "DeviceTvmSoftwareVulnerabilities | where CveId in (\"CVE-2026-145705\",\"CVE-2026-131524\",\"CVE-2026-142383\",\"CVE-2026-58072\",\"CVE-2026-58073\",\"CVE-2026-120017\") | summarize Devices=dcount(DeviceId) by CveId, SoftwareName, VulnerabilitySeverityLevel",
+      "exploited_confirmed": true
+    },
+    {
+      "title": "Microsoft confirms exploitation of Windows HTTP.sys information disclosure CVE-2026-145705",
+      "summary": "Microsoft updated CVE-2026-145705 on December 16 and says it has reliable evidence of exploitation. An unauthenticated remote attacker can read heap memory from a privileged HTTP.sys process on an affected Windows server. The issue is Important (CVSS 3.1 base 7.5). Install the Microsoft security update for this CVE and review internet-facing servers that were exposed before the update was applied.",
+      "source_url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-145705",
+      "date": "2026-12-16",
+      "kql_angle": "DeviceTvmSoftwareVulnerabilities | where CveId == \"CVE-2026-145705\" | project DeviceName, OSPlatform, OSVersion, SoftwareName, SoftwareVersion, VulnerabilitySeverityLevel",
+      "exploited_confirmed": true
+    },
+    {
+      "title": "Cisco confirms active exploitation of ASA and FTD VPN web server flaw CVE-2026-131524",
+      "summary": "Cisco published a critical advisory for CVE-2026-131524 (CVSS 10.0) in the VPN web server of Secure Firewall ASA and FTD. An unauthenticated remote attacker can crash the device or run code as root when SSL VPN or IKEv2 remote-access VPN with client services is enabled. Cisco PSIRT became aware of active exploitation in November 2026. Secure Firewall Management Center software is not affected. There is no workaround; upgrade to the fixed release identified by Cisco Software Checker and review reloads, accounts, and configuration changes on exposed firewalls.",
+      "source_url": "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-asaftd-vpn-rce-r4rHZ4QV",
+      "date": "2026-12-16",
+      "kql_angle": "DeviceTvmSoftwareVulnerabilities | where CveId == \"CVE-2026-131524\" | project DeviceName, SoftwareName, SoftwareVersion, VulnerabilitySeverityLevel",
+      "exploited_confirmed": true
+    },
+    {
+      "title": "ServiceNow reports limited exploitation of AI Platform sandbox escape CVE-2026-138442",
+      "summary": "ServiceNow says CVE-2026-138442 (CVSS 4.0 9.3) could let an unauthenticated user bypass AI Platform script sandbox restrictions and execute code. The vendor detected limited exploitation before remediation, updated hosted instances, notified affected customers, and told self-hosted and partner customers to apply the fixed family build. Minimum fixes include Yokohama Patch 13 Hot Fix 5a, Zurich Patch 10 Hot Fix 4b or the later listed Zurich patches, Australia Patch 5 and the later listed Australia patches, and Brazil Patch 1 or Patch 2. After patching, review administrative script and integration changes.",
+      "source_url": "https://www.cve.org/CVERecord?id=CVE-2026-138442",
+      "date": "2026-12-17",
+      "kql_angle": "CloudAppEvents | where Timestamp > ago(14d) | where Application has \"ServiceNow\" | where ActionType has_any (\"Consent to application\",\"Add service principal\",\"Update application\") | project Timestamp, AccountDisplayName, ActionType, IPAddress, Application",
+      "exploited_confirmed": true
+    },
+    {
+      "title": "Fortinet marks FortiWeb GUI authentication bypass CVE-2026-142383 as exploited",
+      "summary": "Fortinet updated FG-IR-26-280 on December 18 and set Known Exploited to yes for CVE-2026-142383 (CVSS 9.8). An unauthenticated remote attacker can bypass GUI authentication and run requests as an administrator on FortiWeb 8.0.2 through 8.0.5, 7.6.5 through 7.6.9, 7.4.10 through 7.4.13, and 7.2.12. Upgrade to 8.0.6, 7.6.10, 7.4.14, or 7.2.13 or later. There is no virtual patch. Until the upgrade, disable HTTP and HTTPS on internet-facing interfaces and review for unexpected administrator activity.",
+      "source_url": "https://www.fortiguard.com/psirt/FG-IR-26-280",
+      "date": "2026-12-18",
+      "kql_angle": "DeviceNetworkEvents | where Timestamp > ago(14d) | where RemoteIP in (\"23.165.56.137\",\"45.148.124.127\",\"144.124.230.104\",\"116.202.171.167\",\"179.184.27.8\") | summarize Connections=count() by DeviceName, RemoteIP, RemotePort",
+      "exploited_confirmed": true
+    },
+    {
+      "title": "Microsoft confirms exploitation of Windows HTTP.sys CVE-2026-145705",
+      "summary": "Microsoft updated CVE-2026-145705 on December 16, 2026 and said it has reliable evidence of exploitation. An unauthenticated attacker can read heap memory from a privileged process through Windows HTTP.sys (CVSS 7.5, out-of-bounds read). CISA added it to the Known Exploited Vulnerabilities catalog the same day, due December 19, 2026, without a forensic-triage flag. Apply the Microsoft security updates for affected Windows versions, starting with internet-facing servers that expose HTTP.sys.",
+      "source_url": "https://msrc.microsoft.com/update-guide/advisory/CVE-2026-145705",
+      "date": "2026-12-16",
+      "kql_angle": "DeviceTvmSoftwareVulnerabilities | where CveId == \"CVE-2026-145705\" | project DeviceName, OSPlatform, SoftwareName, RecommendedSecurityUpdate, VulnerabilitySeverityLevel",
+      "exploited_confirmed": true
+    },
+    {
+      "title": "Fortinet marks FortiWeb GUI path traversal CVE-2026-142383 as exploited",
+      "summary": "Fortinet updated FG-IR-26-280 on December 18, 2026 and marked CVE-2026-142383 as known exploited. An unauthenticated path traversal in the FortiWeb GUI can bypass authentication and run requests as administrator (CVSS 9.8). Upgrade 8.0.2-8.0.5 to 8.0.6 or later, 7.6.5-7.6.9 to 7.6.10 or later, 7.4.10-7.4.13 to 7.4.14 or later, and 7.2.12 to 7.2.13 or later. Until upgraded, disable HTTP and HTTPS on internet-facing interfaces. CISA due date is December 19, 2026, with forensic triage required. Fortinet published attacker IPs for hunting.",
+      "source_url": "https://fortiguard.fortinet.com/psirt/FG-IR-26-280",
+      "date": "2026-12-18",
+      "kql_angle": "DeviceNetworkEvents | where Timestamp > ago(14d) | where RemoteIP in (\"23.165.56.137\",\"45.148.124.127\",\"144.124.230.104\",\"116.202.171.167\",\"179.184.27.8\") | project Timestamp, DeviceName, RemoteIP, RemotePort, ActionType, InitiatingProcessFileName",
+      "exploited_confirmed": true
+    },
+    {
+      "title": "Acronis confirms limited exploitation of cPanel Backup plugin SEC-12765 and SEC-12778",
+      "summary": "Acronis updated UPD-2612 on December 17, 2026 and confirmed limited targeted exploitation of SEC-12765 (CVE-2026-152070, improper authorization in system log collection) and SEC-12778 (CVE-2026-152079, OS command injection). Both allow local privilege escalation in the Backup plugin for cPanel and WHM before build 1.9.3.1039. Update 1.9.3 to 1.9.3.1039. Version 1.9.4 has no fixed build yet, so Acronis says to move those hosts to the fixed 1.9.3 build until one ships. Review protection plans and pre/post commands, and rotate hosting-panel API credentials if compromise is suspected. CISA due date is January 1, 2027.",
+      "source_url": "https://security-advisory.acronis.com/updates/UPD-2612-a721-d5bc",
+      "date": "2026-12-17",
+      "kql_angle": "DeviceTvmSoftwareVulnerabilities | where CveId in (\"CVE-2026-152070\",\"CVE-2026-152079\") | project DeviceName, SoftwareName, SoftwareVersion, RecommendedSecurityUpdate",
+      "exploited_confirmed": true
+    },
+    {
+      "title": "CISA adds exploited VMware vCenter and ONLYOFFICE Workspace flaws",
+      "summary": "CISA added two vulnerabilities on evidence of active exploitation, both due December 18, 2026 and both marked for forensic triage. CVE-2026-123903 is an improper authentication flaw in VMware vCenter Directory Service: an unauthenticated attacker with network access can bypass authentication, perform privileged directory operations, create an administrator, and access vCenter SSO data. CVE-2026-142119 lets an unauthenticated attacker run commands as the ONLYOFFICE service account on Linux deployments that use Mono. Apply the vendor fixes, restrict network exposure, and review both systems for pre-patch compromise.",
+      "source_url": "https://www.cisa.gov/news-events/alerts/2026/12/15/cisa-adds-two-known-exploited-vulnerabilities-catalog",
+      "date": "2026-12-15",
+      "kql_angle": "DeviceTvmSoftwareVulnerabilities | where CveId in (\"CVE-2026-123903\",\"CVE-2026-142119\") | project DeviceName, SoftwareName, SoftwareVersion, RecommendedSecurityUpdate, VulnerabilitySeverityLevel",
+      "exploited_confirmed": true
+    },
+    {
+      "title": "Defender Copilot Studio real-time blocking retires December 23 unless rules are recreated",
+      "summary": "Microsoft updated Defender real-time protection for AI agents on December 20, 2026. The existing Copilot Studio onboarding experience retires on December 23, 2026, and current blocking settings do not migrate. Recreate and enable blocking rules under Settings, Security for AI, Policies and rules, Real-time protection. After retirement, agents that are not covered by an enabled blocking rule only generate alerts. Supported blocking covers malicious content propagation, secret exfiltration, evasion, and email to an unsafe domain for Foundry agents, Copilot Studio agents on the standard harness, and Agent 365 tooling servers.",
+      "source_url": "https://learn.microsoft.com/en-us/defender-xdr/security-for-ai/ai-agent-real-time-protection",
+      "date": "2026-12-20",
+      "kql_angle": "BehaviorInfo | where Timestamp > ago(7d) | summarize Actions=count() by ActionType | order by Actions desc",
+      "exploited_confirmed": false
+    },
+    {
+      "title": "Defender XDR hunting table now records attack-disruption request outcomes",
+      "summary": "Microsoft updated the DisruptionAndResponseEvents advanced hunting table on December 16, 2026. In preview, each automatic attack disruption request, such as contain device, contain user, or disable user, is logged as succeeded, failed, or skipped and linked to the triggering alert. A succeeded request means the action was initiated, not that every device enforced it. Join AlertId to AlertInfo and AlertEvidence, and review FailureReason for missing Defender for Identity, licensing gaps, exclusions, or protection that was already active. Failed or skipped containment can leave an active intrusion only partly contained.",
+      "source_url": "https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-disruptionandresponseevents-table",
+      "date": "2026-12-16",
+      "kql_angle": "DisruptionAndResponseEvents | where Timestamp > ago(7d) | where ReportType in (\"ActionRequestFailed\",\"ActionRequestSkipped\") | project Timestamp, ActionType, DeviceName, AlertId, FailureReason, AccountObjectId",
+      "exploited_confirmed": false
+    },
+    {
+      "title": "Barracuda confirms exploited Email Security Gateway command injection",
+      "summary": "CVE-2026-151754 lets an unauthenticated attacker who can reach the ESG web interface run commands. Barracuda has seen exploitation on a limited number of appliances, including root access, planted files, and deleted logs. Apply BNSF-40690 on 9.2.x-9.4.x, upgrade 9.1.x and earlier to 9.4.0.033, restrict the web interface to trusted networks, and investigate affected appliances because the patch does not remove existing attacker changes.",
+      "source_url": "https://trust.barracuda.com/security/cve-2026-151754",
+      "date": "2026-12-18",
+      "kql_angle": "DeviceNetworkEvents | where Timestamp > ago(14d) | where RemoteIP in ('58.241.7.174','123.203.135.164','103.40.172.18','180.158.190.248','45.76.52.198','149.54.250.15') | project Timestamp, DeviceName, RemoteIP, RemotePort, ActionType",
+      "exploited_confirmed": true
+    },
+    {
+      "title": "Microsoft reports NemesIIS worm and updates Defender hunting guidance",
+      "summary": "Microsoft reported a self-propagating worm exploiting CVE-2026-142748 on internet-facing IIS servers running ASP.NET on .NET Framework, and continues to track exploitation of IIS CVE-2026-105519. Install both updates and reboot, replace ASP.NET machine keys if compromise is suspected, and hunt for loader execution, unexpected SYSTEM scheduled tasks, and Defender exclusion changes. Patching does not remove the worm or stolen keys.",
+      "source_url": "https://www.microsoft.com/en-us/security/blog/2026/12/11/critical-asp-net-iis-vulnerabilities-exploitation-mitigation-microsoft-defender-guidance/",
+      "date": "2026-12-15",
+      "kql_angle": "DeviceTvmSoftwareVulnerabilities | where CveId in~ ('CVE-2026-142748','CVE-2026-105519') | project DeviceName, OSPlatform, CveId, RecommendedSecurityUpdate",
+      "exploited_confirmed": true
+    },
+    {
+      "title": "Agentic framework used in DEUTZ updater credential-theft campaign",
+      "summary": "Microsoft Threat Intelligence reported that a compromised SerDia/DEUTZ update channel delivered credential-stealing scripts to more than a thousand devices across hundreds of organizations, with an agentic offensive framework revising the payload repeatedly. Isolate affected hosts, remove the Startup and ProgramData payloads, and reset credentials and sessions the scripts could have collected. Removing the files does not invalidate stolen authentication material.",
+      "source_url": "https://www.microsoft.com/en-us/security/blog/2026/12/14/agentic-offensive-framework-used-software-supply-chain-attack-affecting-hundreds/",
+      "date": "2026-12-14",
+      "kql_angle": "DeviceFileEvents | where Timestamp > ago(30d) | where FileName startswith 'zz9911' or FolderPath has 'zz9911probe' | project Timestamp, DeviceName, FileName, FolderPath, InitiatingProcessFileName",
+      "exploited_confirmed": true
+    },
+    {
+      "title": "Defender attack disruption guidance for ARTEX-style agentic attacks",
+      "summary": "Microsoft describes how Defender attack disruption and Microsoft Perception contain agentic offensive frameworks such as ARTEX, which move from an internet-facing server to credential theft and lateral movement in minutes. In one enterprise case, Defender contained the used accounts within 32 seconds and blocked later sign-ins. Across customers, attack disruption contained at least 35 confirmed ARTEX attacks in 30 days. Onboard servers so disruption can act, keep critical identities and devices inside automated response, and use vulnerability shielding only as a temporary bridge while NemesIIS and related patches are deployed and the server is rebooted. Run Perception playbooks to find remaining exposure. Patching remains the permanent fix.",
+      "source_url": "https://techcommunity.microsoft.com/blog/microsoftthreatprotectionblog/protect-against-agentic-offensive-frameworks-with-microsoft-defender-and-microso/4583399",
+      "date": "2026-12-17",
+      "kql_angle": "DeviceProcessEvents | where Timestamp > ago(14d) | where ProcessCommandLine has 'artex-' or InitiatingProcessFileName =~ 'w3wp.exe' and FileName in~ ('vbc.exe','cmd.exe') | project Timestamp, DeviceName, FileName, ProcessCommandLine, InitiatingProcessFileName",
+      "exploited_confirmed": false
+    },
+    {
+      "title": "Mitel confirms eight exploited MiCollab and MiVB flaws",
+      "summary": "Mitel advisory MISA-2026-0015 revision 3.0 confirms active exploitation of eight MiCollab and MiVoice Business flaws, including unauthenticated command injection CVE-2026-146888 (CVSS 9.0) and authenticated file upload CVE-2026-146868 (CVSS 9.9). Successful exploitation can lead to remote code execution, unauthorized conferencing access, and exposure of voicemail or configuration data. Chaining the flaws increases the impact. Upgrade MiCollab 10.3 (10.3.0.18) and earlier to 10.3 HF1 (10.3.0.105) or later, and MiVB SVI R2.1.0.9-5 and earlier to R2.1.0.9-6 or later, then apply the KB000129466 hardening. Hardening can interrupt MiCollab services, so weigh that against exposure. CISA added the eight exploited CVEs on December 18.",
+      "source_url": "https://www.mitel.com/support/security-advisories/mitel-product-security-advisory-misa-2026-0015",
+      "date": "2026-12-17",
+      "kql_angle": null,
+      "exploited_confirmed": true
+    },
+    {
+      "title": "Drupal confirms in-the-wild exploitation of JSON:API flaw CVE-2026-154269",
+      "summary": "Drupal says CVE-2026-154269 is being exploited in the wild. JSON:API can expose restricted data because access checks are insufficient; sites without that module installed are not vulnerable. Update to Drupal 12.0.1, 11.5.1, 11.4.15, or 10.6.24, or uninstall JSON:API until the update is installed. Drupal Steward blocks only some known vectors, so the version upgrade is still required. Update other web-service modules, including GraphQL.",
+      "source_url": "https://www.drupal.org/sa-core-2026-020",
+      "date": "2026-12-16",
+      "kql_angle": null,
+      "exploited_confirmed": true
+    },
+    {
+      "title": "CISA updates guidance for exploited ASP.NET and IIS vulnerabilities",
+      "summary": "CISA revised this alert on December 14 with Microsoft’s exploitation guidance for CVE-2026-142748 (NemesIIS) and CVE-2026-105519, both already in the KEV catalog. Either flaw can let an unauthenticated attacker run code on IIS-hosted ASP.NET. Apply the December 8 .NET Framework and December 10 Windows updates, reboot, confirm the .NET version, and rotate ASP.NET machine keys on internet-facing servers. Review WAF, proxy, and IIS logs, including HTTPERR logs. Treat WAF rules as a temporary control until the updates are installed.",
+      "source_url": "https://www.cisa.gov/news-events/alerts/2026/12/10/critical-vulnerabilities-impacting-aspnet-and-net-framework-require-immediate-patching",
+      "date": "2026-12-14",
+      "kql_angle": "DeviceProcessEvents | where Timestamp > ago(7d) | where InitiatingProcessFileName =~ \"w3wp.exe\" and FileName =~ \"vbc.exe\" | summarize Compiles=count() by DeviceName, bin(Timestamp, 1h)",
+      "exploited_confirmed": true
+    },
+    {
+      "title": "CISA adds detection guidance for agentic offensive frameworks",
+      "summary": "CISA updated its alert after observing incidents that use agentic offensive frameworks, including ARTEX, Cairn, PentAGI, HexStrike, and Cyber Strike AI, to increase the speed and scale of intrusions against U.S. government and critical infrastructure. The frameworks reuse known techniques while trying more targets and paths. Limit internet-facing assets, patch high-risk vulnerabilities, require phishing-resistant MFA, enforce least privilege and segmentation, centralize logs away from compromised hosts, and hunt for high-volume automated activity and disabled security tools. CISA published a SIGMA rule in its Detection Rules repository.",
+      "source_url": "https://www.cisa.gov/news-events/alerts/2026/11/30/defending-against-malicious-use-agentic-offensive-frameworks",
+      "date": "2026-12-15",
+      "kql_angle": null,
+      "exploited_confirmed": true
+    },
+    {
+      "title": "Microsoft urges controls beyond patching for ARTEX and IIS attacks",
+      "summary": "Microsoft has directly observed ARTEX and similar agentic frameworks exploiting the critical ASP.NET vulnerability NemesIIS, and it is tracking active exploitation of a separate critical IIS vulnerability. Stolen ASP.NET machine keys and credentials can preserve access after the security updates are installed. In one campaign, attackers reached highly privileged cloud access in less than three hours. Use Defender Vulnerability Management to find every missing update, install both fixes, reboot, and verify. Keep Defender Antivirus current, use automatic attack disruption, isolate suspected servers, preserve IIS logs, replace machine keys and application secrets, reduce internet exposure, and require phishing-resistant MFA.",
+      "source_url": "https://www.microsoft.com/en-us/security/blog/2026/12/11/beyond-patching-protecting-your-business-against-ai-enabled-attacks-like-artex/",
+      "date": "2026-12-11",
+      "kql_angle": "DeviceProcessEvents | where Timestamp > ago(7d) | where ProcessCommandLine has \"artex-\" | project Timestamp, DeviceName, FileName, ProcessCommandLine, InitiatingProcessFileName",
+      "exploited_confirmed": true
+    },
+    {
+      "title": "Microsoft details Secret Blizzard .NET backdoors ShadowWraith and FrostyStash",
+      "summary": "Microsoft published defensive analysis of Secret Blizzard .NET tooling used for long-term intelligence collection. ShadowWraith is a multi-stage backdoor used by Storm-2453, and FrostyStash, also known as STOCKSTAY, is a multi-component framework protected by the FrostyMorph obfuscator and used by the Kazuar sub-cluster. The tools support persistent covert access and collection of documents and email. Enable Defender network protection, tamper protection, EDR in block mode, cloud-delivered and real-time antivirus protection, and attack-surface reduction rules that block obfuscated scripts and executables from email. Matching Defender detections include Backdoor:Win64/ShadowWraith.A!dha, HackTool:MSIL/FrostyStash variants, and Secret Blizzard actor activity.",
+      "source_url": "https://www.microsoft.com/en-us/security/blog/2026/12/11/shadowwraith-frostymorph-reverse-engineering-secret-blizzards-net-arsenal/",
+      "date": "2026-12-11",
+      "kql_angle": "AlertInfo | where Timestamp > ago(30d) | where Title has_any (\"Secret Blizzard\",\"ShadowWraith\",\"FrostyStash\",\"FrostyMorph\") | project Timestamp, Title, Severity, AlertId",
+      "exploited_confirmed": false
+    },
+    {
+      "title": "CISA confirms exploitation of an IIS path flaw and three edge products",
+      "summary": "CISA added four vulnerabilities to the KEV catalog based on evidence of active exploitation: Microsoft Windows improper path equivalence (CVE-2026-105519), Palo Alto PAN-OS improper cryptographic-signature verification (CVE-2026-0342), JetBrains TeamCity authorization bypass (CVE-2026-136858), and Fortinet FortiAnalyzer and FortiManager improper authentication (CVE-2026-147577). Exposed systems can be taken over through these flaws. Apply the vendor updates, prioritize internet-facing assets under BOD 26-04, and determine whether compromise occurred before the fix. For CVE-2026-105519, use Microsoft's December 10 Windows out-of-band update and reboot the server.",
+      "source_url": "https://www.cisa.gov/news-events/alerts/2026/12/10/cisa-adds-four-known-exploited-vulnerabilities-catalog",
+      "date": "2026-12-10",
+      "kql_angle": "DeviceTvmSoftwareVulnerabilities | where CveId in (\"CVE-2026-105519\",\"CVE-2026-0342\",\"CVE-2026-136858\",\"CVE-2026-147577\") | summarize DeviceCount=dcount(DeviceName) by CveId",
+      "exploited_confirmed": true
+    },
+    {
+      "title": "Palo Alto confirms exploit attempts against PAN-OS SAML flaw CVE-2026-0342",
+      "summary": "Palo Alto Networks rates CVE-2026-0342 highest urgency and says it is aware of exploit attempts against unpatched PAN-OS devices that still use SAML. An unauthenticated attacker can crash PA-Series, VM-Series, or Panorama devices into maintenance mode or cause the firewall to make unauthorized requests to internal services. Exposure requires an active SAML authentication profile. Upgrade to the fixed hotfix for the installed PAN-OS or Prisma Access branch. Cloud NGFW is not affected. Until the upgrade, remove SAML from exposed services or limit management and Captive Portal to trusted addresses, and enable Threat Prevention signatures 510056, 510059, and 510060 where they apply.",
+      "source_url": "https://security.paloaltonetworks.com/CVE-2026-0342",
+      "date": "2026-12-14",
+      "kql_angle": null,
+      "exploited_confirmed": true
+    },
+    {
+      "title": "Microsoft revises out-of-band guidance for exploited IIS CVE-2026-105519",
+      "summary": "Microsoft's customer guidance, last revised 12 December 2026, says CVE-2026-105519 is critical and being actively exploited. An unauthenticated attacker can bypass ASP.NET Forms or URL authorization on IIS and, depending on configuration, expose data, reach protected functions, cause a denial of service, or execute code. The 10 December Windows update does not include the separate 8 December .NET Framework fix for CVE-2026-142748; install both and reboot, because restarting IIS is not enough. Prioritize internet-facing and business-critical servers. If compromise is suspected, investigate machine-key exposure and rotate keys. Azure WAF and Defender detections reduce exposure but do not replace the updates.",
+      "source_url": "https://www.microsoft.com/en-us/msrc/blog/2026/12/customer-guidance-for-the-out-of-band-iis-security-update-cve-2026-105519",
+      "date": "2026-12-12",
+      "kql_angle": "AlertInfo | where Timestamp > ago(14d) | where Title has_any (\"Possible IIS compromise\",\"Suspicious IIS worker process behavior\",\"Possible IIS web shell\") | project Timestamp, Title, Severity, AlertId",
+      "exploited_confirmed": true
+    },
+    {
+      "title": "Fortinet confirms in-the-wild exploitation of FortiManager and FortiAnalyzer CVE-2026-147577",
+      "summary": "Fortinet says CVE-2026-147577 is known exploited. An unauthenticated attacker can execute unauthorized commands through HTTP or HTTPS on FortiManager and FortiAnalyzer 8.0.1 through 8.0.2 and 7.6.8, including the Cloud editions of those versions. Upgrade to 8.0.3 or 7.6.9 or later. Until then, limit administrative access to trusted hosts. Fortinet published network indicators and a malicious admin artifact. Rebuild from a pre-compromise backup or a fresh install, review managed-device logs, and rotate credentials for the manager and every managed device, because a backup from a compromised system can contain tampered configuration and stolen secrets remain valid after the upgrade.",
+      "source_url": "https://fortiguard.fortinet.com/psirt/FG-IR-26-290",
+      "date": "2026-12-09",
+      "kql_angle": "DeviceNetworkEvents | where Timestamp > ago(30d) | where RemoteIP in (\"166.88.100.226\",\"13.193.195.208\",\"96.126.191.254\",\"107.149.105.246\") | project Timestamp, DeviceName, RemoteIP, RemotePort, ActionType",
+      "exploited_confirmed": true
+    },
+    {
+      "title": "Cisco Secure Email Gateway anti-spam flaw allows root command execution",
+      "summary": "Cisco's critical advisory for CVE-2026-131530 affects physical and virtual Secure Email Gateway appliances running an Anti-Spam engine earlier than 3.13.3-118, regardless of other configuration. An unauthenticated remote attacker can send a crafted message and execute commands as root. There is no workaround. Update the Anti-Spam engine to 3.13.3-118 or later; the engine update does not require a software upgrade or restart. Secure Email Cloud is already protected. Cisco contacted cloud customers on whose devices malicious activity was detected. Review system_logs for the published compromise messages and compare external firewall logs, because root access can remove evidence on the appliance.",
+      "source_url": "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-esa-code-inj-8zUTerfW",
+      "date": "2026-12-09",
+      "kql_angle": null,
+      "exploited_confirmed": true
+    },
+    {
+      "title": "Fortinet confirms exploited admin authentication bypass in FortiManager and FortiAnalyzer",
+      "summary": "CVE-2026-147577 allows an unauthenticated attacker to run commands through the administrative interface of FortiManager and FortiAnalyzer 7.6.8 and 8.0.1 through 8.0.2, including Cloud editions. Fortinet says it was found exploited on FortiManager. Upgrade to 7.6.9 or 8.0.3 or later, restrict administrative access, check for /tmp/a_auth_keys.bak, and rotate credentials for the manager and every managed device. Restoring a backup from a compromised system can preserve tampered configuration.",
+      "source_url": "https://www.fortiguard.com/psirt/FG-IR-26-290",
+      "date": "2026-12-09",
+      "kql_angle": "DeviceNetworkEvents | where RemoteIP in (\"166.88.100.226\",\"13.193.195.208\",\"96.126.191.254\",\"107.149.105.246\") | summarize Connections=count() by DeviceName, RemoteIP",
+      "exploited_confirmed": true
+    },
+    {
+      "title": "CISA adds six exploited flaws across WhatsApp, Linux, Cisco email, .NET, and F5",
+      "summary": "CISA added six vulnerabilities to the KEV catalog based on evidence of active exploitation: WhatsApp CVE-2026-23871, Linux kernel CVE-2026-52910, Cisco Secure Email Gateway CVE-2026-131530, Microsoft .NET Framework CVE-2026-142748, F5 AI Guardrails SSRF CVE-2026-144435, and F5 BIG-IP APM CVE-2026-145717. Prioritize internet-exposed assets that grant full control after exploitation, apply the vendor fixes, and determine whether the system was compromised before the patch.",
+      "source_url": "https://www.cisa.gov/news-events/alerts/2026/12/09/cisa-adds-six-known-exploited-vulnerabilities-catalog",
+      "date": "2026-12-09",
+      "kql_angle": null,
+      "exploited_confirmed": true
+    },
+    {
+      "title": "ClickFix campaign tasks the OpenCode AI agent to steal browser data",
+      "summary": "Microsoft identified a ClickFix campaign that uses a fake CAPTCHA and a pasted PowerShell command to install a malicious PDF Viewer browser extension and to task OpenCode, a legitimate local AI coding agent, from attacker-controlled prompts. The extension can collect cookies, capture screenshots, and inject script. An hourly PDFViewerMaintenance task reinstalls both components, so deleting the extension alone leaves persistence. Remove the extension, the PDFViewer runner, and the scheduled task, then reset exposed browser sessions and govern unapproved local AI agents.",
+      "source_url": "https://www.microsoft.com/en-us/security/blog/2026/12/08/clickfix-campaign-targets-crypto-users-with-ai-coding-agent/",
+      "date": "2026-12-08",
+      "kql_angle": "DeviceProcessEvents | where ProcessCommandLine has \"PDFViewer\" and FileName in (\"powershell.exe\",\"wscript.exe\") | project Timestamp, DeviceName, FolderPath, ProcessCommandLine",
+      "exploited_confirmed": true
+    },
+    {
+      "title": "Exchange OWA flaw CVE-2026-145693 is exploited and has no patch yet",
+      "summary": "Microsoft says exploitation of CVE-2026-145693 has been detected. A crafted email viewed in Outlook on the web can run script in that user's session and read or send mail. Exchange Online is unaffected. On Exchange Server Subscription Edition, re-enable the same emergency mitigation used for CVE-2026-42897 through the Emergency Mitigation Service or EOMT and verify it with the Exchange Health Checker. The mitigation does not apply in Internet Explorer mode, and unsupported Exchange 2016 and 2019 remain exposed.",
+      "source_url": "https://techcommunity.microsoft.com/blog/exchange/addressing-the-exchange-server-december-2026-vulnerability-cve-2026-145693/4579588",
+      "date": "2026-12-10",
+      "kql_angle": null,
+      "exploited_confirmed": true
+    },
+    {
+      "title": "CISA adds exploited Exchange Server XSS CVE-2026-145693 to KEV",
+      "summary": "CISA added CVE-2026-145693, a Microsoft Exchange Server cross-site scripting vulnerability, to the KEV catalog based on evidence of active exploitation. Treat on-premises Exchange that is reachable by users as a priority, apply Microsoft's published emergency mitigation for Subscription Edition, and follow BOD 26-04 for federal remediation timing and checks for compromise before the mitigation was in place.",
+      "source_url": "https://www.cisa.gov/news-events/alerts/2026/12/07/cisa-adds-one-known-exploited-vulnerability-catalog",
+      "date": "2026-12-07",
+      "kql_angle": null,
+      "exploited_confirmed": true
+    },
+    {
+      "title": "CISA adds exploited Vite flaw CVE-2026-140097 to the KEV catalog",
+      "summary": "CISA added CVE-2026-140097, a Vite improper output-encoding flaw that can lead to code execution, to the KEV catalog based on evidence of active exploitation. Upgrade network-exposed Vite development servers to 8.3.7, 8.2.5, 8.1.7, 7.3.8, or 6.4.6, or vite-plus 1.5.1, stop exposing the dev server to untrusted networks, and follow BOD 26-04 remediation and forensic triage.",
+      "source_url": "https://www.cisa.gov/news-events/alerts/2026/12/11/cisa-adds-one-known-exploited-vulnerability-catalog",
+      "date": "2026-12-11",
+      "kql_angle": null,
+      "exploited_confirmed": true
+    },
+    {
+      "title": "Exploited Exchange OWA flaw CVE-2026-145693 still needs the emergency mitigation",
+      "summary": "Microsoft's December 10 update still marks CVE-2026-145693 Exploited. A crafted message viewed in Outlook on the web can run script in that mailbox session and read or send mail; the sender does not need an Exchange account. Apply the Exchange Emergency Mitigation Service, or the EOMT mitigation previously issued for CVE-2026-42897, and verify it with the Exchange Health Checker. The mitigation is not a permanent fix and does not cover Internet Explorer or Edge IE mode. Installing Subscription Edition CU1 alone does not protect the server; the December 2026 security update must also be installed.",
+      "source_url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-145693",
+      "date": "2026-12-10",
+      "kql_angle": null,
+      "exploited_confirmed": true
+    },
+    {
+      "title": "CISA adds exploited Vite flaw CVE-2026-140097 to KEV",
+      "summary": "CISA added CVE-2026-140097 to the KEV catalog on December 11, with a due date of December 14 and forensic triage required. Vite improperly encodes output so an unauthenticated remote attacker can inject code through crafted module identifiers and achieve arbitrary code execution. Apply the vendor fix linked from the KEV entry, remove development servers from untrusted networks, and investigate any host that was exposed before the upgrade.",
+      "source_url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-140097",
+      "date": "2026-12-11",
+      "kql_angle": null,
+      "exploited_confirmed": true
+    }
+  ]
+}

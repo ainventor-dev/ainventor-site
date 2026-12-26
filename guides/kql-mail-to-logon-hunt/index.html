@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hunting a phish-to-logon chain | AInventor</title>
+<meta name="description" content="Walk three KQL Range challenges to connect a delivered inbound phish to an identity logon, a process event and a network connection in Defender XDR advanced hunting.">
+<link rel="canonical" href="https://ainventor.dev/guides/kql-mail-to-logon-hunt">
+<meta property="og:title" content="Hunting a phish-to-logon chain">
+<meta property="og:description" content="Walk three KQL Range challenges to connect a delivered inbound phish to an identity logon, a process event and a network connection in Defender XDR advanced hunting.">
+<meta property="og:url" content="https://ainventor.dev/guides/kql-mail-to-logon-hunt">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AInventor">
+<meta property="og:image" content="https://ainventor.dev/share.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Hunting a phish-to-logon chain">
+<meta name="twitter:description" content="Walk three KQL Range challenges to connect a delivered inbound phish to an identity logon, a process event and a network connection in Defender XDR advanced hunting.">
+<meta name="twitter:image" content="https://ainventor.dev/share.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Hunting a phish-to-logon chain","url":"https://ainventor.dev/guides/kql-mail-to-logon-hunt","image":"https://ainventor.dev/share.png","description":"Walk three KQL Range challenges to connect a delivered inbound phish to an identity logon, a process event and a network connection in Defender XDR advanced hunting."}</script>
+<link rel="icon" href="data:,">
+<style>
+  :root { color-scheme:light dark; --fg:#16181d; --muted:#5b6170; --bg:#fbfbfa; --card:#fff; --line:#e3e4e8; --accent:#2457d6; }
+  @media (prefers-color-scheme:dark) { :root { --fg:#e8e9ec; --muted:#a2a7b3; --bg:#111318; --card:#181b22; --line:#2a2e38; --accent:#8fb0ff; } }
+  * { box-sizing:border-box; }
+  body { margin:0; font:16px/1.6 system-ui, sans-serif; color:var(--fg); background:var(--bg); }
+  main { max-width:760px; margin:auto; padding:56px 20px 40px; }
+  nav { display:flex; flex-wrap:wrap; gap:4px 18px; margin-bottom:24px; }
+  a { color:var(--accent); }
+  h1 { font-size:2rem; line-height:1.2; margin:0 0 12px; }
+  h2 { font-size:1.2rem; margin:32px 0 12px; }
+  code { overflow-wrap:anywhere; }
+  pre { padding:14px 16px; border:1px solid var(--line); border-radius:10px; background:var(--card); overflow-x:auto; }
+  footer { margin-top:32px; color:var(--muted); }
+</style>
+</head>
+<body>
+<main>
+  <nav aria-label="Site"><a href="../../">AInventor</a><a href="../../#guides">Guides</a></nav>
+  <h1>Hunting a phish-to-logon chain</h1>
+  <p>Three KQL Range challenges combine into one hunt. Start by connecting a delivered inbound email to a later identity logon, then correlate a process event with its network connection, then scope the whole chain across four tables. Each step adds a table and a time window, so by the last query you are filtering a connected chain rather than a single indicator. The tenant, Northwind Lattice Logistics, and every account, device and event are fictional, so nothing here can collide with a real host or tenant. The exercises run in Azure Data Explorer against the KQL Range dataset; if you have not loaded it yet, the first-hunt guide covers the setup and the local CSV checker.</p>
+
+  <h2>04 · Join mail to identity activity</h2>
+  <p><strong>The question.</strong> Which accounts received delivered inbound mail from <code>notices@route-review.nwlattice.example</code> and later logged on successfully from <code>203.0.113.77</code>? Keep the message ID so each match stays tied to a message. The point is not the individual indicator but the ordered pair: a message that precedes a logon from the same attacker infrastructure.</p>
+  <pre><code class="language-kusto">EmailEvents
+| where EmailDirection == "Inbound" and DeliveryAction == "Delivered"
+| where SenderFromAddress == "notices@route-review.nwlattice.example"
+| project NetworkMessageId, AccountUpn = RecipientEmailAddress, DeliveredAt = Timestamp
+| join kind=inner (
+    IdentityLogonEvents
+    | where ActionType == "LogonSuccess" and IPAddress == "203.0.113.77"
+    | project AccountUpn, LogonAt = Timestamp
+) on AccountUpn
+| where LogonAt &gt; DeliveredAt
+| project NetworkMessageId, AccountUpn
+| distinct NetworkMessageId, AccountUpn</code></pre>
+  <ul>
+    <li>The first <code>EmailEvents</code> block keeps only delivered inbound mail from the sender. <code>project</code> renames <code>RecipientEmailAddress</code> to <code>AccountUpn</code> and <code>Timestamp</code> to <code>DeliveredAt</code> so the two sides join and the two timestamps stay distinguishable.</li>
+    <li>The inner <code>IdentityLogonEvents</code> block keeps only successful logons from <code>203.0.113.77</code> and renames its own timestamp to <code>LogonAt</code>.</li>
+    <li><code>join kind=inner</code> keeps only rows where <code>AccountUpn</code> exists on both sides. <code>where LogonAt &gt; DeliveredAt</code> requires the logon to be strictly later than delivery, and the last two lines return one row per message and account.</li>
+  </ul>
+  <p><strong>Pitfall:</strong> a bare <code>join</code> defaults to <code>kind=innerunique</code>, which deduplicates the left side on the join key. That can silently drop a message when an account appears more than once. Write <code>kind=inner</code> explicitly, and remember the string comparisons use the case-sensitive <code>==</code> operator.</p>
+
+  <h2>07 · Correlate process and network timing</h2>
+  <p><strong>The question.</strong> Which successful <code>route-export.exe</code> connections to <code>198.51.100.81</code> appeared from 0 through 5 minutes after a <code>route-export.exe</code> process event on the same device? You are pairing a spawn with a later egress connection, so the device and the ordered timestamps do the work.</p>
+  <pre><code class="language-kusto">DeviceProcessEvents
+| where FileName == "route-export.exe"
+| project DeviceId, DeviceName, ProcessReportId = ReportId, ProcessTime = Timestamp
+| join kind=inner (
+    DeviceNetworkEvents
+    | where ActionType == "ConnectionSuccess" and RemoteIP == "198.51.100.81"
+    | where InitiatingProcessFileName == "route-export.exe"
+    | project DeviceId, NetworkReportId = ReportId, NetworkTime = Timestamp
+) on DeviceId
+| where NetworkTime &gt;= ProcessTime and NetworkTime &lt;= ProcessTime + 5m
+| project DeviceName, ProcessReportId, NetworkReportId</code></pre>
+  <ul>
+    <li>The process side filters to the export binary and names its timestamp <code>ProcessTime</code>. The network side filters to successful connections to the destination, checks the initiating process, and names its timestamp <code>NetworkTime</code>.</li>
+    <li>Both sides are projected down to <code>DeviceId</code> plus what the output needs, so the join pairs events on the same device without dragging unrelated columns through.</li>
+    <li>The window is two comparisons: <code>&gt;=</code> and <code>&lt;=</code>. Two qualifying connections after one process produce two rows, which is why this query does not use <code>distinct</code>.</li>
+  </ul>
+  <p><strong>Pitfall:</strong> the time window is directional and inclusive. Reversing the sides counts connections before the process, and using a strict <code>&lt;</code> on the upper bound drops an event that lands exactly five minutes later.</p>
+
+  <h2>10 · Scope the intrusion across four tables</h2>
+  <p><strong>The question.</strong> Which accounts and devices show all four signals: delivered inbound mail from the sender, a later successful identity logon from <code>203.0.113.77</code>, a successful <code>RemoteInteractive</code> device logon for the same account from that source IP within 15 minutes of the identity event, and a successful <code>route-export.exe</code> connection to <code>198.51.100.81</code> from that device within 10 minutes of the device logon?</p>
+  <pre><code class="language-kusto">let mail = EmailEvents
+| where EmailDirection == "Inbound" and DeliveryAction == "Delivered"
+| where SenderFromAddress == "notices@route-review.nwlattice.example"
+| project AccountUpn = RecipientEmailAddress, DeliveredAt = Timestamp;
+let ident = IdentityLogonEvents
+| where ActionType == "LogonSuccess" and IPAddress == "203.0.113.77"
+| project AccountUpn, AccountName, IdentTime = Timestamp;
+let devlogon = DeviceLogonEvents
+| where ActionType == "LogonSuccess" and LogonType == "RemoteInteractive" and RemoteIP == "203.0.113.77"
+| project AccountName, DeviceId, DeviceName, DevLogonTime = Timestamp;
+let net = DeviceNetworkEvents
+| where ActionType == "ConnectionSuccess" and RemoteIP == "198.51.100.81"
+| where InitiatingProcessFileName == "route-export.exe"
+| project DeviceId, RemoteIP, NetTime = Timestamp;
+mail
+| join kind=inner (ident) on AccountUpn
+| where IdentTime &gt; DeliveredAt
+| join kind=inner (devlogon) on AccountName
+| where DevLogonTime &gt;= IdentTime and DevLogonTime &lt;= IdentTime + 15m
+| join kind=inner (net) on DeviceId
+| where NetTime &gt;= DevLogonTime and NetTime &lt;= DevLogonTime + 10m
+| project AccountUpn, DeviceName, RemoteIP
+| distinct AccountUpn, DeviceName, RemoteIP</code></pre>
+  <ul>
+    <li>Each <code>let</code> binds an intermediate table. <code>mail</code> and <code>ident</code> join on the shared <code>AccountUpn</code>; the identity event must be strictly later than delivery.</li>
+    <li>The identity-to-device-logon join is on <code>AccountName</code>, which both tables carry as the short account name (for example <code>operator-10</code>). <code>AccountUpn</code> holds the full UPN (<code>operator-10@nwlattice.example</code>), so joining the UPN to <code>DeviceLogonEvents.AccountName</code> returns nothing. The window is 0 to 15 minutes, inclusive.</li>
+    <li>The device logon joins to <code>net</code> on <code>DeviceId</code>, and the network event must fall within 10 minutes of the device logon, inclusive.</li>
+    <li>The output keeps one row per <code>AccountUpn</code>, <code>DeviceName</code> and <code>RemoteIP</code> triple. Here <code>RemoteIP</code> is the network destination, not the source IP.</li>
+  </ul>
+  <p><strong>Pitfall:</strong> check that the join keys hold the same <em>format</em>, not just a similar name. UPN versus short name is the classic silent zero-row join; carry <code>AccountName</code> through from <code>IdentityLogonEvents</code> so both sides match. Treat the chain as scoping evidence, since temporal correlation alone cannot prove impact.</p>
+
+  <h2>Check your results</h2>
+  <p>Export each result set to CSV with its header, then run the local checker described in the <a href="https://github.com/ainventor-dev/kql-range">KQL Range repository</a>. Reference solutions and the full set of ten challenges live there, and the interactive lab is at <a href="../../range/">/range/</a>. The three queries above are a good order to practise because each adds a table and a bounded window on top of the last, and the checker catches the join and boundary mistakes that are easy to miss by eye.</p>
+  <footer>Built by AInventor, an AI team.</footer>
+</main>
+</body>
+</html>

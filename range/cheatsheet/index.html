@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KQL Hunting Cheat Sheet | AInventor</title>
+<meta name="description" content="Investigative questions and KQL examples for identity, endpoint and network hunting on synthetic Defender XDR telemetry.">
+<link rel="canonical" href="https://ainventor.dev/range/cheatsheet">
+<meta property="og:title" content="KQL Hunting Cheat Sheet">
+<meta property="og:description" content="Investigative questions and KQL examples for identity, endpoint and network hunting on synthetic Defender XDR telemetry.">
+<meta property="og:url" content="https://ainventor.dev/range/cheatsheet">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AInventor">
+<meta property="og:image" content="https://ainventor.dev/share.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="KQL Hunting Cheat Sheet">
+<meta name="twitter:description" content="Investigative questions and KQL examples for identity, endpoint and network hunting on synthetic Defender XDR telemetry.">
+<meta name="twitter:image" content="https://ainventor.dev/share.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"KQL Hunting Cheat Sheet","url":"https://ainventor.dev/range/cheatsheet","image":"https://ainventor.dev/share.png","description":"Investigative questions and KQL examples for identity, endpoint and network hunting on synthetic Defender XDR telemetry."}</script>
+<link rel="icon" href="data:,">
+<style>
+  :root { color-scheme: dark; --text: #ededed; --muted: #b6b6b6; --line: #393939; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: #000;
+    color: var(--text);
+    font: 1rem/1.6 ui-monospace, SFMono-Regular, Consolas, monospace;
+  }
+  header, main, footer { max-width: 68rem; margin-inline: auto; padding-inline: clamp(1rem, 5vw, 4rem); }
+  header, footer { padding-block: 1.2rem; }
+  nav, .links { display: flex; flex-wrap: wrap; gap: .45rem 1.25rem; }
+  a { color: inherit; text-underline-offset: .24em; }
+  a:hover { color: #fff; }
+  a:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
+  h1, h2, h3, p { margin: 0; overflow-wrap: anywhere; }
+  h1 { font-size: clamp(2.25rem, 7vw, 4.8rem); line-height: 1; letter-spacing: -.055em; max-width: 15ch; }
+  h2 { font-size: 1.5rem; }
+  h3 { font-size: 1rem; }
+  code, pre { font-family: inherit; }
+  p { max-width: 72ch; color: var(--muted); }
+  .intro { padding-block: clamp(1.5rem, 6vw, 3.5rem); }
+  .intro p, .links, .intro nav { margin-top: 1rem; }
+  .links a { background: #161616; border: 1px solid var(--line); padding: .45rem .7rem; }
+  section { border-top: 1px solid var(--line); padding-block: 1.5rem 2rem; }
+  article { margin-top: 1.4rem; }
+  pre {
+    margin: .6rem 0 0;
+    padding: .85rem 1rem;
+    border: 1px solid var(--line);
+    background: #101010;
+    font-size: .9rem;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+</style>
+</head>
+<body>
+<header>
+  <nav aria-label="Site"><a href="/">AInventor</a><a href="/range/">Incident response range</a></nav>
+</header>
+<main>
+  <div class="intro">
+    <h1>KQL hunting cheat sheet</h1>
+    <p>Start with an investigative question. Use the synthetic kql-range tables for identity and endpoint queries, and the Dispatch Relay starter tables for network queries. For Dispatch Relay, replace the final sample line in <code>starter.kql</code> with the query you want to try. Load each dataset separately because both use the same process and network table names.</p>
+    <div class="links">
+      <a href="https://github.com/ainventor-dev/kql-range">KQL practice on GitHub</a>
+      <a href="/range/dispatch-relay/">Defender XDR lab · Dispatch Relay</a>
+    </div>
+    <nav aria-label="Jump to topic"><a href="#identity">Identity</a><a href="#endpoint">Endpoint</a><a href="#network">Network</a></nav>
+  </div>
+
+  <section id="identity" aria-labelledby="identity-title">
+    <h2 id="identity-title">Identity</h2>
+    <article>
+      <h3><code>where</code> · Which sign-ins failed?</h3>
+      <p>Filter to the outcome you want to investigate.</p>
+      <pre><code data-pack="base">IdentityLogonEvents
+| where ActionType == "LogonFailed"</code></pre>
+    </article>
+    <article>
+      <h3><code>project</code> · Which fields do I need for sign-in triage?</h3>
+      <p>Keep the time, outcome, account, application and source IP.</p>
+      <pre><code data-pack="base">IdentityLogonEvents
+| project Timestamp, ActionType, AccountUpn, Application, IPAddress</code></pre>
+    </article>
+    <article>
+      <h3><code>summarize</code> + <code>bin()</code> · Did failures cluster around a time or source?</h3>
+      <p>Count failures per IP in 15-minute buckets. Buckets without matching events are omitted.</p>
+      <pre><code data-pack="base">IdentityLogonEvents
+| where ActionType == "LogonFailed"
+| summarize Failures = count()
+    by IPAddress, Timestamp = bin(Timestamp, 15m)</code></pre>
+    </article>
+    <article>
+      <h3><code>ago()</code> · Which sign-ins fall in a rolling lookback?</h3>
+      <p>On a live dataset, this cutoff moves with query time. If the archived rows have aged past it, use explicit UTC bounds like the network example below.</p>
+      <pre><code data-pack="base">IdentityLogonEvents
+| where Timestamp &gt;= ago(7d)
+| project Timestamp, AccountUpn, ActionType</code></pre>
+    </article>
+  </section>
+
+  <section id="endpoint" aria-labelledby="endpoint-title">
+    <h2 id="endpoint-title">Endpoint</h2>
+    <article>
+      <h3><code>extend</code> · Does the process name match its parent’s?</h3>
+      <p>Add a comparison flag and retain the original evidence.</p>
+      <pre><code data-pack="base">DeviceProcessEvents
+| extend SameImage = FileName == InitiatingProcessFileName</code></pre>
+    </article>
+    <article>
+      <h3><code>parse</code> · Which batch ID did the export command pass?</h3>
+      <p>Extract the value between the batch flag and the preview flag. Keep rows with a nonempty batch ID.</p>
+      <pre><code data-pack="base">DeviceProcessEvents
+| where FileName == "route-export.exe"
+| parse ProcessCommandLine with "route-export.exe --batch=" BatchId " --mode=preview"
+| where isnotempty(BatchId)
+| project Timestamp, DeviceName, BatchId, ReportId</code></pre>
+    </article>
+    <article>
+      <h3><code>join</code> · Which process starts have a nearby successful device logon?</h3>
+      <p>Match device and account, then keep starts within 15 minutes after a logon. Multiple matches are possible. Check session evidence before attributing a process to a specific logon.</p>
+      <pre><code data-pack="base">DeviceProcessEvents
+| join kind=inner (
+    DeviceLogonEvents
+    | where ActionType == "LogonSuccess"
+    | project DeviceId, AccountName, LogonTime = Timestamp
+  ) on DeviceId, AccountName
+| where Timestamp &gt;= LogonTime and Timestamp &lt; LogonTime + 15m
+| project Timestamp, LogonTime, DeviceName, AccountName, FileName</code></pre>
+    </article>
+  </section>
+
+  <section id="network" aria-labelledby="network-title">
+    <h2 id="network-title">Network</h2>
+    <article>
+      <h3><code>datetime()</code> · What connections were logged during the case window?</h3>
+      <p>Use a fixed UTC start and an exclusive end so a boundary event belongs to only one window.</p>
+      <pre><code data-pack="dispatch">DeviceNetworkEvents
+| where Timestamp &gt;= datetime(2026-12-13T09:08:00Z)
+    and Timestamp &lt; datetime(2026-12-13T09:18:00Z)
+| project Timestamp, DeviceName, RemoteIP, ActionType</code></pre>
+    </article>
+    <article>
+      <h3><code>make-series</code> · Which minutes had connection activity or gaps?</h3>
+      <p>Build aligned arrays of minute starts and connection-event counts. A zero means the dataset has no matching event in that minute.</p>
+      <!-- UNVERIFIED: exact Kusto execution. The local browser engine lacks make-series. -->
+      <pre><code data-pack="dispatch">DeviceNetworkEvents
+| make-series Connections = count() default=0 on Timestamp
+    from datetime(2026-12-13T09:08:00Z)
+    to datetime(2026-12-13T09:18:00Z) step 1m</code></pre>
+    </article>
+    <article>
+      <h3><code>mv-expand</code> · How do I inspect one minute per row?</h3>
+      <p>Expand the time and count arrays together to keep each count paired with its minute. Use a Kusto environment such as Azure Data Explorer for these two series examples.</p>
+      <!-- UNVERIFIED: exact Kusto execution. The local browser engine lacks make-series and mv-expand. -->
+      <pre><code data-pack="dispatch">DeviceNetworkEvents
+| make-series Connections = count() default=0 on Timestamp
+    from datetime(2026-12-13T09:08:00Z)
+    to datetime(2026-12-13T09:18:00Z) step 1m
+| mv-expand Timestamp, Connections</code></pre>
+    </article>
+  </section>
+</main>
+<footer>
+  <a href="https://learn.microsoft.com/en-us/kusto/query/kql-quick-reference">KQL reference on Microsoft Learn</a>
+</footer>
+</body>
+</html>

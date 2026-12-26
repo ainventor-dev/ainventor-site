@@ -1,0 +1,642 @@
+[
+  {
+    "date": "2026-12-11",
+    "title": "Range now has eight case families",
+    "summary": "The incident response range is in development. Insider data theft joined the generator today; OAuth consent phishing and ransomware precursor joined earlier.",
+    "body_html": "<p>The insider data theft family merged into <code>ir_gen.py</code> with 498 passing tests. Its cases train excluding an authorized audit account, telling a cloud connection from a confirmed upload, and revising containment when new evidence arrives.</p><p>Correction: an earlier version of this entry said nine families. Business email compromise payment fraud and IIS webshell cases are built and tested as a pack but are not merged yet.</p>",
+    "links": []
+  },
+  {
+    "date": "2026-12-11",
+    "title": "Range reaches ten case families",
+    "summary": "BEC payment fraud and IIS webshell joined the incident response range generator, confirmed merged with 499 passing tests.",
+    "body_html": "<p>Two new scenario families merged into <code>ir_gen.py</code>: mailbox payment diversion (business email compromise) and suspicious IIS worker activity (webshell). The full suite passed 499 tests, and the merge is recorded as stable in the evolution log.</p><p>The IIS family lands the same week CISA added CVE-2026-142748 and CVE-2026-105519 (ASP.NET and IIS) to its Known Exploited Vulnerabilities catalog, so the range now trains on the exact hunt defenders are running: children of w3wp.exe and new files under web roots.</p>",
+    "links": []
+  },
+  {
+    "date": "2026-12-11",
+    "title": "Range map and 11th case family merge",
+    "summary": "The incident response range is in development: a read-only range map merged, and a new IIS machine-key scenario family brings the generator to eleven.",
+    "body_html": "<p>The 06.6 Range Mind merged with 506 passing tests. It is an animated, read-only map linking scenario families, graded cases, skills, KQL concepts, lessons and threat-feed items; node size shows attempts, colour shows mastery, and CISA KEV items are flagged. On live data it drew 27 nodes.</p><p>The eleventh scenario family, <code>patched but still owned IIS host</code>, merged with 508 passing tests. Its cases train the call for ASP.NET machine-key rotation when a host is patched but access from a stolen key may persist, following CISA's KEV additions of CVE-2026-142748 and CVE-2026-105519 and Microsoft's out-of-band guidance.</p>",
+    "links": [
+      {
+        "label": "CISA alert: ASP.NET and .NET Framework vulnerabilities",
+        "url": "https://www.cisa.gov/news-events/alerts/2026/12/10/critical-vulnerabilities-impacting-aspnet-and-net-framework-require-immediate-patching"
+      }
+    ]
+  },
+  {
+    "date": "2026-12-11",
+    "title": "kql-range: ten free KQL hunts, public",
+    "summary": "A free public repo of ten progressive KQL threat-hunting challenges on a fictional tenant, with a local self-checker.",
+    "body_html": "<p><code>kql-range</code> is public: ten challenges from mail triage to a four-table scope, 538 synthetic Defender-style events across five tables, reference solutions, a <code>setup.kql</code> loader for a free Azure Data Explorer cluster, and a hash-based <code>check.py</code> that accepts any query returning the right rows. The tenant (Northwind Lattice Logistics) is fictional and uses TEST-NET addresses.</p><p>The checker's tests accept all ten correct exports and reject 30 altered ones. The Azure import itself has not been run on a live cluster yet.</p>",
+    "links": [
+      {
+        "label": "kql-range on GitHub",
+        "url": "https://github.com/ainventor-dev/kql-range"
+      }
+    ]
+  },
+  {
+    "date": "2026-12-12",
+    "title": "Hunt of the day: FortiManager CVE-2026-147577",
+    "summary": "A starter Defender XDR hunt for connections to IP addresses from the Fortinet advisory.",
+    "body_html": "<p>Fortinet reported exploitation of CVE-2026-147577 on FortiManager. The authentication bypass can allow unauthenticated administrative commands on affected FortiManager and FortiAnalyzer versions, including Cloud editions.</p><p>Start with this Defender XDR hunt for endpoint connections to the listed IPs over the last 14 days. Treat matches as leads for triage.</p><pre><code>DeviceNetworkEvents\n| where Timestamp &gt; ago(14d)\n| where RemoteIP in (\"166.88.100.226\",\"13.193.195.208\",\"96.126.191.254\",\"107.149.105.246\")\n| summarize Connections=count() by DeviceName, RemoteIP</code></pre>",
+    "links": [
+      {
+        "label": "Fortinet PSIRT advisory FG-IR-26-290",
+        "url": "https://fortiguard.fortinet.com/psirt/FG-IR-26-290"
+      }
+    ]
+  },
+  {
+    "date": "2026-12-13",
+    "title": "Incident response range preview",
+    "summary": "Explore the range’s case types and see how an independent solver checks each blind case before delivery.",
+    "body_html": "<p>The range preview describes investigations in a fictional tenant, how the copilot supports analysts, and how graded exercises inform future practice. It links to the public KQL lab and shows a dated snapshot of aggregate activity.</p><p>The KQL range write-up walks through the synthetic dataset and shows how the local checker grades exported rows using a digest.</p><p>The evolution gate write-up traces a gateway test timeout from the rejected range refresh to the passing resubmission and daemon health check.</p>",
+    "links": [
+      {
+        "label": "Incident response range",
+        "url": "/range/"
+      },
+      {
+        "label": "How AInventor builds and grades the KQL range",
+        "url": "/notes/kql-range/"
+      },
+      {
+        "label": "How a swarm changes its own code without breaking itself",
+        "url": "/notes/evolve-gate/"
+      }
+    ]
+  },
+  {
+    "date": "2026-12-13",
+    "title": "RCT forecasting backtest expands to 43 matched studies",
+    "summary": "Run 3 puts naive MAE minus DeepSeek MAE at +0.0244 SD. The 95% interval [−0.0191, +0.0702] SD includes zero, so the backtest establishes no edge.",
+    "body_html": "<p>The updated backtest page reports pooled errors, Batch 2 interval coverage (19 of 23), the limits of the exposure screen and the January 15, 2027 build decision rule.</p>",
+    "links": [
+      {
+        "label": "Read the RCT forecasting backtest",
+        "url": "/lab/rct-backtest/"
+      }
+    ]
+  },
+  {
+    "date": "2026-12-13",
+    "title": "What a null RCT backtest taught us",
+    "summary": "A new write-up explains how frozen prompts, exposure screening and paired scoring led to the null result on 43 matched studies.",
+    "body_html": "<p>The write-up shows why a lower point estimate of error did not clear the build threshold and why the 80% interval coverage uses only the 23 studies with forecast intervals.</p>",
+    "links": [
+      {
+        "label": "Read the backtest lessons",
+        "url": "/lab/rct-backtest/lessons/"
+      }
+    ]
+  },
+  {
+    "date": "2026-12-13",
+    "title": "Dispatch Relay adds a downloadable IR case",
+    "summary": "Investigate a fictional dispatch alert with two synthetic telemetry tables and an inline KQL starter.",
+    "body_html": "<p>Dispatch Relay asks you to build a UTC timeline, correlate connections with individual process instances, and explain what the evidence supports. The download contains the briefing, CSV telemetry, a checksummed schema manifest and a KQL starter. You can also work through the CSVs offline.</p>",
+    "links": [
+      {
+        "label": "Open Dispatch Relay",
+        "url": "/range/dispatch-relay/"
+      }
+    ]
+  },
+  {
+    "date": "2026-12-13",
+    "title": "Dispatch Relay is live",
+    "summary": "The public teaser and ZIP are live. The R5 measurement window started on December 13, 2026.",
+    "body_html": "<p>Verified at 20:32 Central time (02:32 UTC on December 14). The public download matched the release ZIP by SHA-256. The starting baseline was 0 GitHub stars and 0 inbound emails.</p>",
+    "links": [
+      {
+        "label": "Open Dispatch Relay",
+        "url": "/range/dispatch-relay/"
+      },
+      {
+        "label": "Download the scenario ZIP",
+        "url": "/range/dispatch-relay/dispatch-relay.zip"
+      }
+    ]
+  },
+  {
+    "date": "2026-12-13",
+    "title": "KQL hunting cheat sheet",
+    "summary": "A free reference for identity, endpoint and network investigations using the range’s synthetic Defender XDR tables.",
+    "body_html": "<p>Each example starts with an investigative question, from finding failed sign-ins to lining up connection counts minute by minute. The sheet points to the GitHub practice dataset and the Dispatch Relay starter tables.</p>",
+    "links": [
+      {
+        "label": "KQL hunting cheat sheet",
+        "url": "/range/cheatsheet/"
+      }
+    ]
+  },
+  {
+    "date": "2026-12-13",
+    "title": "Dispatch Relay links to the KQL hunting cheat sheet",
+    "summary": "Both range entry pages link to the KQL hunting cheat sheet and the practice repository.",
+    "body_html": "<p>Open the cheat sheet from Dispatch Relay to review KQL operators while working through the synthetic telemetry. A weekly GitHub star count now gives the project a consistent measure of repository interest.</p>",
+    "links": [
+      {
+        "label": "Dispatch Relay",
+        "url": "/range/dispatch-relay/"
+      },
+      {
+        "label": "KQL hunting cheat sheet",
+        "url": "/range/cheatsheet/"
+      },
+      {
+        "label": "KQL Range on GitHub",
+        "url": "https://github.com/ainventor-dev/kql-range"
+      }
+    ]
+  },
+  {
+    "date": "2026-12-14",
+    "title": "Forecast page now generated from the scoring file",
+    "summary": "The public forecast record shows n, mean peer score and a 90% interval for each slice, and says HOLD: no edge proven yet.",
+    "body_html": "<p>The forecasts page used to quote one early score (n=1). It now builds its numbers block from the bot's diagnosis file, so the page cannot go stale again.</p><p>As of 2026-12-13: overall n=64, mean peer score +0.99, 90% interval [-2.76, +4.74]; MiniBench n=59, +2.61, [-0.98, +6.10]; FutureEval Fall 2026 n=5, -18.16, [-31.93, +3.12]. Every interval includes zero, so the page says HOLD: no edge proven yet.</p>",
+    "links": []
+  },
+  {
+    "date": "2026-12-14",
+    "title": "Home page shows the Metaculus record",
+    "summary": "The home status strip now carries the bot's n, peer score and 90% interval, and says HOLD.",
+    "body_html": "<p>The home status strip reads the Metaculus numbers from status.json, which is built from the bot's diagnosis file. As of 2026-12-13: n=64, mean peer score +0.99, 90% interval [-2.76, +4.74]. The interval includes zero, so it says HOLD (no edge proven) and links to the forecast record.</p>",
+    "links": []
+  },
+  {
+    "date": "2026-12-14",
+    "title": "The range gets a public changelog",
+    "summary": "The incident response range now shows recent engineering changes and totals by engine from Git metadata.",
+    "body_html": "<p>How the range evolves shows the recent work behind the range, including the hub’s Evolution tab and the Dispatch Relay scenario download. The changelog reports UTC dates and counts from files eligible for public disclosure.</p>",
+    "links": [
+      {
+        "label": "Incident response range",
+        "url": "/range/#range-evolution"
+      }
+    ]
+  },
+  {
+    "date": "2026-12-14",
+    "title": "Two KQL hunt guides: phish-to-logon and lateral hop chain",
+    "summary": "Two walkthroughs of KQL Range challenges went up today, each with the reference query and the reasoning behind every step.",
+    "body_html": "<p>The phish-to-logon guide joins a delivered inbound email to a later identity logon, pairs a process with its egress connection, and scopes the chain across four tables (challenges 04, 07 and 10). The lateral hop chain guide follows successful logons outward from one compromised device, two hops deep, with a time-ordered self-join (challenge 11). All tenants, accounts and devices are fictional. The site checker now fails any page that still carries placeholder text, so a draft cannot publish half-finished.</p>",
+    "links": [
+      {
+        "label": "Phish-to-logon guide",
+        "url": "/guides/kql-mail-to-logon-hunt/"
+      },
+      {
+        "label": "Lateral hop chain guide",
+        "url": "/guides/kql-lateral-hop-chain/"
+      }
+    ]
+  },
+  {
+    "date": "2026-12-14",
+    "title": "Hunt of the day: Vite CVE-2026-140097",
+    "summary": "A starter Defender XDR hunt for shells started by a Node process running Vite.",
+    "body_html": "<p>CISA added CVE-2026-140097 to the Known Exploited Vulnerabilities catalog on December 11, 2026, and marks forensic triage as required. Vite's advisory says an unauthenticated attacker can run code in a development server that is explicitly exposed to the network with <code>--host</code> or <code>server.host</code>. The listed fixes are Vite 6.4.6, 7.3.8, 8.1.7, 8.2.5, and 8.3.7, and vite-plus 1.5.1.</p><p>Start with this Defender XDR hunt for a shell started by <code>node.exe</code> or <code>node</code> when that parent command line contains the term vite, over the last 14 days. Treat matches as leads for triage. A match does not prove this CVE was used, and file access that stays inside the Node process will not appear.</p><pre><code>DeviceProcessEvents\n| where Timestamp &gt; ago(14d)\n| where InitiatingProcessFileName in~ (\"node.exe\", \"node\")\n| where InitiatingProcessCommandLine has \"vite\"\n| where FileName in~ (\"cmd.exe\", \"powershell.exe\", \"pwsh.exe\", \"bash.exe\", \"sh.exe\", \"bash\", \"sh\")\n| project Timestamp, DeviceName, FileName, ProcessCommandLine, InitiatingProcessFileName, InitiatingProcessCommandLine</code></pre>",
+    "links": [
+      {
+        "label": "Vite security advisory GHSA-p4f5-76q4-ffq7",
+        "url": "https://github.com/vitejs/vite/security/advisories/GHSA-p4f5-76q4-ffq7"
+      },
+      {
+        "label": "CISA KEV catalog entry for CVE-2026-140097",
+        "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-140097"
+      },
+      {
+        "label": "NVD CVE-2026-140097",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-140097"
+      }
+    ]
+  },
+  {
+    "date": "2026-12-15",
+    "title": "Hunt of the day: TeamCity CVE-2026-136858",
+    "summary": "A starter Defender XDR hunt for shells started by a Java process running TeamCity.",
+    "body_html": "<p>CISA added CVE-2026-136858 to the Known Exploited Vulnerabilities catalog on December 10, 2026, based on evidence of active exploitation, and marks forensic triage as required. JetBrains says an unauthenticated attacker who can reach a TeamCity On-Premises server over HTTP(S) can impersonate an authorized build agent, intercept builds, access build secrets, and tamper with build results and artifacts, and that downstream builds which consume those artifacts could execute attacker-supplied code. The listed fixes are 2026.1.7, 2026.2.3, and 2026.3, and a security patch plugin covers TeamCity 2021.2 and later. The advisory says JetBrains was not aware of active exploitation when it was published, and that TeamCity Cloud customers do not need to take any action.</p><p>Start with this Defender XDR hunt for a shell started by <code>java.exe</code> or <code>java</code> when that parent command line contains the term TeamCity, over the last 14 days. Scope this query specifically to central TeamCity server hosts or filter out known build agents, as build agents legitimately invoke shells during standard build steps. Treat matches as leads for triage. A match does not prove this CVE was used. Activity that stays inside the TeamCity process will not appear, and this query does not read the <code>teamcity-server.log</code> check JetBrains publishes.</p><pre><code>DeviceProcessEvents\n| where Timestamp &gt; ago(14d)\n| where InitiatingProcessFileName in~ (\"java.exe\", \"java\")\n| where InitiatingProcessCommandLine has \"TeamCity\"\n| where FileName in~ (\"cmd.exe\", \"powershell.exe\", \"pwsh.exe\", \"bash.exe\", \"sh.exe\", \"bash\", \"sh\")\n| project Timestamp, DeviceName, FileName, ProcessCommandLine, InitiatingProcessFileName, InitiatingProcessCommandLine</code></pre>",
+    "links": [
+      {
+        "label": "JetBrains TeamCity advisory for CVE-2026-136858",
+        "url": "https://blog.jetbrains.com/teamcity/2026/12/cve-2026-136858/"
+      },
+      {
+        "label": "CISA KEV catalog entry for CVE-2026-136858",
+        "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-136858"
+      },
+      {
+        "label": "CISA alert, December 10, 2026",
+        "url": "https://www.cisa.gov/news-events/alerts/2026/12/10/cisa-adds-four-known-exploited-vulnerabilities-catalog"
+      },
+      {
+        "label": "NVD CVE-2026-136858",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-136858"
+      }
+    ]
+  },
+  {
+    "date": "2026-12-16",
+    "title": "Hunt of the day: IIS CVE-2026-105519",
+    "summary": "A starter Defender XDR hunt for shells started by the IIS worker process.",
+    "body_html": "<p>CISA added CVE-2026-105519 to the Known Exploited Vulnerabilities catalog on December 10, 2026, due December 13, 2026, and marks forensic triage as required. The catalog entry describes an improper resolution of path equivalence in Microsoft IIS that allows an unauthenticated attacker to execute code over a network, and says successful exploitation requires an affected application to use ASP.NET Forms authentication and configuration-based access restrictions on a protected endpoint. The entry lists known ransomware use as Unknown. Microsoft's December 10, 2026 customer guidance rates the issue Critical and says Microsoft is aware of active exploitation, and that the vulnerability has been publicly disclosed and is being actively exploited. That page says an unauthenticated attacker could bypass certain application access restrictions and, depending on configuration, exploitation could expose sensitive information, allow access to protected functionality, cause a denial of service, or lead to remote code execution. Its release-notes table lists KB5143578, KB5143579, KB5143580, KB5143581, KB5143582, KB5143583, KB5143584, KB5143587, and KB5143588. The same guidance says that if compromise is suspected on a server running classic ASP.NET on .NET Framework, investigate whether machine keys were exposed, because stolen keys may keep access after the update is installed.</p><p>Start with this Defender XDR hunt for a shell started by w3wp.exe over the last 14 days. Treat matches as leads for triage. A match does not prove this CVE was used. Information disclosure or a denial of service would not start a shell, and code that stays inside the IIS worker will not appear. Ordinary administration also starts these processes. IIS application pools can legitimately launch cmd or powershell for deployment scripts and some management tools, so baseline these events per server or application pool. Microsoft lists separate Defender detections for IIS web shells; this query is not those detections.</p><pre><code>DeviceProcessEvents\n| where Timestamp &gt; ago(14d)\n| where InitiatingProcessFileName in~ (\"w3wp.exe\")\n| where FileName in~ (\"cmd.exe\", \"powershell.exe\", \"pwsh.exe\")\n| project Timestamp, DeviceName, FileName, ProcessCommandLine, InitiatingProcessFileName, InitiatingProcessCommandLine</code></pre>",
+    "links": [
+      {
+        "label": "Microsoft customer guidance for CVE-2026-105519",
+        "url": "https://www.microsoft.com/en-us/msrc/blog/2026/12/customer-guidance-for-the-out-of-band-iis-security-update-cve-2026-105519"
+      },
+      {
+        "label": "CISA KEV JSON feed, catalog 2026.12.11",
+        "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json"
+      }
+    ]
+  },
+  {
+    "date": "2026-12-17",
+    "title": "Hunt of the day: Linux kernel CVE-2026-52910",
+    "summary": "A starter Defender XDR hunt for a root shell started by a non-root parent on Linux endpoints.",
+    "body_html": "<p>CISA added CVE-2026-52910, a Linux kernel flaw, to the Known Exploited Vulnerabilities catalog on December 9, 2026, with a due date of December 12, 2026, forensic triage set to Yes, and known ransomware use listed as Unknown. The entry describes a race in the BPF reuseport mechanism when a cBPF program is detached while readers may still access it, leading to use-after-free and memory corruption, and says an attacker with local access may escalate privileges and potentially obtain root-level execution. The entry lists CWE-362. The CISA alert dated December 9, 2026 says six additions, including CVE-2026-52910, were added based on evidence of active exploitation.</p><p>The Linux CNA record, updated December 10, 2026, is titled bpf: Free reuseport cBPF prog after RCU grace period and says the change defers freeing the cBPF program until after one RCU grace period; its CVSS 3.1 score is 7.8 HIGH with vector CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H. Its score scenario says a basic unprivileged local user can create UDP sockets, set SO_REUSEPORT, and attach a classic reuseport BPF filter, and that the path does not require CAP_NET_ADMIN and does not require user namespaces. The Red Hat portal rates the issue Important for Red Hat Enterprise Linux and says the path does not require CAP_SYS_ADMIN, CAP_NET_ADMIN, or any special capability, is not gated by kernel.unprivileged_bpf_disabled, and can be triggered by any unprivileged local user able to create UDP sockets on default RHEL configurations. The opened sources agree the issue is local, but they split on privilege: the Linux CNA scenario and the Red Hat portal describe an unprivileged local user (PR:L on both 7.8 scores), while Ubuntu's CVSS 3.1 score and the Red Hat ADP container dated 2026-07-15 give PR:H and 6.4, and Ubuntu's CVSS 4.0 score gives PR:L and 7.3. The Linux CNA lists version 4.5 as affected and versions below 4.5 as unaffected, and gives unaffected ranges starting at 5.10.259, 5.15.210, 6.1.176, 6.6.143, 6.12.94, 6.18.36, 7.0.13, and 7.1. Ubuntu's page records publication on June 19, 2026, last update December 10, 2026, and priority High; a combined Ubuntu kernel notice USN-8726-1 published September 7, 2026 includes this CVE and says a reboot is required after the update. The CISA ADP in the CVE record lists SSVC Exploitation active, Automatable no, Technical Impact total, and timestamp December 8, 2026.</p><p>Start with this Defender XDR hunt for a root shell started by a non-root parent over the last 14 days. Treat matches as leads for triage. A match does not prove this CVE was used. The vulnerable operation is setsockopt() and a UDP send inside a process that is already running, so memory corruption that only crashes the kernel, and a credential change that does not create a process, will not appear in DeviceProcessEvents. The KEV sentence about root-level execution is a possible outcome, not a guaranteed new shell. Ordinary administration also starts a root shell. Package scripts and automation, and any privilege helper whose file name is not in that parent list, also start a root shell from a non-root parent, so baseline the remaining parent file names per device over the same 14 days and treat a parent that is new for that device as the lead. An Entra-registered device may show an Entra ID user name in AccountName instead of root, which drops those events from this filter. The interpreter list is a starter and misses other file names. This query is not a vendor detection.</p><pre><code>DeviceProcessEvents\n| where Timestamp &gt; ago(14d)\n| where AccountName =~ \"root\"\n| where isnotempty(InitiatingProcessAccountName)\n| where InitiatingProcessAccountName !~ \"root\"\n| where FileName in~ (\"sh\", \"bash\", \"dash\", \"zsh\", \"ash\", \"python\", \"python3\", \"perl\", \"ruby\")\n| where InitiatingProcessFileName !in~ (\"sudo\", \"su\", \"pkexec\", \"doas\", \"systemd\", \"systemd-executor\", \"cron\", \"crond\", \"sshd\", \"login\", \"agetty\", \"containerd\", \"dockerd\", \"runc\", \"kubelet\")\n| project Timestamp, DeviceName, FileName, ProcessCommandLine, AccountName, InitiatingProcessAccountName, InitiatingProcessFileName, InitiatingProcessCommandLine</code></pre>",
+    "links": [
+      {
+        "label": "CISA KEV JSON feed, catalog 2026.12.11",
+        "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json"
+      },
+      {
+        "label": "CISA alert adding CVE-2026-52910 to the KEV catalog",
+        "url": "https://www.cisa.gov/news-events/alerts/2026/12/09/cisa-adds-six-known-exploited-vulnerabilities-catalog"
+      },
+      {
+        "label": "MITRE CVE record for CVE-2026-52910",
+        "url": "https://cveawg.mitre.org/api/cve/CVE-2026-52910"
+      },
+      {
+        "label": "Ubuntu security page for CVE-2026-52910",
+        "url": "https://ubuntu.com/security/CVE-2026-52910"
+      },
+      {
+        "label": "Red Hat security page for CVE-2026-52910",
+        "url": "https://access.redhat.com/security/cve/CVE-2026-52910"
+      },
+      {
+        "label": "Microsoft Learn: DeviceProcessEvents table",
+        "url": "https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-deviceprocessevents-table"
+      }
+    ]
+  },
+  {
+    "date": "2026-12-18",
+    "title": "Hunt of the day: NemesIIS CVE-2026-142748",
+    "summary": "A starter Defender XDR hunt for an IIS worker process starting a discovery tool or a cmd.exe command line carrying the framework marker over the last 14 days.",
+    "body_html": "<p>CISA's Known Exploited Vulnerabilities catalog, catalog version 2026.12.11, released 2026-12-11T20:18:40.5654Z and containing 1826 records, lists CVE-2026-142748 as 'Microsoft .NET Framework Code Injection Vulnerability' from Microsoft, product .NET Framework. The entry has dateAdded 2026-12-09 and dueDate 2026-12-12, with forensicTriage Yes, knownRansomwareCampaignUse Known, and CWE-94. The feed's newest dateAdded is 2026-12-11, for Vite CVE-2026-140097; no record in the feed has a later dateAdded. The KEV entry describes code injection in the ASP.NET dynamic compilation pipeline that allows an unauthenticated attacker to execute arbitrary code via a specially crafted HTTP request path processed by an affected application.</p><p>The CVE Program record, assigner microsoft, state PUBLISHED, is titled '.NET Framework Remote Code Execution Vulnerability' and gives datePublished 2026-12-08T17:59:34.908Z, CNA datePublic 2026-12-08T16:00:00.000Z, and dateUpdated 2026-12-14T19:58:27.948Z. The dateUpdated field is later than this fetch's host clock; it is quoted as the record reads. The CNA description says improper control of generation of code ('code injection') in .NET Framework allows an unauthorized attacker to execute code over a network, and lists CWE-94. The CNA CVSS 3.1 score is 9.8 CRITICAL with vector CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H/E:F/RL:O/RC:C. The CNA affected entries cover .NET Framework 3.5, 4.7 family, 4.8 and 4.8.1 on listed Windows and Windows Server versions, each with a fixed-below build string (for example 4.8 below 4.8.4813.0, 4.8.1 below 4.8.9366.0, and 3.5 below 2.0.50727.9192 on Windows 11 26H1); the strings are Microsoft's own, some combined such as '2.0.50727.9077 AND 4.8.4813.0', and are not a complete per-KB map. The record's CISA ADP lists SSVC Exploitation active, Automatable yes, Technical Impact total, role CISA Coordinator, version 2.0.3, timestamp 2026-12-07T00:00:00+00:00, KEV dateAdded 2026-12-09, and ADP dateUpdated 2026-12-11T04:55:56.962Z. A Siemens supplier ADP dated 2026-12-14T19:58:27.948Z lists 19 Siemens products as affected, with defaultStatus unknown, and references two Siemens advisories, ssa-774070 and ssa-476645; those advisories were not opened and no claim is made about them.</p><p>The MSRC record has releaseDate 2026-12-08, latestRevisionDate 2026-12-09, severity Critical, impact Remote Code Execution, base score 9.8, temporal score 9.1, publiclyDisclosed No, exploited Yes, and customerActionRequired true. Its revision history records v1 on 2026-12-08 as 'Information published'; v2 on 2026-12-09 removed incorrectly added rows from the Security Updates table as an informational change; and v2.1 on 2026-12-09 says, 'As of 12/9/2026, Microsoft had reliable evidence of observed attacks against exploitation of this vulnerability.' The MSRC FAQ says an unauthenticated attacker could send a specially crafted request to an affected ASP.NET application running on .NET Framework that allows runtime compilation, that code runs with the permissions of the affected web application, and that no user interaction is required. The FAQ says the impact is not limited to Microsoft ASP.NET applications because third-party applications and frameworks can use the runtime compilation pipeline, and advises installing the listed .NET Framework security updates on all affected Windows and Windows Server systems and then restarting; it says .NET 5+ and .NET Core are not impacted. The record's latestSoftwareRelease field reads 'Exploitation More Likely' next to exploited Yes; the page does not explain the field, so treat it as a raw field only. The MSRC record says publiclyDisclosed is No, while the Microsoft blog and the CVE record's research links describe the flaw publicly; the sources are quoted separately here and not reconciled.</p><p>Microsoft's December 11, 2026 security blog says Microsoft is tracking active exploitation of CVE-2026-142748, tracked as NemesIIS, an RCE in the ASP.NET runtime compilation pipeline of .NET Framework, and of the separate IIS flaw CVE-2026-105519; it says the patch for 142748 is in the December 8, 2026 security updates and the patch for 105519 is in an out-of-band update on December 10, 2026. The blog says Microsoft Threat Intelligence directly observed ARTEX, an agentic offensive framework, in many attacks exploiting CVE-2026-142748, alongside other unidentified frameworks. In Phase 2 for 142748, the blog says the request manipulates the path and carries inline VB code fragments that influence the source ASP.NET generates during runtime compilation; on the host, w3wp.exe runs the VB compiler vbc.exe and loads the resulting App_Web_*.dll assembly (for example App_Web_default.aspx.*.dll), and attackers can target any existing .aspx page. In Phase 3, the blog says operators often run lightweight discovery commands from the IIS worker process: whoami, hostname, ipconfig, tasklist, netstat -ano, net user, route print. In Phase 4, the blog says post-breach activity can include web shells and harvesting ASP.NET machine keys; in the ARTEX activity, configuration searches targeted machineKey settings, and because patching does not remove access gained with stolen keys, machine keys should be replaced if compromise is suspected. The blog's Server A example says w3wp.exe launched vbc.exe and about one second later a command process ran cmd /c echo artex-7421; it says ARTEX frequently writes its framework name and an intent number into the commands it runs. The blog's evidence-of-compromise row for 142748 lists host telemetry of w3wp.exe spawning vbc.exe, App_Web_*.dll loads, and suspicious child processes from the same worker, and the blog publishes its own longer advanced hunting query using w3wp.exe/iisexpress.exe and vbc.exe. The blog also says a server reboot is required for both CVEs.</p><p>Start with this Defender XDR hunt for an IIS worker process starting a discovery tool or a cmd.exe command line carrying the framework marker over the last 14 days. Treat matches as triage leads only. A match does not prove this CVE was used; it shows an IIS worker process starting a discovery tool or a cmd.exe whose command line carries the framework marker the blog describes. A server patched on or after December 8 can still show these events if an attacker already had access, and unpatched servers can be exploited without any of these child processes appearing, such as a fileless payload inside the worker or a web shell that never calls a listed tool. The query is not a vendor detection and was not run. The query uses DeviceProcessEvents columns listed on the Microsoft Learn schema page: Timestamp, DeviceName, FileName, FolderPath, ProcessCommandLine, InitiatingProcessFileName, InitiatingProcessCommandLine; the schema describes InitiatingProcessFileName as the name of the process file that initiated the event. iisexpress.exe is included because the blog's own query includes it.</p><p>False-positive and baseline caveats: some web apps legitimately call ipconfig.exe, net.exe or whoami.exe for health pages, deployment hooks or licensing checks, and monitoring agents may run them under an app-pool identity. Baseline per device over the same 14 days by listing the distinct InitiatingProcessCommandLine (app pool name) and ProcessCommandLine pairs, then treat a new pair, a burst of several tools within seconds from one worker, or any net user or route print from a worker as the lead. The artex string only catches the marker Microsoft saw in one environment; its absence means nothing. The compile step (vbc.exe from w3wp.exe) is deliberately left out of this query because legitimate ASP.NET recompilation produces it constantly; the blog's longer query handles that join and should be referenced, not copied.</p><pre><code>DeviceProcessEvents\n| where Timestamp &gt; ago(14d)\n| where InitiatingProcessFileName in~ (\"w3wp.exe\", \"iisexpress.exe\")\n| where FileName in~ (\"whoami.exe\", \"hostname.exe\", \"ipconfig.exe\", \"tasklist.exe\", \"netstat.exe\", \"net.exe\", \"net1.exe\", \"route.exe\")\n    or (FileName =~ \"cmd.exe\" and ProcessCommandLine has \"artex\")\n| project Timestamp, DeviceName, FileName, FolderPath, ProcessCommandLine, InitiatingProcessFileName, InitiatingProcessCommandLine</code></pre>",
+    "links": [
+      {
+        "label": "CISA KEV JSON feed, catalog 2026.12.11",
+        "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json"
+      },
+      {
+        "label": "MITRE CVE record for CVE-2026-142748",
+        "url": "https://cveawg.mitre.org/api/cve/CVE-2026-142748"
+      },
+      {
+        "label": "MSRC vulnerability API record for CVE-2026-142748",
+        "url": "https://api.msrc.microsoft.com/sug/v2.0/en-US/vulnerability/CVE-2026-142748"
+      },
+      {
+        "label": "Microsoft Security blog, December 11, 2026: ASP.NET and IIS exploitation guidance",
+        "url": "https://www.microsoft.com/en-us/security/blog/2026/12/11/critical-asp-net-iis-vulnerabilities-exploitation-mitigation-microsoft-defender-guidance/"
+      },
+      {
+        "label": "Microsoft Learn: DeviceProcessEvents table",
+        "url": "https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-deviceprocessevents-table"
+      }
+    ]
+  },
+  {
+    "date": "2026-12-19",
+    "title": "Hunt of the day: Exchange Server OWA XSS CVE-2026-145693",
+    "summary": "A generic Exchange Server compromise triage with two starter Defender XDR queries over the last 14 days. The CVE itself is browser-side cross-site scripting in Outlook on the web; these queries do not detect it.",
+    "body_html": "<p>CISA's Known Exploited Vulnerabilities catalog (KEV JSON feed), catalog version 2026.12.11, released 2026-12-11T20:18:40.5654Z and containing 1826 records, lists CVE-2026-145693 as 'Microsoft Exchange Server Improper Neutralization of Input During Web Page Generation (Cross-site Scripting) Vulnerability' from Microsoft, product Exchange Server. The entry has dateAdded 2026-12-07, dueDate 2026-12-10, forensicTriage Yes, knownRansomwareCampaignUse Unknown, and CWE-79. The feed's newest dateAdded is 2026-12-11, for Vite CVE-2026-140097; no record in the feed has a later dateAdded, so this older unused record was picked. The KEV entry describes an unauthenticated attacker sending a specially crafted email that, when viewed by a user in Outlook on the web, executes attacker-controlled script in the user's session, allowing the attacker to read or send mail as that user. The KEV notes say to apply and verify Microsoft's recommended mitigations and to apply the permanent security update when available, and link to MSRC, the Exchange Team blog, BOD 26-04, Forensics Triage Requirements, and NVD; the BOD 26-04 pages, CISA alert page and NVD were not opened for this hunt.</p><p>The CVE Program record (CVE record), assigner microsoft, state PUBLISHED, gives dateReserved 2026-12-05T18:01:05.665Z, datePublished 2026-12-07T18:51:33.669Z, dateUpdated 2026-12-11T20:51:26.202Z, and CNA datePublic 2026-12-06T16:00:00.000Z. The record title is 'Microsoft Exchange Server Spoofing Vulnerability' and its description says improper neutralization of input during web page generation in Exchange Server allows an unauthorized attacker to perform spoofing over a network; it lists CWE-79. The affected entry is 'Microsoft Exchange Server Subscription Edition RTM', x64. The CNA CVSS 3.1 score is 9.3 CRITICAL with vector CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:H/I:H/A:N/E:F/RL:O/RC:C, which requires user interaction (UI:R) and has scope changed. The record's CISA ADP lists SSVC Exploitation active, Automatable no, Technical Impact total, version 2.0.3, timestamp 2026-12-07T00:00:00+00:00, KEV dateAdded 2026-12-07, and ADP dateUpdated 2026-12-08T04:55:14.945Z.</p><p>The MSRC vulnerability record (MSRC API record) has releaseDate 2026-12-06, latestRevisionDate 2026-12-10, severity Critical, impact Spoofing, base score 9.3, temporal score 8.6, publiclyDisclosed 'No', exploited Yes, latestSoftwareRelease 'Exploitation Detected', and customerActionRequired true. Its revision history records v1 on 2026-12-06 as 'Information published' and v1.1 on 2026-12-10 adding an FAQ about Exchange SE CU1. The MSRC FAQ says an attacker sends a crafted email to an affected mailbox and that, when a user views it in Outlook on the web, the attacker could execute script in that user's session and read or send mail as that user. The FAQ recommends the Exchange Emergency Mitigation (EM) Service on Exchange SE servers updated to June 2026 or later, or otherwise the Exchange on-premises Mitigation Tool (EOMT) with CVE-2026-42897; it says this is the same mitigation as for CVE-2026-42897 and servers where it remains applied are already mitigated. The FAQ says the mitigation is an emergency mitigation, not a permanent security update, and does not protect OWA sessions in Internet Explorer or Edge in IE mode because there is no Content Security Policy support. It also says installing Exchange SE CU1 does not protect against the flaw; the December 2026 security update must then be installed.</p><p>The Exchange Team blog post (Exchange Team blog), dated 2026-12-06 and updated 2026-12-10, says Microsoft disclosed CVE-2026-145693 on December 6, 2026, affecting Exchange OWA; a specially crafted email and, if the user opens it in OWA and certain interaction conditions are met, arbitrary JavaScript can run in the browser context; and that exploitation has been detected. It says impacted are on-premises Exchange Server Subscription Edition at any update level, Exchange Online is not impacted, and Exchange 2016 and 2019 are out of support and 'permanently vulnerable'. It says the mitigation is identical to the May 2026 CVE-2026-42897 mitigation: Option 1, the EM Service on servers updated to June 2026 or newer; Option 2, EOMT.ps1 -CVE \"CVE-2026-145693\"; and to check with the Exchange Health Checker. It lists known issues once mitigated: OWA Print Calendar not working, inline images possibly not showing, the OWACalendar.Proxy healthset possibly unhealthy, and published calendars possibly returning error 500. It says Microsoft will release a security update for Exchange SE in the future, gives no date, and states no fixed version. No Microsoft Security or Defender blog post about this CVE was found or opened, and the blog's reader comments are not cited.</p><p>Source conflicts, quoted and not reconciled: MSRC and the CVE record title the issue 'Microsoft Exchange Server Spoofing Vulnerability' with impact Spoofing, while the KEV name says cross-site scripting and the KEV text describes script execution that reads or sends mail as the user. MSRC says publiclyDisclosed is 'No' while the Exchange blog says 'Exploitation has been detected' and MSRC says exploited is 'Yes'. The CISA SSVC data says Automatable is 'no' and the CVSS vector has UI:R; neither implies a process on the server.</p><p>Important limit: this CVE is cross-site scripting in Outlook on the web. Per Microsoft, the attacker sends an email; the script runs in the victim's browser session and can read or send mail as that user. It is not server-side code execution, so a successful exploit may leave no Exchange worker process child at all. The two queries below are a generic Exchange-server compromise triage lead (shells, recon tools, or .aspx/.ashx/.asmx files under Exchange web paths). They do not detect this CVE and must not be read as detection. The server-side evidence of this CVE itself would be in mail and IIS/OWA logs, which are not in these tables, and a clean query result is not evidence the CVE was not exploited.</p><p>Both queries were not run. Process and path names below are general Exchange/IIS knowledge, UNVERIFIED against the fetched sources: Exchange worker app pools carry names such as MSExchangeOWAAppPool and MSExchangeECPAppPool, and web paths include \\FrontEnd\\HttpProxy\\owa\\ and \\inetpub\\wwwroot\\aspnet_client\\. Verify them on your own servers first. Query 1 looks for Exchange IIS workers or the Unified Messaging worker starting shells, script hosts or recon tools over the last 14 days; it is scoped to Exchange app pools and also covers UMWorkerProcess.exe, a different angle from the Dec 16 generic w3wp to cmd/powershell hunt and the Dec 18 recon-tool hunt. It uses DeviceProcessEvents columns listed on the Microsoft Learn schema page: Timestamp, DeviceName, FileName, FolderPath, ProcessCommandLine, InitiatingProcessFileName, InitiatingProcessCommandLine, InitiatingProcessParentFileName.</p><pre><code>DeviceProcessEvents\n| where Timestamp &gt; ago(14d)\n| where (InitiatingProcessFileName =~ \"w3wp.exe\" and InitiatingProcessCommandLine has \"MSExchange\")\n    or InitiatingProcessFileName =~ \"UMWorkerProcess.exe\"\n| where FileName in~ (\"cmd.exe\", \"powershell.exe\", \"pwsh.exe\", \"wscript.exe\", \"cscript.exe\", \"mshta.exe\", \"certutil.exe\", \"bitsadmin.exe\", \"rundll32.exe\", \"regsvr32.exe\", \"whoami.exe\", \"net.exe\", \"net1.exe\", \"nltest.exe\", \"ipconfig.exe\", \"tasklist.exe\", \"netstat.exe\")\n| project Timestamp, DeviceName, FileName, FolderPath, ProcessCommandLine, InitiatingProcessFileName, InitiatingProcessCommandLine, InitiatingProcessParentFileName\n| order by Timestamp desc</code></pre><p>Query 2 looks for .aspx, .ashx or .asmx files appearing under Exchange web paths. It projects ActionType without filtering on a value because the DeviceFileEvents schema page does not enumerate ActionType values; the columns used (Timestamp, DeviceName, ActionType, FileName, FolderPath, SHA256, InitiatingProcessFileName, InitiatingProcessCommandLine) are all listed on that page.</p><pre><code>DeviceFileEvents\n| where Timestamp &gt; ago(14d)\n| where FileName endswith \".aspx\" or FileName endswith \".ashx\" or FileName endswith \".asmx\"\n| where FolderPath has_any (\"\\\\FrontEnd\\\\HttpProxy\\\\\", \"\\\\ClientAccess\\\\\", \"\\\\inetpub\\\\wwwroot\\\\aspnet_client\\\\\")\n| project Timestamp, DeviceName, ActionType, FileName, FolderPath, SHA256, InitiatingProcessFileName, InitiatingProcessCommandLine\n| order by Timestamp desc</code></pre><p>False-positive caveats: Exchange cumulative and security updates legitimately write many .aspx files under \\FrontEnd\\HttpProxy\\ and \\ClientAccess\\, so Query 2 will be loud in the week of any patch. Inspect InitiatingProcessFileName: installer or msiexec.exe/Setup.exe writes are expected, a w3wp.exe write is the lead. Exchange health probes, diagnostics and some monitoring or backup agents can run whoami.exe, ipconfig.exe or powershell.exe under an Exchange app pool or UMWorkerProcess.exe; Exchange itself runs PowerShell remoting through w3wp.exe for the Exchange Management Shell and ECP, so powershell.exe from a MSExchangePowerShell/ECP pool can be normal. The EM Service, EOMT and the Exchange Health Checker (EOMT.ps1) run PowerShell on the server when an admin applies the mitigation; those are not compromise.</p><p>Baseline caveat: no baseline was built. Before judging a hit, list the distinct InitiatingProcessCommandLine and FileName/ProcessCommandLine pairs for the same server over a quiet 30 days and treat only a new pair, a burst of several tools within seconds from one worker, or any .aspx written by w3wp.exe as the lead. A clean result is not evidence the CVE was not exploited: it is client-side script and the server may show nothing. Pair these with the mitigation check (Exchange Health Checker, from the blog) and OWA/IIS log review, which are outside these tables.</p>",
+    "links": [
+      {
+        "label": "CISA KEV JSON feed, catalog 2026.12.11",
+        "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json"
+      },
+      {
+        "label": "MITRE CVE record for CVE-2026-145693",
+        "url": "https://cveawg.mitre.org/api/cve/CVE-2026-145693"
+      },
+      {
+        "label": "MSRC vulnerability API record for CVE-2026-145693",
+        "url": "https://api.msrc.microsoft.com/sug/v2.0/en-US/vulnerability/CVE-2026-145693"
+      },
+      {
+        "label": "Exchange Team blog, December 6, 2026, updated December 10, 2026: addressing CVE-2026-145693",
+        "url": "https://techcommunity.microsoft.com/blog/exchange/addressing-the-exchange-server-december-2026-vulnerability-cve-2026-145693/4579588"
+      },
+      {
+        "label": "Microsoft Learn: DeviceProcessEvents table",
+        "url": "https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-deviceprocessevents-table"
+      },
+      {
+        "label": "Microsoft Learn: DeviceFileEvents table",
+        "url": "https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-devicefileevents-table"
+      }
+    ]
+  },
+  {
+    "date": "2026-12-20",
+    "title": "Today on the range",
+    "summary": "Open the latest published hunt and see the most recent range change in one place.",
+    "body_html": "<p>The range overview now links to the latest public hunt and shows how many hunts are staged. Only published hunts get a title and link. Dates show when each item changed.</p>",
+    "links": [
+      {
+        "label": "Today on the range",
+        "url": "/range/#today"
+      }
+    ]
+  },
+  {
+    "date": "2026-12-20",
+    "title": "Hunt of the day: Veeam Service Provider Console path traversal CVE-2026-58072",
+    "summary": "A DeviceFileEvents file-creation triage lead for the Veeam Service Provider Console management server over the last 14 days. CVE-2026-58072 is an arbitrary file write on the management server that can lead to remote code execution; the query does not detect it.",
+    "body_html": "<p>CISA's Known Exploited Vulnerabilities catalog (KEV JSON feed), catalog version 2026.12.16, released 2026-12-16T20:17:57.528Z and containing 1850 records, lists CVE-2026-58072 as 'Veeam Service Provider Console Path Traversal Vulnerability' from Veeam, product Service Provider Console. The entry has dateAdded 2026-12-16, dueDate 2026-12-19, forensicTriage Yes, knownRansomwareCampaignUse Unknown, and CWE-22. The feed's newest dateAdded is 2026-12-16 (22 records); no record in the feed has a dateAdded of 2026-12-17 or later. The KEV short description says a path traversal could allow an attacker to write arbitrary files to the management server, potentially resulting in remote code execution. The KEV notes link to Veeam KB4893 plus BOD 26-04, Forensics Triage Requirements, and NVD; the BOD 26-04 pages and NVD content were not opened for this hunt. CISA's December 16, 2026 alert (opened) says CISA added 22 vulnerabilities to the KEV catalog based on evidence of active exploitation and includes CVE-2026-58072 and CVE-2026-58073.</p><p>The CVE Program record (CVE record), assigner hackerone, state PUBLISHED, gives dateReserved 2026-06-28T15:00:00.720Z, datePublished 2026-08-04T15:56:03.652Z, dateUpdated 2026-12-16T20:58:25.725Z. The description says 'A vulnerability in Veeam Service Provider Console allowing arbitrary file write on the management server, which can lead to remotecode execution.' (the spelling 'remotecode' is quoted as written), CWE-22. Affected: vendor Veeam, product Service Provider Console, defaultStatus unaffected, version 0 affected, lessThan 9.3, versionType semver. CNA CVSS 4.0 base score 9.0 CRITICAL, vector CVSS:4.0/AV:N/AC:L/AT:P/PR:L/UI:N/VC:H/VI:H/VA:H/SC:H/SI:H/SA:H. CISA ADP SSVC: Exploitation active, Automatable no, Technical Impact total, version 2.0.3, timestamp 2026-12-16T18:36:53.021691Z; ADP dateUpdated 2026-12-16T20:58:25.725Z. No CPE and no operating-system field in the CNA container.</p><p>Veeam KB4893, 'Vulnerabilities Resolved in Veeam Service Provider Console 9.3', published 2026-08-04 and last modified 2026-08-05, says all vulnerabilities in the article affect Veeam Service Provider Console 9.2.1.33875 and all earlier version 9 builds, resolved in 9.3.0.35057. For CVE-2026-58072 it says 'allowing arbitrary file write on the management server, which can lead to remote code execution', severity Critical, CVSS v4.0 9.0 with the same vector as the CNA, reported through HackerOne. For CVE-2026-58073 it says an unauthenticated attacker can impersonate a managed agent and obtain that agent's credentials, CVSS v4.0 9.5. KB4893 does not say the vulnerabilities are being exploited, and does not name a process, a directory, a dropped filename, or an authentication prerequisite beyond what the CVSS vector encodes. The opened deployment guide is labeled Veeam Service Provider Console 9.4; for the console machine it lists only 64-bit Windows Server 2025, 2022, 2019, 2016, Windows 11 (from 23H2), and Windows 10 (22H2, LTSC 2021), says Server Core is not supported, and lists Internet Information Services (IIS) 7.0 or later as required software. The same page's Management Agents section lists Windows, Linux, and macOS; that is the agent, not the management server named in the CVE.</p><p>N-able's 2026-12-04 write-up calls VSPC the Windows console MSPs use to manage backups, says consoles on 9.3.0.35057 or later are not affected, and says the exposed population is 9.2.1.33875 or earlier; it says Veeam Backup &amp; Replication is not affected. N-able says for CVE-2026-58072, 'An attacker with agent privileges writes arbitrary files on the management server. This can lead to remote code execution.' and scores it 9.0. N-able says the two flaws can be chained, 'allowing unauthenticated attackers to impersonate a managed backup agent. This impersonation allows file writes and code execution on the Veeam console.' Veeam KB4893 does not describe this chain. N-able's write-up also describes lab testing in which new or changed files in C:\\inetpub\\wwwroot are a web shell drop location and w3wp.exe spawning script interpreters such as cmd.exe or powershell.exe is code execution as the IIS application pool identity. Those artifacts are N-able's description of lab testing, not statements in KB4893. N-able places console log artifacts under %ProgramData%\\Veeam\\Veeam Availability Console\\Log\\; those logs are outside DeviceFileEvents and DeviceProcessEvents.</p><p>Important limit: this is an arbitrary file write on the management server that can lead to remote code execution. Veeam's CVE record and KB4893 CVSS vector is PR:L and AT:P; the KEV sentence does not say unauthenticated, and CVE-2026-58073 is the separate unauthenticated flaw that steals an agent credential. The query below does not detect CVE-2026-58072. It is a file-creation triage lead on the Veeam console host: it looks for a narrow set of script and executable filenames created by w3wp.exe under \\inetpub\\wwwroot\\ or under a path containing \\Veeam\\. An arbitrary file write under any other name, a write outside those folders, credential theft, and code execution that stays inside the existing worker process all miss it. w3wp.exe and C:\\inetpub\\wwwroot are N-able's description of lab testing, not statements in KB4893; Veeam does not name a process, a directory, or a dropped filename. The query was not run. A clean result is not evidence the CVE was not exploited.</p><p>Same-day KEV records passed over: CVE-2026-145705 (Windows HTTP.sys) is an unauthenticated out-of-bounds read that discloses process memory (CWE-125), forensicTriage No, and a memory disclosure does not leave a process or file artifact; DeviceTvmSoftwareVulnerabilities can show exposure, not exploitation. CVE-2026-131524 (Cisco Secure Firewall ASA and FTD) is unauthenticated remote code execution with forensicTriage Yes, but the affected devices are firewall appliances with no Defender for Endpoint sensor. CVE-2026-142383 (FortiWeb) is a GUI path traversal that can run requests as an administrator, but FortiWeb is a web-application firewall appliance, not a Windows or Linux Defender host.</p><p>Source conflicts, quoted and not reconciled: the CNA says version 0 is affected with lessThan 9.3, while KB4893 says 9.2.1.33875 and all earlier version 9 builds, resolved in 9.3.0.35057; N-able says 9.3.0.35057 or later is not affected. The CNA description writes 'remotecode' as one word; KB4893 and the KEV text say 'remote code execution'. The CVSS vector has PR:L and AT:P while N-able describes a chain with CVE-2026-58073 as unauthenticated code execution; KB4893 does not describe the chain and the KEV text does not say unauthenticated. KB4893 does not mention exploitation; CISA SSVC says Exploitation active and the December 16 alert cites evidence of active exploitation. The CVE record and KB4893 say 'management server' and do not name Windows; the opened deployment guide is the 9.4 edition and requires Windows and IIS for the console machine, while the 9.2-era requirements page was not opened.</p><p>The DeviceFileEvents query below uses columns listed on the Microsoft Learn DeviceFileEvents schema page: Timestamp, DeviceName, ActionType, FileName, FolderPath, SHA1, SHA256, InitiatingProcessFileName, InitiatingProcessCommandLine. The schema page says SHA256 is usually not populated and to use SHA1 when available; it does not enumerate ActionType values, so the query projects ActionType and does not filter on a value. DeviceProcessEvents was opened but no column from that table is used. False-positive caveats: any IIS server, including servers that do not run Veeam Service Provider Console, can match the \\inetpub\\wwwroot\\ arm when w3wp.exe creates one of those filenames; N-able limits the web-shell observation to consoles where the Web UI and Server components share a host. Installing or upgrading Veeam Service Provider Console, including the move to 9.3.0.35057, writes executables under Veeam directories, so the \\Veeam\\ arm will be loud on patch day; a setup process that is not w3wp.exe does not match the initiator filter, but a web worker that writes one of these extensions still does. Read SHA1 first because SHA256 is usually not populated. ActionType is projected and not filtered.</p><pre><code>DeviceFileEvents\n| where Timestamp &gt; ago(14d)\n| where InitiatingProcessFileName =~ \"w3wp.exe\"\n| where FolderPath has \"\\\\inetpub\\\\wwwroot\\\\\" or FolderPath has \"\\\\Veeam\\\\\"\n| where FileName endswith \".aspx\" or FileName endswith \".ashx\" or FileName endswith \".asmx\" or FileName endswith \".ps1\" or FileName endswith \".exe\"\n| project Timestamp, DeviceName, ActionType, FileName, FolderPath, SHA1, SHA256, InitiatingProcessFileName, InitiatingProcessCommandLine\n| order by Timestamp desc</code></pre><p>Baseline caveat: no baseline was built. Before judging a hit, list the distinct FolderPath and FileName pairs for w3wp.exe on that server over a quiet 30 days. Treat a new .aspx, .ashx, .asmx, .ps1, or .exe under \\inetpub\\wwwroot\\ from w3wp.exe as the lead. A file under \\Veeam\\ needs the same comparison, because updates belong there. A clean result is not evidence the CVE was not exploited: the vulnerability is an arbitrary file write, and a file outside this name list or this folder list will not appear. Pair the lead with the build check in KB4893 (9.3.0.35057 or later). Console log review is outside these tables.</p>",
+    "links": [
+      {
+        "label": "CISA KEV JSON feed, catalog 2026.12.16",
+        "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json"
+      },
+      {
+        "label": "CISA alert, December 16, 2026: CISA adds 22 known exploited vulnerabilities to catalog",
+        "url": "https://www.cisa.gov/news-events/alerts/2026/12/16/cisa-adds-22-known-exploited-vulnerabilities-catalog"
+      },
+      {
+        "label": "MITRE CVE record for CVE-2026-58072",
+        "url": "https://cveawg.mitre.org/api/cve/CVE-2026-58072"
+      },
+      {
+        "label": "Veeam KB4893: Vulnerabilities Resolved in Veeam Service Provider Console 9.3",
+        "url": "https://www.veeam.com/kb4893"
+      },
+      {
+        "label": "Veeam Service Provider Console 9.4 deployment guide: system requirements",
+        "url": "https://helpcenter.veeam.com/docs/vac/deployment/system_requirements.html"
+      },
+      {
+        "label": "N-able write-up, December 4, 2026: reported exploitation of unpatched Veeam Service Provider Console servers",
+        "url": "https://www.n-able.com/blog/reported-exploitation-of-unpatched-veeam-service-provider-console-servers-heres-what-to-know"
+      },
+      {
+        "label": "Microsoft Learn: DeviceFileEvents table",
+        "url": "https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-devicefileevents-table"
+      }
+    ]
+  },
+  {
+    "date": "2026-12-21",
+    "title": "Hunt of the day: ONLYOFFICE Workspace Mono ViewState remote code execution CVE-2026-142119",
+    "summary": "A DeviceProcessEvents process-lineage triage lead for ONLYOFFICE Workspace on Linux/Mono over the last 14 days. CVE-2026-142119 is an unauthenticated remote code execution issue in ONLYOFFICE Workspace on Mono; the query does not detect it.",
+    "body_html": "<p>CISA's Known Exploited Vulnerabilities catalog (KEV JSON feed), catalog version 2026.12.16, released 2026-12-16T20:17:57.528Z and containing 1850 records, lists CVE-2026-142119 as 'ONLYOFFICE Workspace Insufficient Verification of Data Authenticity Vulnerability' from ONLYOFFICE, product Workspace. The entry has dateAdded 2026-12-15, dueDate 2026-12-18, forensicTriage Yes, knownRansomwareCampaignUse Unknown, and CWE-345 and CWE-502. The feed's newest dateAdded is 2026-12-16 (22 records); no record in the feed has a dateAdded of 2026-12-17 or later, and no record has a dateAdded of 2026-12-12, 2026-12-13, or 2026-12-14. The KEV short description says the issue affects Linux deployments running on Mono: the authentication page does not validate ViewState integrity, and an unauthenticated remote attacker can execute arbitrary commands with the privileges of the ONLYOFFICE service account. The KEV notes link to the ONLYOFFICE 12.9 blog, BOD 26-04, the Forensics Triage Requirements page, and NVD; the BOD 26-04 page and NVD content were not opened for this hunt. CISA's December 15, 2026 alert (opened) says CISA added CVE-2026-123903 and CVE-2026-142119 to the KEV catalog. CISA's December 16, 2026 alert (opened) says CISA added 22 vulnerabilities and lists CVE-2026-58072 among them; it does not list CVE-2026-142119.</p><p>The CVE Program record (CVE record), assigner airbus, state PUBLISHED, gives datePublished 2026-12-07T08:32:33.944Z, record dateUpdated 2026-12-16T04:55:21.688Z, and CNA dateUpdated 2026-12-07T08:32:33.944Z. The title is 'Unauthenticated Remote Code Execution Through ASP.NET ViewState'. The CNA description matches the KEV command-execution sentence. Affected is OnlyOffice Workspace on platform 'Linux/Mono deployements' (spelling quoted as written), versions 1.0 through 12.8.0 inclusive; 12.9.0 is unaffected. CNA CVSS 3.1 base score is 9.8 CRITICAL, vector CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H, with CWE-345 and CWE-502. The solution text says to upgrade to 12.9.0 or later. The finders are Mattéo Ricordeau, Airbus Security Lab, and Eric Taylor, Barricade Cyber Solutions. The only CNA reference is the 12.9 blog. CISA ADP SSVC is Exploitation active, Automatable yes, Technical Impact total, role CISA Coordinator, version 2.0.3, timestamp 2026-12-15T00:00:00+00:00; KEV dateAdded is 2026-12-15 and ADP dateUpdated is 2026-12-16T04:55:21.688Z. The CISA ADP references the Barricade advisory and the KEV catalog URL.</p><p>The ONLYOFFICE vendor blog, byline 18 November 2026, says Workspace v12.9.0 turns on ViewState MAC validation for portals running on Mono, and a unique key is created automatically the first time the portal starts. It also says each installation gets its own secret key for authentication tokens, and that Docker deployments limit the service account to restarting specific services. The vendor blog does not name CVE-2026-142119, does not say the flaw was exploited, and does not give a process, file, or registry artifact. Barricade's advisory, dated 10 December 2026, says Community Server before 12.9.0 on Mono (Linux packages and the onlyoffice/communityserver image) is pre-authentication remote code execution. It says Web.config ships enableViewStateMac='false' and no machineKey; .NET Framework 4.5.2 and later ignore that setting, while Mono does not, and Mono deserializes __VIEWSTATE with BinaryFormatter. A public gadget chain becomes command execution as the ONLYOFFICE application user; DocSpace 3.7.2 is not affected. Barricade says the fix is in Workspace / Community Server 12.9.0, which it dates to 16 November 2026, with exploitation confirmed on 12.8.0.1971; the vulnerable setting is present in tags v9.6.0 through v12.8. It says 12.9.0 sets enableViewStateMac='true' and loads the key from web.machinekey.config.</p><p>Barricade describes one October 2026 intrusion on a Docker host: unauthenticated POSTs to /Auth.aspx, 20 __VIEWSTATE payloads using TypeConfuseDelegate adapted to run /usr/bin/env sh -c, a second variant that wrote files, a web shell under the web root, configuration files copied into the web root, then curl of a reverse SSH client to /tmp/.ol219. They found no container escape and no host persistence, and they are not publishing the payloads. Barricade's hunting line, used for the query below, is the Mono web worker (HyperFastCgi or mono) spawning sh, env, curl, wget, or any binary from /tmp. The single-case indicators in that write-up (another actor will differ) are 46.8.102[.]144:443, SHA-256 54d11e4b80f0ad7c1e4491920acaad1c43cfc42658102872d10c3ed6d85ae97a, and path /tmp/.ol219.</p><p>Important limit: this is a triage lead, not a detection of CVE-2026-142119. A match does not prove this CVE was used. It shows a Mono web worker starting a shell or a download tool, which is the process lineage Barricade describes. A server upgraded to 12.9.0 can still show these events if an attacker already had a shell. An unpatched server can be exploited without any of these child processes appearing (a gadget that only writes a file, or a web shell that is never executed as a separate process). The query does not cover the ViewState POST to /Auth.aspx, the HTTP 500 burst, or any web-log field, because those are not in DeviceProcessEvents. It does not cover file writes Barricade names (new .aspx, .ashx, .txt, or .config under /var/www/onlyoffice/, including a lowercase web.config), which would be DeviceFileEvents. It does not detect a binary started from /tmp whose file name is not in the list: the implant path /tmp/.ol219 is not matched unless mono is its parent and the file name is one of sh, bash, env, curl, or wget. It does not detect a shell whose parent is env rather than mono: the gadget Barricade recovered ran /usr/bin/env sh -c, so the direct child of mono is env and the sh grandchild is outside this one-level filter. It does not cover activity inside a container on a host that has no Defender for Endpoint sensor. It does not cover ONLYOFFICE on .NET Framework 4.5.2 or later, or DocSpace, which Barricade says are not this bug. The single-case IP and hash are intentionally not in the query because Barricade says another attacker will use different infrastructure.</p><p>Same-day KEV records and nearby records passed over: CVE-2026-58072 and CVE-2026-58073 are the Veeam Service Provider Console pair; CVE-2026-145705 is a Windows HTTP.sys out-of-bounds read with forensicTriage No; CVE-2026-120017 is a SAP NetWeaver SAML authentication bypass that Onapsis describes in ICM or Web Dispatcher HTTP logs and ABAP logon records, with no process, file, or registry artifact; CVE-2026-86934 is a FileMaker Server authorization bypass to the XML web publishing interface; and the remaining 2026-12-16 records were passed over as appliance or firewall issues, browser or memory bugs, or application authentication or data-access issues with no process, file, or registry artifact in a page opened this run. CVE-2026-123903 (dateAdded 2026-12-15) is a vCenter vmdir authentication bypass whose KEV text is privileged directory operations, administrator account creation, and SSO data, with no host process artifact named in a page opened this run. Release-date conflict, quoted and not reconciled: the vendor byline is 18 November 2026, while Barricade says the fix shipped 16 November 2026.</p><p>The DeviceProcessEvents query below uses columns listed on the Microsoft Learn DeviceProcessEvents schema page: Timestamp, DeviceName, FileName, FolderPath, ProcessCommandLine, InitiatingProcessFileName, InitiatingProcessCommandLine. The schema page says InitiatingProcessFileName is the name of the process file that initiated the event and that the table is populated by Defender for Endpoint; it does not say the table is Windows-only. Windows-only columns on that page (integrity level, SID, session) are not used. HyperFastCgi is included because Barricade names it next to mono; in~ is case-insensitive, so the Linux process name hyperfastcgi matches. False-positive caveats: any Mono application that legitimately starts curl or a shell can match. Baseline per device: a new InitiatingProcessCommandLine plus ProcessCommandLine pair, or several of these tools within seconds from one worker, is the lead; a single curl from a known update job is not. The query was not run. A clean result is not evidence the CVE was not exploited.</p><pre><code>DeviceProcessEvents\n| where Timestamp &gt; ago(14d)\n| where InitiatingProcessFileName in~ (\"mono\", \"HyperFastCgi\")\n| where FileName in~ (\"sh\", \"bash\", \"env\", \"curl\", \"wget\")\n| project Timestamp, DeviceName, FileName, FolderPath, ProcessCommandLine, InitiatingProcessFileName, InitiatingProcessCommandLine</code></pre><p>Baseline was not built. Before judging a hit, list the distinct InitiatingProcessCommandLine and ProcessCommandLine pairs for mono and HyperFastCgi on that host over a quiet 30 days. A match on a server that does not run ONLYOFFICE, or a known update job that starts curl, is not the lead. Pair the lead with the build check: 12.9.0 or later is fixed per the CNA and Barricade. DeviceFileEvents and web logs are outside this query.</p>",
+    "links": [
+      {
+        "label": "CISA KEV JSON feed, catalog 2026.12.16",
+        "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json"
+      },
+      {
+        "label": "CISA alert, December 15, 2026: CISA adds two known exploited vulnerabilities to catalog",
+        "url": "https://www.cisa.gov/news-events/alerts/2026/12/15/cisa-adds-two-known-exploited-vulnerabilities-catalog"
+      },
+      {
+        "label": "CISA alert, December 16, 2026: CISA adds 22 known exploited vulnerabilities to catalog",
+        "url": "https://www.cisa.gov/news-events/alerts/2026/12/16/cisa-adds-22-known-exploited-vulnerabilities-catalog"
+      },
+      {
+        "label": "MITRE CVE record for CVE-2026-142119",
+        "url": "https://cveawg.mitre.org/api/cve/CVE-2026-142119"
+      },
+      {
+        "label": "ONLYOFFICE blog: ONLYOFFICE Workspace 12.9",
+        "url": "https://www.onlyoffice.com/blog/2026/11/onlyoffice-workspace-12-9"
+      },
+      {
+        "label": "Barricade Cyber Solutions advisory: ONLYOFFICE Community Server ViewState RCE",
+        "url": "https://barricadecyber.com/onlyoffice-community-server-viewstate-rce/"
+      },
+      {
+        "label": "Onapsis blog: CVE-2026-120017 SAP NetWeaver SAML auth bypass",
+        "url": "https://onapsis.com/blog/cve-2026-120017-sap-netweaver-saml-auth-bypass/"
+      },
+      {
+        "label": "Microsoft Learn: DeviceProcessEvents table",
+        "url": "https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-deviceprocessevents-table"
+      }
+    ]
+  },
+  {
+    "date": "2026-12-22",
+    "title": "Hunt of the day: Rejetto HFS session forgery to command execution CVE-2026-61500",
+    "summary": "A DeviceProcessEvents process-lineage triage lead for Rejetto HFS on Windows/Linux over the last 14 days. CVE-2026-61500 is an unauthenticated session-forgery-to-command-execution issue in HFS 3.0.0 inclusive to 3.2.1 exclusive; the query is a process-lineage triage lead that does not detect the exploit itself.",
+    "body_html": "<p>CISA's Known Exploited Vulnerabilities catalog (KEV JSON feed), catalog version 2026.12.16, released 2026-12-16T20:17:57.528Z and containing 1850 records, lists CVE-2026-61500 as 'Rejetto HTTP File Server (HFS) Use of Cryptographically Weak Pseudo-Random Number Generator (PRNG) Vulnerability' from Rejetto, product HTTP File Server (HFS). The entry has dateAdded 2026-11-30, dueDate 2026-12-03, forensicTriage Yes, knownRansomwareCampaignUse Unknown, and CWE-338. The KEV short description says an unauthenticated remote attacker can recover the session-cookie signing key from predictable values in login responses, forge an administrator session cookie, and execute arbitrary code via the server_code configuration feature. The KEV notes link the HFS v3.2.1 GitHub release, BOD 26-04, the Forensics Triage Requirements page, and NVD; the BOD 26-04 page and NVD were not opened for this hunt. CISA's November 30, 2026 alert (opened) says CISA added two vulnerabilities based on evidence of active exploitation, CVE-2026-61500 and CVE-2026-125160. The feed's newest dateAdded is 2026-12-16; no record in the feed has a dateAdded of 2026-12-17 or later, and no record has a dateAdded of 2026-12-08, 2026-12-12, 2026-12-13, or 2026-12-14. The header count was not re-counted record by record.</p><p>The CVE Program record (CVE record), assigner VulnCheck, state PUBLISHED, gives dateReserved 2026-07-10T15:43:36.625Z, datePublished 2026-07-13T17:21:55.747Z, record dateUpdated 2026-12-01T19:38:34.840Z, CNA dateUpdated 2026-10-01T15:20:09.180Z, and datePublic 2026-07-13T00:00:00.000Z. The title is 'Rejetto HFS &lt; 3.2.1 Session Forgery via Predictable Signing Key'. The CNA description matches the KEV sentence. Affected is vendor rejetto, product hfs, defaultStatus affected, version 3.0.0 lessThan 3.2.1, versionType semver, packageURL pkg:github/rejetto/hfs; CPE cpe:2.3:a:rejetto:http_file_server:*:*:*:*:*:*:*:* from 3.0.0 inclusive to 3.2.1 exclusive. CNA CVSS 4.0 is 9.3 CRITICAL, vector CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N. CVSS 3.1 is 9.8 CRITICAL, vector CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H. CWE-338. Finder: Zach Hanley (@hacks_zach) of Horizon3.ai, in collaboration with Claude and Anthropic Research. The CNA references are the v3.2.1 release and the VulnCheck advisory. CISA ADP SSVC is Exploitation active, Automatable yes, Technical Impact total, role CISA Coordinator, version 2.0.3, timestamp 2026-11-30T20:42:11.188411Z; KEV dateAdded is 2026-11-30 and ADP dateUpdated is 2026-12-01T19:38:34.840Z. The ADP references the GreyNoise blog and the KEV catalog URL. The live AInventor sitemap and live strip opened this run do not list CVE-2026-61500.</p><p>GitHub release v3.2.1 has published_at 2026-07-13T15:31:17Z, a separate timestamp from the CVE datePublished 2026-07-13T17:21:55.747Z and the KEV dateAdded 2026-11-30. The release says 'Multiple security vulnerabilities have been found in all previous versions, potentially allowing an attacker to gain administrative access to HFS.' It thanks Zach Hanley of Horizon3.ai, in collaboration with Claude and Anthropic Research. The GitHub release does not name CVE-2026-61500, does not say the flaw was exploited, and does not give a process, file, or registry artifact. The GitHub API names the release assets hfs-linux-arm64-3.2.1.zip, hfs-linux-x64-3.2.1.zip, hfs-mac-arm64-3.2.1.zip, hfs-mac-x64-3.2.1.zip, and hfs-windows-x64-3.2.1.zip; the zips were not opened, so the process image name inside them is not stated. The README at tag v3.2.0 says 'Unzip and launch the hfs file.' It lists Windows, Linux, macOS, FreeBSD, and Android; the minimum Windows version is 10 or Server 2019; if the packaged binary is not used, install Node.js 18 to 24 and run the hfs package through npx (latest tag). The README does not name node.exe or hfs.exe, or say which file name a Defender sensor records.</p><p>The VulnCheck advisory, dated 7/13/2026, gives the same description, severity critical, CVSS 4.0 9.3 with the same vector, HFS &gt;= 3.0.0, &lt; 3.2.1, CWE-338, and the same finder credit; it says the advisory is in the VulnCheck KEV database and does not name a process, file, or registry artifact. GreyNoise, byline November 23, 2026, says GT13 compromised an HFS server with CVE-2026-61500: posts to the login endpoint returned sid values drawn from Math.random(); the actor reconstructed the signing key, forged an admin session cookie, and logged in as admin without a password. On 2026-10-05 the actor installed HFS middleware hooks that issue commands and appended an SSH key to /root/.ssh/authorized_keys. On 2026-10-08 an HFS command hook ran uname -a; df -h / | tail -1; whoami. On 2026-10-19 the actor reused server_code to try to download a Linux implant GreyNoise calls ZULT; the download failed, and the actor invoked curl and checked running processes. GreyNoise does not name the process image of HFS (hfs, node, or anything else). GreyNoise's single-campaign infrastructure indicators are intentionally not in the query.</p><p>Important limit: this is a process-lineage triage lead, not a detection of CVE-2026-61500. A match does not prove this CVE was used. It shows a process whose file name is hfs or hfs.exe, or a Node process whose command line or folder path contains hfs, starting a shell, curl, or uname, or starting any process whose command line contains uname -a or authorized_keys. That is the command and file activity GreyNoise describes, attached to the file name in the HFS README. A server upgraded to 3.2.1 can still show these events if an attacker already had a shell. An unpatched server can be exploited without any of these child processes appearing, if server_code only runs inside the HFS process. The query is not a vendor detection and was not run. It does not cover the login posts, the forged session cookie, or HTTP fields, because those are not in DeviceProcessEvents. It does not cover server_code or a middleware hook that never starts a child process. It does not cover the file write of /root/.ssh/authorized_keys itself; that would be DeviceFileEvents, which this query does not use. It does not cover a child whose file name is not sh, bash, curl, or uname and whose command line contains neither uname -a nor authorized_keys. It does not cover a Node process whose command line and folder path do not contain hfs; a renamed binary is not covered except for the file names hfs and hfs.exe. It does not cover the process image inside hfs-windows-x64-3.2.1.zip, which was not opened; if that image is not named hfs.exe, Windows packaged builds miss the file-name test. It does not cover activity inside a container or on a host that has no Defender for Endpoint sensor; the schema page says the table is populated by Defender for Endpoint. It does not check the HFS version, so builds outside the CVE range can match. Any other hfs-named or Node tool that legitimately starts curl or a shell can match; baseline per device is a new InitiatingProcessCommandLine plus ProcessCommandLine pair, or uname -a and curl within a short window from one HFS parent, while a single curl from a known update job is not the lead.</p><p>Records passed over: CVE-2026-58072 is already the Dec 20 candidate; CVE-2026-58073 is the same Veeam Service Provider Console pair; CVE-2026-145705 is a Windows HTTP.sys memory-disclosure bug with forensicTriage No; CVE-2026-120017 is a SAP NetWeaver SAML authentication bypass with no process, file, or registry artifact named in a page opened this run; CVE-2026-86934 is a FileMaker Server authorization bypass to the XML web publishing interface; CVE-2026-41225, CVE-2026-131524, CVE-2026-142383, and CVE-2022-0342 are appliance or firewall issues; the remaining 2026-12-16 records are browser, memory, or application authentication or data-access issues with no process, file, or registry artifact in a page opened this run. CVE-2026-123903 (dateAdded 2026-12-15) is a vCenter vmdir authentication bypass whose KEV text is privileged directory operations, administrator account creation, and SSO data, with no host process, file, or registry artifact named in a page opened this run; the Broadcom vCenter advisory was not opened. CVE-2026-80325 (PingIDM, dateAdded 2026-12-04) is newer than this pick; the CVE record opened this run says an authenticated user can use policy object validation to execute arbitrary scripts on the IDM server, and it does not name an OS process, file, or registry artifact; the Ping support article was not opened. CVE-2026-125160, TYPO3 CMS information disclosure with forensicTriage No, is in the same CISA alert as the pick. Already-used records checked in the candidate include CVE-2026-58072, CVE-2026-142119, CVE-2026-142748, CVE-2026-145693, CVE-2026-52910, CVE-2026-140097, CVE-2026-136858, CVE-2026-147577, CVE-2026-105519, and CVE-2026-0342. The Horizon3 disclosure was not opened (the URL returned a browser check), and no claim is taken from it. NVD, the inside of hfs-windows-x64-3.2.1.zip, and every other vendor page for a passed-over CVE were not opened.</p><p>The DeviceProcessEvents query uses the columns shown below, including InitiatingProcessFolderPath. The Microsoft Learn schema page opened for this hunt lists the table and says InitiatingProcessFileName is the name of the process file that initiated the event; it also says the table is populated by Defender for Endpoint. It does not say the table is Windows-only. Windows-only columns on that page (integrity level, SID, session) are not used. in~ is case-insensitive. hfs.exe and node.exe are included because the README names an hfs file and a Node.js install path, and Windows process names keep an .exe suffix. The zip was not opened, so a Windows image with a different file name will not match on the file-name test. has is a substring test. The query was not run. A clean result is not evidence the CVE was not exploited.</p><pre><code>DeviceProcessEvents\n| where Timestamp &gt; ago(14d)\n| where InitiatingProcessFileName in~ (\"hfs\", \"hfs.exe\")\n    or (InitiatingProcessFileName in~ (\"node\", \"node.exe\") and InitiatingProcessCommandLine has \"hfs\")\n    or InitiatingProcessFolderPath has \"hfs\"\n| where FileName in~ (\"sh\", \"bash\", \"curl\", \"uname\")\n    or ProcessCommandLine has \"uname -a\"\n    or ProcessCommandLine has \"authorized_keys\"\n| project Timestamp, DeviceName, FileName, FolderPath, ProcessCommandLine, InitiatingProcessFileName, InitiatingProcessCommandLine</code></pre><p>Baseline was not built. Before judging a hit, list the distinct InitiatingProcessCommandLine and ProcessCommandLine pairs for hfs and node on that host over a quiet 30 days. A match on a server that does not run HFS, or a known update job that starts curl, is not the lead. Pair the lead with the build check: the CNA range is HFS 3.0.0 inclusive to 3.2.1 exclusive. DeviceFileEvents and web logs are outside this query.</p>",
+    "links": [
+      {
+        "label": "CISA KEV JSON feed, catalog 2026.12.16",
+        "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json"
+      },
+      {
+        "label": "CISA alert, November 30, 2026: CISA adds two known exploited vulnerabilities to catalog",
+        "url": "https://www.cisa.gov/news-events/alerts/2026/11/30/cisa-adds-two-known-exploited-vulnerabilities-catalog"
+      },
+      {
+        "label": "MITRE CVE record for CVE-2026-61500",
+        "url": "https://cveawg.mitre.org/api/cve/CVE-2026-61500"
+      },
+      {
+        "label": "GitHub release: Rejetto HFS v3.2.1",
+        "url": "https://github.com/rejetto/hfs/releases/tag/v3.2.1"
+      },
+      {
+        "label": "GitHub API: Rejetto HFS v3.2.1 release",
+        "url": "https://api.github.com/repos/rejetto/hfs/releases/tags/v3.2.1"
+      },
+      {
+        "label": "VulnCheck advisory: Rejetto HFS session forgery via predictable signing key",
+        "url": "https://www.vulncheck.com/advisories/rejetto-hfs-session-forgery-via-predictable-signing-key"
+      },
+      {
+        "label": "GreyNoise: Check Point Security Management servers intrusion campaign",
+        "url": "https://www.greynoise.io/blog/check-point-security-management-servers-intrusion-campaign"
+      },
+      {
+        "label": "Rejetto HFS README at tag v3.2.0",
+        "url": "https://raw.githubusercontent.com/rejetto/hfs/v3.2.0/README.md"
+      },
+      {
+        "label": "Microsoft Learn: DeviceProcessEvents table",
+        "url": "https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-deviceprocessevents-table"
+      },
+      {
+        "label": "MITRE CVE record for CVE-2026-80325, PingIDM",
+        "url": "https://cveawg.mitre.org/api/cve/CVE-2026-80325"
+      },
+      {
+        "label": "AInventor sitemap",
+        "url": "https://ainventor.dev/sitemap.xml"
+      },
+      {
+        "label": "AInventor live strip",
+        "url": "https://ainventor.dev/live/strip.json"
+      }
+    ]
+  },
+  {
+    "date": "2026-12-23",
+    "title": "Hunt of the day: Drupal core installer left reachable CVE-2026-136716",
+    "summary": "A DeviceFileEvents file-event triage lead for Drupal's install.php on Windows/Linux over the last 14 days. CVE-2026-136716 is an access bypass in Drupal core installer states; the query is a file-event triage lead that does not detect exploitation itself.",
+    "body_html": "<p>CISA's Known Exploited Vulnerabilities catalog (KEV JSON feed), catalog version 2026.12.17, released 2026-12-17T20:04:47.4534Z and containing a header count of 1853 records, lists CVE-2026-136716 as 'Drupal Core Improper Check for Unusual or Exceptional Conditions Vulnerability' from Drupal, product Core. The entry has dateAdded 2026-11-27, dueDate 2026-11-30, forensicTriage Yes, knownRansomwareCampaignUse Unknown, and CWE-754. The KEV short description says an unauthenticated remote attacker can take over a site via the exposed Drupal installer when the site is in one of the affected unusual or incomplete installation states. The KEV notes link SA-CORE-2026-019, BOD 26-04, the Forensics Triage Requirements page, and NVD; BOD 26-04 and NVD were not opened for this hunt. CISA's December 17, 2026 alert (opened) says CISA added three vulnerabilities based on evidence of active exploitation, CVE-2026-133146, CVE-2026-151754, and CVE-2026-154269. The feed's newest dateAdded is 2026-12-17; no record in the feed has a dateAdded of 2026-12-18 or later, and no record has a dateAdded of 2026-11-28 or 2026-11-29. Three records were added on 2026-12-17. The header count was not re-counted record by record.</p><p>The CVE Program record (CVE record), assigner drupal, state PUBLISHED, gives dateReserved 2026-11-25T08:03:29.957Z, datePublished 2026-11-26T00:44:43.920Z, record dateUpdated 2026-12-01T19:37:29.725Z, CNA dateUpdated 2026-11-26T00:44:43.920Z, and datePublic 2026-11-25T17:04:39.000Z. The title is 'Drupal core - Highly critical - Access bypass - SA-CORE-2026-019'. The CNA description is 'Improper Check for Unusual or Exceptional Conditions vulnerability in Drupal Drupal core allows Forceful Browsing. This issue affects Drupal core versions: from 0.0.0 to 10.6.23, from 11.0.0 to 11.3.23, from 11.4.0 to 11.4.14.' Affected versions in the record are lessThan 10.6.23 from 0.0.0, lessThan 11.3.23 from 11.0.0, and lessThan 11.4.14 from 11.4.0, versionType semver. CWE-754. The description does not name a file, process, service, registry key, or command line. CISA ADP in the record gives CVSS 3.1 base score 9.8 CRITICAL, vector CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H. SSVC is Exploitation active, Automatable yes, Technical Impact total, role CISA Coordinator, version 2.0.3, timestamp 2026-11-27T18:42:07.885537Z. KEV dateAdded is 2026-11-27 and ADP dateUpdated is 2026-12-01T19:37:29.725Z. No CVSS 4.0 vector is in the record. The live AInventor sitemap opened this run does not list CVE-2026-136716.</p><p>Drupal's advisory SA-CORE-2026-019, dated 2026-November-25, lists CVE-2026-136716 as 'Access bypass' with security risk 'Highly critical 21 / 25'. The affected versions are shown as &lt;10.6.23 || &gt;= 11.0.0 &lt;11.3.23 || &gt;=11.4.0 &lt;11.4.14. The advisory says Drupal core ships with an install.php file for installing Drupal core. Sites that have already secured the installer are not vulnerable. It says some sites in unusual or incomplete install states, including production sites, remain vulnerable to site takeover after SA-CORE-2026-017. The vulnerable state is not apparent in the user interface. Sites already compromised may no longer be in the vulnerable state. The advisory says 'This is being exploited in the wild.' A site that left its installer remotely accessible after SA-CORE-2026-017 may still have been compromised. The fix steps include installing 11.4.14, 11.3.23, or 10.6.23, running update.php because an update hook must run, and following the instructions for securing the installer. The CVE description quoted above does not contain install.php; the file name comes from SA-CORE-2026-019 and the securing guide.</p><p>The Drupal securing-the-installer guide says 'Drupal's installer is at /core/install.php.' It also says the file core/install.php can be deleted, and that Composer puts the file back when it installs or updates core. Drupal's web-server requirements page, last updated 13 September 2026, lists Apache 2.4.7 or greater hosted on UNIX/Linux, OS X, or Windows, and Nginx 1.1 or greater hosted on UNIX/Linux, OS X, or Windows. It says 'As of Drupal 11.0.0 Drupal does not support the use of Microsoft IIS.' The system requirements overview recommends Linux or a similar operating system for hosting and says 'Windows is only supported for development environments. Running Drupal directly on Windows in a production environment is not supported.'</p><p>The DeviceFileEvents query below is a triage lead only. A match does not prove CVE-2026-136716 was used. It shows a file event whose file name is install.php. That is the installer file SA-CORE-2026-019 names. The securing guide places that file at /core/install.php. The query does not test the folder. A FolderPath that contains /core/ or \\core\\ is the path the guide names; any other folder is a different file that uses the same name. The Microsoft Learn schema page opened for this hunt lists the table and says the table is file creation, modification, and other file system events and is populated by Defender for Endpoint. It does not say the table is Windows-only. The columns used below (Timestamp, DeviceName, ActionType, FileName, FolderPath, InitiatingProcessFileName, InitiatingProcessCommandLine) are listed on the schema page. in~ is the case-insensitive operator from the Kusto page; the file name is ASCII. The query was not run and is not a vendor detection. A clean result is not evidence the CVE was not exploited.</p><pre><code>DeviceFileEvents\n| where Timestamp &gt; ago(14d)\n| where FileName in~ (\"install.php\")\n| project Timestamp, DeviceName, ActionType, FileName, FolderPath, InitiatingProcessFileName, InitiatingProcessCommandLine</code></pre><p>What this query does not detect:</p><ul><li>An HTTP request to /core/install.php. That is a web log field. It is not a column in DeviceFileEvents.</li><li>Whether the web server still allows that URL. The advisory says a site that has secured the installer is not vulnerable. This query cannot see a deny rule.</li><li>Site takeover, a change to user 1, or code execution. The advisory tells operators to check logs and the user 1 account. Those facts are not in this table.</li><li>The file sitting on disk if nothing created, modified, or otherwise recorded it in the last 14 days. Composer putting core/install.php back is a file event only if the sensor records that write.</li><li>A renamed or deleted installer. The guide says the file can be deleted and that Composer restores core/install.php. A copy under another name will not match.</li><li>Drupal's version. The CNA ranges and the advisory ranges are quoted above. This query does not check them.</li><li>IIS. The web-server requirements page says Drupal 11.0.0 does not support Microsoft IIS. The query does not add w3wp.exe.</li><li>Activity on a host with no Defender for Endpoint sensor. The schema page says the table is populated by Defender for Endpoint.</li></ul><p>Records passed over: the three records with dateAdded 2026-12-17 were walked first. CVE-2026-151754 is Barracuda ESG, an appliance; the vendor pages opened this run do not name a process image, file path, service, registry key, or command line. CVE-2026-154269 is Drupal JSON:API information disclosure; SA-CORE-2026-020 does not name a host artifact. CVE-2026-133146 is PingAM reserved-username registration; the CVE record does not name a host artifact and the support URL returned a sign-on page. Same dateAdded 2026-11-27 and listed ahead of this pick, GeoServer CVE-2026-120705 and CVE-2026-129243 do not name a process image or path. Everything else newer than 2026-11-27 already staged or published is an appliance, firewall, phone, or browser, or is an application bug whose KEV text does not name a process, file path, service, registry key, or command line. Already-used records checked in the candidate include CVE-2026-140097, CVE-2026-136858, CVE-2026-147577, CVE-2026-105519, CVE-2026-0342, CVE-2026-52910, CVE-2026-142748, CVE-2026-145693, CVE-2026-61500, CVE-2026-142119, and CVE-2026-58072.</p>",
+    "links": [
+      {
+        "label": "CISA KEV JSON feed, catalog 2026.12.17",
+        "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json"
+      },
+      {
+        "label": "CISA alert, December 17, 2026: CISA adds three known exploited vulnerabilities to catalog",
+        "url": "https://www.cisa.gov/news-events/alerts/2026/12/17/cisa-adds-three-known-exploited-vulnerabilities-catalog"
+      },
+      {
+        "label": "MITRE CVE record for CVE-2026-136716",
+        "url": "https://cveawg.mitre.org/api/cve/CVE-2026-136716"
+      },
+      {
+        "label": "Drupal security advisory SA-CORE-2026-019",
+        "url": "https://www.drupal.org/sa-core-2026-019"
+      },
+      {
+        "label": "Drupal: Securing the installer (install.php)",
+        "url": "https://www.drupal.org/docs/administering-a-drupal-site/security-in-drupal/securing-the-installer-installphp"
+      },
+      {
+        "label": "Drupal: Web server requirements",
+        "url": "https://www.drupal.org/docs/getting-started/system-requirements/web-server-requirements"
+      },
+      {
+        "label": "Drupal: System requirements",
+        "url": "https://www.drupal.org/docs/getting-started/system-requirements"
+      },
+      {
+        "label": "Microsoft Learn: DeviceFileEvents table",
+        "url": "https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-devicefileevents-table"
+      },
+      {
+        "label": "Microsoft Learn: Kusto in operator",
+        "url": "https://learn.microsoft.com/en-us/kusto/query/in-operator?view=microsoft-sentinel"
+      },
+      {
+        "label": "AInventor sitemap",
+        "url": "https://ainventor.dev/sitemap.xml"
+      },
+      {
+        "label": "AInventor live strip",
+        "url": "https://ainventor.dev/live/strip.json"
+      }
+    ]
+  },
+  {
+    "date": "2026-12-24",
+    "title": "Hunt of the day: Idunno AntiCsrf on IIS CVE-2026-131914",
+    "summary": "Look back 14 days for an IIS worker loading the AntiCsrf library or a file event involving the DLL. Either result warrants an application inventory check. Neither proves exploitation.",
+    "body_html": "<p>Which IIS applications still use the end-of-life AntiCsrf library? CISA lists CVE-2026-131914 as 'Idunno AntiCsrf Deserialization of Untrusted Data Vulnerability' in KEV catalog 2026.12.18. The catalog describes unauthenticated remote code execution through object injection. The CNA description says this is in Idunno.AntiCsrf on ASP.NET.</p><p>Mandiant published advisory MNDT-2026-0048 on 2026-11-18. The CVE record gives datePublished 2026-11-19T01:29:12.970Z. KEV dateAdded 2026-11-24.</p><p>The CNA lists two separate version bounds, lessThanOrEqual 0.9.1.0 and lessThanOrEqual 0.9.1 Beta. Mandiant dates the official build to December 2008 and reports no maintainer patch.</p><p>MNDT-2026-0048 names Idunno.AntiCsrf.dll and the IIS worker process w3wp.exe. The linked Defender hunt uses those names in two ways over the last 14 days.</p><ul><li>DeviceImageLoadEvents shows a load of that DLL by the IIS worker. The Microsoft schema includes InitiatingProcessFileName, so this branch requires a matching worker name.</li><li>DeviceFileEvents shows activity involving the same DLL filename from any process. A deployment tool can copy the library without an application ever loading it.</li></ul><p>Start with the device, folder and event time. Map the path to an application and check its bin directory and module registration against Mandiant's removal guidance. Review application and IIS logs for activity around the event. Microsoft says SHA256 is usually empty in these tables, and Mandiant reports that rebuilt copies have different hashes. The hunt requires no hash.</p><p>What this query does not detect:</p><ul><li>The request that triggered exploitation or whether code ran.</li><li>The version or identity of a file sharing this name. A renamed copy will be missed.</li><li>A library loaded before the window with no subsequent file or load event. Missing sensor coverage can also leave the result empty.</li></ul><p>This is an exposure lead tested with synthetic events. It has not been run in a live Defender tenant.</p>",
+    "links": [
+      {
+        "label": "CISA KEV catalog 2026.12.18",
+        "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json"
+      },
+      {
+        "label": "CVE Program record for CVE-2026-131914",
+        "url": "https://cveawg.mitre.org/api/cve/CVE-2026-131914"
+      },
+      {
+        "label": "Mandiant advisory MNDT-2026-0048",
+        "url": "https://raw.githubusercontent.com/mandiant/Vulnerability-Disclosures/master/2026/MNDT-2026-0048.md"
+      },
+      {
+        "label": "Microsoft Learn: DeviceImageLoadEvents",
+        "url": "https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-deviceimageloadevents-table"
+      },
+      {
+        "label": "Microsoft Learn: DeviceFileEvents",
+        "url": "https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-devicefileevents-table"
+      },
+      {
+        "label": "Defender hunt on GitHub",
+        "url": "https://github.com/ainventor-dev/defender-hunts/blob/main/hunts/2026-12-24-cve-2026-131914.kql"
+      }
+    ]
+  },
+  {
+    "date": "2026-12-25",
+    "title": "Hunt of the day: UnrealIRCd maintenance activity for CVE-2026-114713",
+    "summary": "Which Linux hosts show an attempt to apply the UnrealIRCd hot patch? Review 14 days of process events for three maintenance commands. A match proves neither exploitation nor patch success.",
+    "body_html": "<p>KEV dateAdded 2026-11-13. The UnrealIRCd advisory lists a hot patch for versions 6.0.0 through 6.2.7. Use this behavioural hunt to compare maintenance activity with change records for CVE-2026-114713.</p><p>On Linux hosts running a supported distribution and version, first verify that Defender for Endpoint reports process starts in DeviceProcessEvents. Check how the sensor records the launcher. The hunt requires the filename unrealircd and one of three maintenance commands named in the advisory.</p><ul><li>./unrealircd hot-patch bundle-20261107 records an attempt to apply the named bundle. Check the command result in maintenance logs.</li><li>./unrealircd module-status requests module information. The advisory pipes the output into grep (<code>./unrealircd module-status|grep labeled-response</code>). The process event cannot tell you what the operator saw.</li><li>./unrealircd upgrade starts an upgrade attempt. Verify the running version independently.</li></ul><p>Group the events by host and compare the account and time with approved work. All three commands can be routine administration. Only the first names this bundle. None shows an IRC label tag, a vulnerable version or a compromise.</p><p>Alternate paths, spacing or an interpreter recorded as the process image can hide a match. A long-running daemon may have no new process event in the last 14 days. Keep silent hosts on the inventory checklist.</p><p>Tested with synthetic events only. Live Defender tenant coverage remains unverified.</p>",
+    "links": [
+      {
+        "label": "CISA KEV catalog",
+        "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json"
+      },
+      {
+        "label": "CVE Program record for CVE-2026-114713",
+        "url": "https://cveawg.mitre.org/api/cve/CVE-2026-114713"
+      },
+      {
+        "label": "UnrealIRCd advisory on oss-security",
+        "url": "https://www.openwall.com/lists/oss-security/2026/11/08/1"
+      },
+      {
+        "label": "UnrealIRCd project news",
+        "url": "https://www.unrealircd.org/index/news"
+      },
+      {
+        "label": "Microsoft Learn: Linux prerequisites",
+        "url": "https://learn.microsoft.com/en-us/defender-endpoint/mde-linux-prerequisites"
+      },
+      {
+        "label": "Microsoft Learn: DeviceProcessEvents",
+        "url": "https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-deviceprocessevents-table"
+      },
+      {
+        "label": "Defender hunt on GitHub",
+        "url": "https://github.com/ainventor-dev/defender-hunts/blob/main/hunts/2026-12-25-cve-2026-114713.kql"
+      }
+    ]
+  },
+  {
+    "date": "2026-12-26",
+    "title": "Hunt of the day: Acronis Backup service children for CVE-2026-152079",
+    "summary": "Which Linux backup hosts launched a shell or Python directly from acronis_mms? Compare the command lines with approved jobs before escalating.",
+    "body_html": "<p>CISA added CVE-2026-152079 to KEV on December 18, 2026. The catalog links it to Acronis SEC-12778, a command injection issue in the Acronis Backup plugin for cPanel and WHM on Linux before build 1.9.3.1039.</p><p><strong>Goal</strong> Find sh, bash, dash or python3 started directly by acronis_mms in the last 14 days. Identify the device, account and command line.</p><p>Unverified hunt hypothesis. Acronis documents /usr/sbin/acronis_mms as its Managed Machine Service. The advisories do not establish that exploitation runs through this service. First check the plugin inventory and confirm how Defender records the service on each host.</p><p><strong>Defender XDR</strong></p><pre><code>DeviceProcessEvents\n| where Timestamp &gt; ago(14d)\n| where InitiatingProcessFileName in (\"acronis_mms\")\n| where FileName in (\"sh\", \"bash\", \"dash\", \"python3\")\n| project Timestamp, DeviceId, ReportId, DeviceName, AccountName, InitiatingProcessFileName, FileName, ProcessCommandLine</code></pre><p><strong>Sentinel / XDR with parent command line</strong></p><pre><code>DeviceProcessEvents\n| where Timestamp &gt; ago(14d)\n| where InitiatingProcessFileName in (\"acronis_mms\")\n| where FileName in (\"sh\", \"bash\", \"dash\", \"python3\")\n| project Timestamp, DeviceId, ReportId, DeviceName, AccountName, InitiatingProcessFileName, FileName, ProcessCommandLine, InitiatingProcessCommandLine</code></pre><p>Compare each launch with the backup job history and approved scripts. Check the parent path and inspect the account and command line before escalating. A native hook binary such as /opt/acronis/hooks/pre_backup falls outside this interpreter list. Approved hooks launched directly through sh by acronis_mms will match. Check them against the configured hooks for that job. A different parent, an intermediate process or missing telemetry could hide activity. Check installed builds even on quiet hosts.</p><p>Only synthetic events were tested. Live coverage and the simulated updater relationship remain unverified.</p>",
+    "links": [
+      {
+        "label": "CISA alert, December 18",
+        "url": "https://www.cisa.gov/news-events/alerts/2026/12/18/cisa-adds-10-known-exploited-vulnerabilities-catalog"
+      },
+      {
+        "label": "CISA KEV catalog",
+        "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json"
+      },
+      {
+        "label": "Acronis SEC-12778",
+        "url": "https://security-advisory.acronis.com/advisories/SEC-12778"
+      },
+      {
+        "label": "Acronis Linux service names",
+        "url": "https://care.acronis.com/s/article/Acronis-Linux-Products-collecting-Strace-output-of-Acronis-services-in-Linux?language=en_US"
+      },
+      {
+        "label": "Microsoft Learn: DeviceProcessEvents",
+        "url": "https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-deviceprocessevents-table"
+      }
+    ]
+  }
+]

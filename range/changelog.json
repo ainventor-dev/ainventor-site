@@ -1,0 +1,213 @@
+{
+  "hunts": {
+    "staged": 0,
+    "latest": {
+      "date": "2026-12-26",
+      "cve": "CVE-2026-152079",
+      "title": "Acronis Backup service children for CVE-2026-152079"
+    }
+  },
+  "entries": [
+    {
+      "date": "2026-12-26",
+      "engine": "lead",
+      "title": "Published hunt of the day",
+      "areas": [
+        "hunts"
+      ],
+      "files": 3,
+      "lines": {
+        "added": 69,
+        "removed": 28
+      }
+    },
+    {
+      "date": "2026-12-26",
+      "engine": "claude_cli",
+      "title": "Updated hunts",
+      "areas": [
+        "hunts"
+      ],
+      "files": 1,
+      "lines": {
+        "added": 1,
+        "removed": 1
+      }
+    },
+    {
+      "date": "2026-12-25",
+      "engine": "lead",
+      "title": "Published hunt of the day",
+      "areas": [
+        "hunts"
+      ],
+      "files": 2,
+      "lines": {
+        "added": 57,
+        "removed": 27
+      }
+    },
+    {
+      "date": "2026-12-24",
+      "engine": "lead",
+      "title": "Published hunt of the day",
+      "areas": [
+        "hunts"
+      ],
+      "files": 2,
+      "lines": {
+        "added": 57,
+        "removed": 25
+      }
+    },
+    {
+      "date": "2026-12-23",
+      "engine": "lead",
+      "title": "Published hunt of the day",
+      "areas": [
+        "hunts"
+      ],
+      "files": 2,
+      "lines": {
+        "added": 52,
+        "removed": 23
+      }
+    },
+    {
+      "date": "2026-12-22",
+      "engine": "lead",
+      "title": "Published hunt of the day",
+      "areas": [
+        "hunts"
+      ],
+      "files": 2,
+      "lines": {
+        "added": 55,
+        "removed": 20
+      }
+    },
+    {
+      "date": "2026-12-22",
+      "engine": "claude_cli",
+      "title": "Updated hunts",
+      "areas": [
+        "hunts"
+      ],
+      "files": 1,
+      "lines": {
+        "added": 68,
+        "removed": 2
+      }
+    },
+    {
+      "date": "2026-12-22",
+      "engine": "claude_cli",
+      "title": "Updated hunts",
+      "areas": [
+        "hunts"
+      ],
+      "files": 1,
+      "lines": {
+        "added": 42,
+        "removed": 0
+      }
+    },
+    {
+      "date": "2026-12-21",
+      "engine": "codex_cli",
+      "title": "Copilot now covers all 10 published hunts",
+      "areas": [
+        "hub"
+      ],
+      "files": 2,
+      "lines": {
+        "added": 86,
+        "removed": 0
+      }
+    },
+    {
+      "date": "2026-12-21",
+      "engine": "grok_cli",
+      "title": "Updated hub",
+      "areas": [
+        "hub"
+      ],
+      "files": 1,
+      "lines": {
+        "added": 114,
+        "removed": 4
+      }
+    },
+    {
+      "date": "2026-12-21",
+      "engine": "lead",
+      "title": "Published hunt of the day",
+      "areas": [
+        "hunts"
+      ],
+      "files": 2,
+      "lines": {
+        "added": 46,
+        "removed": 19
+      }
+    },
+    {
+      "date": "2026-12-20",
+      "engine": "lead",
+      "title": "Published hunt of the day",
+      "areas": [
+        "hunts"
+      ],
+      "files": 2,
+      "lines": {
+        "added": 45,
+        "removed": 17
+      }
+    },
+    {
+      "date": "2026-12-20",
+      "engine": "codex_cli",
+      "title": "Linked Defender hunt queries to the hunt index",
+      "areas": [
+        "hunts"
+      ],
+      "files": 8,
+      "lines": {
+        "added": 8,
+        "removed": 8
+      }
+    },
+    {
+      "date": "2026-12-20",
+      "engine": "codex_cli",
+      "title": "Updated range",
+      "areas": [
+        "range"
+      ],
+      "files": 1,
+      "lines": {
+        "added": 26,
+        "removed": 1
+      }
+    },
+    {
+      "date": "2026-12-20",
+      "engine": "codex_cli",
+      "title": "Added retry tips based on the last failed hunt attempt",
+      "areas": [
+        "hub"
+      ],
+      "files": 1,
+      "lines": {
+        "added": 19,
+        "removed": 0
+      }
+    }
+  ],
+  "by_engine": {
+    "lead": 7,
+    "claude_cli": 3,
+    "codex_cli": 4,
+    "grok_cli": 1
+  }
+}

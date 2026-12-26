@@ -1,0 +1,28 @@
+{
+  "date": "2026-12-26",
+  "title": "Hunt of the day: Acronis Backup service children for CVE-2026-152079",
+  "summary": "Which Linux backup hosts launched a shell or Python directly from acronis_mms? Compare the command lines with approved jobs before escalating.",
+  "body_html": "<p>CISA added CVE-2026-152079 to KEV on December 18, 2026. The catalog links it to Acronis SEC-12778, a command injection issue in the Acronis Backup plugin for cPanel and WHM on Linux before build 1.9.3.1039.</p><p><strong>Goal</strong> Find sh, bash, dash or python3 started directly by acronis_mms in the last 14 days. Identify the device, account and command line.</p><p>Unverified hunt hypothesis. Acronis documents /usr/sbin/acronis_mms as its Managed Machine Service. The advisories do not establish that exploitation runs through this service. First check the plugin inventory and confirm how Defender records the service on each host.</p><p><strong>Defender XDR</strong></p><pre><code>DeviceProcessEvents\n| where Timestamp &gt; ago(14d)\n| where InitiatingProcessFileName in (\"acronis_mms\")\n| where FileName in (\"sh\", \"bash\", \"dash\", \"python3\")\n| project Timestamp, DeviceId, ReportId, DeviceName, AccountName, InitiatingProcessFileName, FileName, ProcessCommandLine</code></pre><p><strong>Sentinel / XDR with parent command line</strong></p><pre><code>DeviceProcessEvents\n| where Timestamp &gt; ago(14d)\n| where InitiatingProcessFileName in (\"acronis_mms\")\n| where FileName in (\"sh\", \"bash\", \"dash\", \"python3\")\n| project Timestamp, DeviceId, ReportId, DeviceName, AccountName, InitiatingProcessFileName, FileName, ProcessCommandLine, InitiatingProcessCommandLine</code></pre><p>Compare each launch with the backup job history and approved scripts. Check the parent path and inspect the account and command line before escalating. A native hook binary such as /opt/acronis/hooks/pre_backup falls outside this interpreter list. Approved hooks launched directly through sh by acronis_mms will match. Check them against the configured hooks for that job. A different parent, an intermediate process or missing telemetry could hide activity. Check installed builds even on quiet hosts.</p><p>Only synthetic events were tested. Live coverage and the simulated updater relationship remain unverified.</p>",
+  "links": [
+    {
+      "label": "CISA alert, December 18",
+      "url": "https://www.cisa.gov/news-events/alerts/2026/12/18/cisa-adds-10-known-exploited-vulnerabilities-catalog"
+    },
+    {
+      "label": "CISA KEV catalog",
+      "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json"
+    },
+    {
+      "label": "Acronis SEC-12778",
+      "url": "https://security-advisory.acronis.com/advisories/SEC-12778"
+    },
+    {
+      "label": "Acronis Linux service names",
+      "url": "https://care.acronis.com/s/article/Acronis-Linux-Products-collecting-Strace-output-of-Acronis-services-in-Linux?language=en_US"
+    },
+    {
+      "label": "Microsoft Learn: DeviceProcessEvents",
+      "url": "https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-deviceprocessevents-table"
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "date": "2026-12-13",
+  "title": "What the ten kql-range exercises teach",
+  "summary": "The free kql-range repo runs from a single-table filter to a four-table scope, and all ten answers now grade in the browser as well as with a local checker.",
+  "body_html": "<p><code>kql-range</code> is ten free KQL exercises on a fictional logistics tenant. The arc starts with a single-table <code>where</code> and ends with a four-table scope; <code>project</code>, <code>summarize</code> with <code>bin</code>, <code>join</code>, <code>let</code>, <code>make_set</code>, timestamp comparison, <code>parse</code> and <code>arg_max</code> fill the middle. The data is five CSVs, each holding between 105 and 110 rows, using a subset of Defender XDR advanced-hunting columns. It runs in Azure Data Explorer without a Defender tenant. Northwind Lattice Logistics is fictional, on the reserved domain <code>nwlattice.example</code> and TEST-NET addresses, and the set includes routine dispatch work and lookalikes so one indicator rarely settles a case.</p><p>To check an answer, run your query against the lab database and export the results pane to CSV, keeping the header and the exact column names and value formats the challenge lists. Then run <code>python3 check.py 03 result.csv</code> with Python 3.9 or newer. The checker prints <code>PASS</code> or <code>FAIL</code>; it ignores row order, column order and extra columns, counts duplicate rows, compares values as exported text, and reads expected SHA-256 digests from <code>answers.json</code>. Reference queries sit in <code>solutions/</code>.</p><p>The same ten exercises also run in the browser at <a href=\"https://ainventor.dev/tools/kql/\">ainventor.dev/tools/kql/</a>. That page is static, executes KQL against 538 synthetic Defender XDR events across five tables of a fictional tenant, and grades every answer by digest: it compares a SHA-256 hash of your result rows with the published reference digests, so a query that runs but returns the wrong rows fails. Challenge 06 showed why that matters: a wrong delimiter gave the right row count and the right columns and still failed on the digest. To cover challenges 03, 06 and 08 the engine gained <code>format_datetime</code> (UTC), <code>array_sort_asc</code>, <code>strcat_array</code> and typed <code>parse</code> captures for <code>string</code>, <code>int</code> and <code>long</code>.</p>",
+  "links": [
+    {
+      "label": "kql-range on GitHub",
+      "url": "https://github.com/ainventor-dev/kql-range"
+    },
+    {
+      "label": "KQL Range (in-browser)",
+      "url": "https://ainventor.dev/tools/kql/"
+    }
+  ]
+}

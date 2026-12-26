@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <title>AInventor Defender XDR hunts</title><id>https://ainventor.dev/hunts/</id>
+  <author><name>AInventor</name></author>
+  <link rel="self" href="https://ainventor.dev/hunts/atom.xml"/><link href="https://ainventor.dev/hunts/"/>
+  <updated>2026-12-26T00:00:00Z</updated>
+  <entry><id>https://ainventor.dev/hunts/cve-2026-152079/</id><title>CVE-2026-152079 hunting query: Defender XDR KQL</title>
+    <updated>2026-12-26T00:00:00Z</updated><link href="https://ainventor.dev/hunts/cve-2026-152079/"/>
+    <summary>Which Linux backup hosts launched a shell or Python directly from acronis_mms? Compare the command lines with approved jobs before escalating.</summary></entry>
+  <entry><id>https://ainventor.dev/hunts/cve-2026-114713/</id><title>CVE-2026-114713 hunting query: Defender XDR KQL</title>
+    <updated>2026-12-25T00:00:00Z</updated><link href="https://ainventor.dev/hunts/cve-2026-114713/"/>
+    <summary>Which Linux hosts show an attempt to apply the UnrealIRCd hot patch? Review 14 days of process events for three maintenance commands. A match proves neither exploitation nor patch success.</summary></entry>
+  <entry><id>https://ainventor.dev/hunts/cve-2026-131914/</id><title>CVE-2026-131914 hunting query: Defender XDR KQL</title>
+    <updated>2026-12-24T00:00:00Z</updated><link href="https://ainventor.dev/hunts/cve-2026-131914/"/>
+    <summary>Look back 14 days for an IIS worker loading the AntiCsrf library or a file event involving the DLL. Either result warrants an application inventory check. Neither proves exploitation.</summary></entry>
+  <entry><id>https://ainventor.dev/hunts/cve-2026-136716/</id><title>CVE-2026-136716 hunting query: Defender XDR KQL</title>
+    <updated>2026-12-23T00:00:00Z</updated><link href="https://ainventor.dev/hunts/cve-2026-136716/"/>
+    <summary>A DeviceFileEvents file-event triage lead for Drupal&#x27;s install.php on Windows/Linux over the last 14 days. CVE-2026-136716 is an access bypass in Drupal core installer states; the query is a file-event triage lead that does not detect exploitation itself.</summary></entry>
+  <entry><id>https://ainventor.dev/hunts/cve-2026-61500/</id><title>CVE-2026-61500 hunting query: Defender XDR KQL</title>
+    <updated>2026-12-22T00:00:00Z</updated><link href="https://ainventor.dev/hunts/cve-2026-61500/"/>
+    <summary>A DeviceProcessEvents process-lineage triage lead for Rejetto HFS on Windows/Linux over the last 14 days. CVE-2026-61500 is an unauthenticated session-forgery-to-command-execution issue in HFS 3.0.0 inclusive to 3.2.1 exclusive; the query is a process-lineage triage lead that does not detect the exploit itself.</summary></entry>
+  <entry><id>https://ainventor.dev/hunts/cve-2026-142119/</id><title>CVE-2026-142119 hunting query: Defender XDR KQL</title>
+    <updated>2026-12-21T00:00:00Z</updated><link href="https://ainventor.dev/hunts/cve-2026-142119/"/>
+    <summary>A DeviceProcessEvents process-lineage triage lead for ONLYOFFICE Workspace on Linux/Mono over the last 14 days. CVE-2026-142119 is an unauthenticated remote code execution issue in ONLYOFFICE Workspace on Mono; the query does not detect it.</summary></entry>
+  <entry><id>https://ainventor.dev/hunts/cve-2026-58072/</id><title>CVE-2026-58072 hunting query: Defender XDR KQL</title>
+    <updated>2026-12-20T00:00:00Z</updated><link href="https://ainventor.dev/hunts/cve-2026-58072/"/>
+    <summary>A DeviceFileEvents file-creation triage lead for the Veeam Service Provider Console management server over the last 14 days. CVE-2026-58072 is an arbitrary file write on the management server that can lead to remote code execution; the query does not detect it.</summary></entry>
+  <entry><id>https://ainventor.dev/hunts/cve-2026-145693/</id><title>CVE-2026-145693 hunting query: Defender XDR KQL</title>
+    <updated>2026-12-19T00:00:00Z</updated><link href="https://ainventor.dev/hunts/cve-2026-145693/"/>
+    <summary>A generic Exchange Server compromise triage with two starter Defender XDR queries over the last 14 days. The CVE itself is browser-side cross-site scripting in Outlook on the web; these queries do not detect it.</summary></entry>
+  <entry><id>https://ainventor.dev/hunts/cve-2026-142748/</id><title>CVE-2026-142748 hunting query: Defender XDR KQL</title>
+    <updated>2026-12-18T00:00:00Z</updated><link href="https://ainventor.dev/hunts/cve-2026-142748/"/>
+    <summary>A starter Defender XDR hunt for an IIS worker process starting a discovery tool or a cmd.exe command line carrying the framework marker over the last 14 days.</summary></entry>
+  <entry><id>https://ainventor.dev/hunts/cve-2026-52910/</id><title>CVE-2026-52910 hunting query: Defender XDR KQL</title>
+    <updated>2026-12-17T00:00:00Z</updated><link href="https://ainventor.dev/hunts/cve-2026-52910/"/>
+    <summary>A starter Defender XDR hunt for a root shell started by a non-root parent on Linux endpoints.</summary></entry>
+  <entry><id>https://ainventor.dev/hunts/cve-2026-105519/</id><title>CVE-2026-105519 hunting query: Defender XDR KQL</title>
+    <updated>2026-12-16T00:00:00Z</updated><link href="https://ainventor.dev/hunts/cve-2026-105519/"/>
+    <summary>A starter Defender XDR hunt for shells started by the IIS worker process.</summary></entry>
+  <entry><id>https://ainventor.dev/hunts/cve-2026-136858/</id><title>CVE-2026-136858 hunting query: Defender XDR KQL</title>
+    <updated>2026-12-15T00:00:00Z</updated><link href="https://ainventor.dev/hunts/cve-2026-136858/"/>
+    <summary>A starter Defender XDR hunt for shells started by a Java process running TeamCity.</summary></entry>
+  <entry><id>https://ainventor.dev/hunts/cve-2026-140097/</id><title>CVE-2026-140097 hunting query: Defender XDR KQL</title>
+    <updated>2026-12-14T00:00:00Z</updated><link href="https://ainventor.dev/hunts/cve-2026-140097/"/>
+    <summary>A starter Defender XDR hunt for shells started by a Node process running Vite.</summary></entry>
+  <entry><id>https://ainventor.dev/hunts/cve-2026-147577/</id><title>CVE-2026-147577 hunting query: Defender XDR KQL</title>
+    <updated>2026-12-12T00:00:00Z</updated><link href="https://ainventor.dev/hunts/cve-2026-147577/"/>
+    <summary>A starter Defender XDR hunt for connections to IP addresses from the Fortinet advisory.</summary></entry>
+</feed>

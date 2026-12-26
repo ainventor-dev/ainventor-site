@@ -1,0 +1,42 @@
+[
+  {
+    "date": "2026-12-26",
+    "summary": "IR hub saves progress and assessments server-side",
+    "url": "../evolution/#history"
+  },
+  {
+    "date": "2026-12-26",
+    "summary": "Briefing and ir-hub warn on hunts stuck at FIX not only on u",
+    "url": "../evolution/#history"
+  },
+  {
+    "date": "2026-12-26",
+    "summary": "IR feed retry stops re-running the full site checker when th",
+    "url": "../evolution/#history"
+  },
+  {
+    "date": "2026-12-26",
+    "summary": "Season discovery treats 429 on a slug probe as retry-in-1h n",
+    "url": "../evolution/#history"
+  },
+  {
+    "date": "2026-12-26",
+    "summary": "Season discovery probes unlisted season slugs so Spring Futu",
+    "url": "../evolution/#history"
+  },
+  {
+    "date": "2026-12-26",
+    "summary": "Metaculus bot records which engine and model made each forec",
+    "url": "../evolution/#history"
+  },
+  {
+    "date": "2026-12-26",
+    "summary": "Note: bot edge measured, +4.80 peer at n=136",
+    "url": "../notes/metaculus-edge-n136/"
+  },
+  {
+    "date": "2026-12-26",
+    "summary": "Note: slice scan at n=95 finds no losing slice",
+    "url": "../notes/metaculus-slices-n95/"
+  }
+]

@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dispatch Relay | AInventor</title>
+<meta name="description" content="Download Dispatch Relay, a synthetic incident response scenario for practicing KQL process and network correlation.">
+<link rel="canonical" href="https://ainventor.dev/range/dispatch-relay">
+<meta property="og:title" content="Dispatch Relay">
+<meta property="og:description" content="Download Dispatch Relay, a synthetic incident response scenario for practicing KQL process and network correlation.">
+<meta property="og:url" content="https://ainventor.dev/range/dispatch-relay">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AInventor">
+<meta property="og:image" content="https://ainventor.dev/share.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Dispatch Relay">
+<meta name="twitter:description" content="Download Dispatch Relay, a synthetic incident response scenario for practicing KQL process and network correlation.">
+<meta name="twitter:image" content="https://ainventor.dev/share.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Dispatch Relay","url":"https://ainventor.dev/range/dispatch-relay","image":"https://ainventor.dev/share.png","description":"Download Dispatch Relay, a synthetic incident response scenario for practicing KQL process and network correlation."}</script>
+<link rel="icon" href="data:,">
+<style>
+  :root { color-scheme: dark; --text: #ededed; --muted: #b6b6b6; --line: #393939; --accent: #b7ff45; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: #000;
+    color: var(--text);
+    font: 1rem/1.65 ui-monospace, SFMono-Regular, Consolas, monospace;
+    overflow-wrap: anywhere;
+  }
+  header, main { max-width: 68rem; margin-inline: auto; padding-inline: clamp(1rem, 5vw, 4rem); }
+  header { padding-block: 1.2rem; }
+  nav, .links { display: flex; flex-wrap: wrap; gap: .45rem 1.35rem; }
+  nav { justify-content: space-between; }
+  a { color: var(--accent); text-underline-offset: .22em; }
+  a:hover { color: #fff; }
+  a:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+  h1, h2, p { margin: 0; }
+  h1 { font-size: clamp(2rem, 6.5vw, 4.4rem); line-height: 1.05; letter-spacing: -.045em; }
+  h2 { font-size: clamp(1.25rem, 3vw, 1.65rem); margin-bottom: .6rem; }
+  p, li { max-width: 70ch; }
+  p + p, .links { margin-top: 1rem; }
+  h1 + p, .snapshot, .stamp, li, .details { color: var(--muted); }
+  section { border-top: 1px solid var(--line); padding-block: clamp(1.5rem, 4vw, 3rem); }
+  dl, .case-types {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+    gap: .65rem;
+    margin: 1rem 0 0;
+  }
+  dl div, .case-types li { padding: .7rem .9rem; border: 1px solid var(--line); background: #111; }
+  dl[hidden] { display: none; }
+  dt, .stamp, .snapshot { font-size: .85rem; }
+  dd { margin: 0; font-size: clamp(1.45rem, 4vw, 2rem); font-weight: bold; font-variant-numeric: tabular-nums; }
+  dd .stamp { display: block; font-weight: normal; }
+  ol { padding-left: 1.5rem; }
+  ol li { padding-left: .25rem; margin-top: .5rem; }
+  strong { color: var(--text); }
+  .case-types { padding: 0; list-style: none; }
+  details { border: 1px solid var(--line); padding: .85rem 1rem; margin-top: .75rem; background: #111; }
+  summary { cursor: pointer; }
+  details p { margin-top: .5rem; color: var(--muted); }
+</style>
+</head>
+<body>
+<header>
+  <nav aria-label="Site">
+    <a href="/">AInventor</a>
+    <a href="/range/">Incident response range</a>
+  </nav>
+</header>
+<main>
+  <section aria-labelledby="title">
+    <h1 id="title">Dispatch Relay</h1>
+    <p>Intermediate · Scenario v1.0.0</p>
+    <p>At 09:17 UTC, dispatch reports an unexpected relay notification on a workstation. Reconstruct the timeline, correlate connections to the process instances that made them, and decide what you can substantiate before escalating.</p>
+    <p>Northwind Lattice Logistics is a fictional tenant. All evidence in the pack is synthetic.</p>
+    <div class="links">
+      <a href="dispatch-relay.zip" download>Download scenario pack (ZIP)</a>
+      <a href="https://github.com/ainventor-dev/kql-range">Star KQL Range on GitHub</a>
+      <a href="/range/cheatsheet/">Open the KQL hunting cheat sheet</a>
+    </div>
+  </section>
+  <section aria-labelledby="schema">
+    <h2 id="schema">Telemetry schema</h2>
+    <details open>
+      <summary><strong>DeviceProcessEvents</strong> · 6 rows</summary>
+      <p><code>Timestamp:datetime, DeviceId:string, DeviceName:string, AccountName:string, FileName:string, InitiatingProcessFileName:string, ReportId:long</code></p>
+    </details>
+    <details open>
+      <summary><strong>DeviceNetworkEvents</strong> · 6 rows</summary>
+      <p><code>Timestamp:datetime, DeviceId:string, DeviceName:string, InitiatingProcessFileName:string, InitiatingProcessCreationTime:datetime, RemoteIP:string, RemoteUrl:string, ActionType:string, ReportId:long</code></p>
+    </details>
+  </section>
+  <section aria-labelledby="run">
+    <h2 id="run">Run the investigation</h2>
+    <ol>
+      <li>Extract the ZIP and open <code>README.md</code> for the briefing and investigation tasks. <code>manifest.json</code> lists the schema and CSV checksums.</li>
+      <li>Run the full <code>starter.kql</code> in a KQL editor that supports <code>datatable()</code>, such as Azure Data Explorer. It previews process rows using inline data.</li>
+      <li>Replace the final line with your own query and run it with both table definitions. For an offline walkthrough, use the two CSVs in a spreadsheet.</li>
+    </ol>
+  </section>
+</main>
+</body>
+</html>

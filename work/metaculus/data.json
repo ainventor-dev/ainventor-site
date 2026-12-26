@@ -1,0 +1,922 @@
+{
+  "generated_on": "2026-12-26",
+  "generated_at": "2026-12-26T00:30Z",
+  "generated_at_display": "2026-12-26 00:30 UTC",
+  "verdict": "HOLD",
+  "verdict_reason": "The 90% interval includes zero, so the edge is not yet proven.",
+  "summary": "ainventor-bot's mean Metaculus peer score on 95 scored questions is +3.18. The 90% interval includes zero, so the edge is not proven.",
+  "sources": [
+    "lab/metaculus/resolved.jsonl",
+    "lab/metaculus/forecasts.jsonl",
+    "lab/metaculus/cycles.jsonl"
+  ],
+  "interval_method": "Event-cluster bootstrap, 2000 resamples, seed 0, 5th and 95th percentiles of the resampled mean. Same function as the forecast record (lab/tools/metaculus_diagnose.py).",
+  "ledger_rows": 231,
+  "ledger_rows_display": "231",
+  "unscored_resolved_question_ids": [
+    47137
+  ],
+  "peer": {
+    "n": 95,
+    "n_display": "95",
+    "mean": 3.1766972421581707,
+    "mean_display": "+3.18",
+    "positive": 56,
+    "positive_display": "56",
+    "clusters": 94,
+    "clusters_display": "94",
+    "ci90": [
+      -0.22665914562738612,
+      6.531990851915104
+    ],
+    "ci_low_display": "-0.23",
+    "ci_high_display": "+6.53",
+    "includes_zero": true
+  },
+  "slices": [
+    {
+      "dimension": "tournament",
+      "label": "33121",
+      "name": "FutureEval Fall 2026 (33121)",
+      "n": 28,
+      "mean": "+3.15",
+      "ci_low": "-5.41",
+      "ci_high": "+11.97",
+      "includes_zero": true
+    },
+    {
+      "dimension": "tournament",
+      "label": "minibench",
+      "name": "MiniBench",
+      "n": 59,
+      "mean": "+2.61",
+      "ci_low": "-0.98",
+      "ci_high": "+6.10",
+      "includes_zero": true
+    },
+    {
+      "dimension": "tournament",
+      "label": "33131",
+      "name": "Tournament 33131",
+      "n": 8,
+      "mean": "+7.44",
+      "ci_low": "+1.63",
+      "ci_high": "+14.04",
+      "includes_zero": false
+    },
+    {
+      "dimension": "type",
+      "label": "binary",
+      "name": "Binary",
+      "n": 37,
+      "mean": "+3.49",
+      "ci_low": "-1.99",
+      "ci_high": "+8.51",
+      "includes_zero": true
+    },
+    {
+      "dimension": "type",
+      "label": "numeric",
+      "name": "Numeric",
+      "n": 29,
+      "mean": "+3.75",
+      "ci_low": "-0.26",
+      "ci_high": "+7.88",
+      "includes_zero": true
+    },
+    {
+      "dimension": "type",
+      "label": "discrete",
+      "name": "Discrete",
+      "n": 18,
+      "mean": "+2.19",
+      "ci_low": "-5.56",
+      "ci_high": "+8.83",
+      "includes_zero": true
+    },
+    {
+      "dimension": "type",
+      "label": "multiple_choice",
+      "name": "Multiple choice",
+      "n": 11,
+      "mean": "+2.21",
+      "ci_low": "-12.10",
+      "ci_high": "+17.50",
+      "includes_zero": true
+    }
+  ],
+  "bot": {
+    "live_cycles": 1970,
+    "live_cycles_display": "1970",
+    "median_gap_minutes": 20.4234,
+    "median_gap_display": "20.4",
+    "first_live": "2026-11-29",
+    "last_live": "2026-12-26T00:25Z",
+    "tournaments": [
+      "33121",
+      "33131",
+      "minibench"
+    ]
+  },
+  "incident": {
+    "date": "2026-12-25",
+    "auth_tournaments": [
+      "33121"
+    ],
+    "auth_error_rows": 16,
+    "auth_error_rows_display": "16",
+    "attempts_each": 2,
+    "error_excerpt": "Failed to authenticate: this login reached its time limit and cannot be renewed.",
+    "gave_up_question_ids": [
+      47501,
+      47502,
+      47503,
+      47504
+    ],
+    "not_forecast_question_ids": [
+      47501,
+      47502,
+      47503,
+      47504
+    ],
+    "last_cycle_gave_up_question_ids": [],
+    "last_cycle_not_forecast_question_ids": [],
+    "forecasts_stored_on_auth_rows": 0
+  },
+  "series": [
+    {
+      "i": 1,
+      "resolved_at": "2026-12-03T12:00:00Z",
+      "question_id": 47151,
+      "tournament": "minibench",
+      "peer": 0.6545,
+      "cumulative_mean": 0.65454
+    },
+    {
+      "i": 2,
+      "resolved_at": "2026-12-08T19:31:00Z",
+      "question_id": 47071,
+      "tournament": "33121",
+      "peer": 21.2539,
+      "cumulative_mean": 10.954244
+    },
+    {
+      "i": 3,
+      "resolved_at": "2026-12-10T00:00:00Z",
+      "question_id": 47113,
+      "tournament": "minibench",
+      "peer": 10.9097,
+      "cumulative_mean": 10.939412
+    },
+    {
+      "i": 4,
+      "resolved_at": "2026-12-10T00:00:00Z",
+      "question_id": 47145,
+      "tournament": "minibench",
+      "peer": -1.0086,
+      "cumulative_mean": 7.952398
+    },
+    {
+      "i": 5,
+      "resolved_at": "2026-12-10T06:00:00Z",
+      "question_id": 47148,
+      "tournament": "minibench",
+      "peer": 19.9244,
+      "cumulative_mean": 10.346796
+    },
+    {
+      "i": 6,
+      "resolved_at": "2026-12-10T11:00:00Z",
+      "question_id": 47096,
+      "tournament": "minibench",
+      "peer": -5.766,
+      "cumulative_mean": 7.661337
+    },
+    {
+      "i": 7,
+      "resolved_at": "2026-12-10T12:00:00Z",
+      "question_id": 47103,
+      "tournament": "minibench",
+      "peer": 9.9988,
+      "cumulative_mean": 7.995261
+    },
+    {
+      "i": 8,
+      "resolved_at": "2026-12-10T16:10:00Z",
+      "question_id": 47141,
+      "tournament": "minibench",
+      "peer": 7.8678,
+      "cumulative_mean": 7.979327
+    },
+    {
+      "i": 9,
+      "resolved_at": "2026-12-10T18:00:00Z",
+      "question_id": 47101,
+      "tournament": "minibench",
+      "peer": 46.8468,
+      "cumulative_mean": 12.297938
+    },
+    {
+      "i": 10,
+      "resolved_at": "2026-12-10T18:05:00Z",
+      "question_id": 47090,
+      "tournament": "minibench",
+      "peer": -0.2443,
+      "cumulative_mean": 11.04371
+    },
+    {
+      "i": 11,
+      "resolved_at": "2026-12-10T19:00:00Z",
+      "question_id": 47095,
+      "tournament": "minibench",
+      "peer": -20.8272,
+      "cumulative_mean": 8.146352
+    },
+    {
+      "i": 12,
+      "resolved_at": "2026-12-11T00:00:00Z",
+      "question_id": 47091,
+      "tournament": "minibench",
+      "peer": 11.5183,
+      "cumulative_mean": 8.427351
+    },
+    {
+      "i": 13,
+      "resolved_at": "2026-12-11T00:00:00Z",
+      "question_id": 47098,
+      "tournament": "minibench",
+      "peer": 14.3699,
+      "cumulative_mean": 8.884472
+    },
+    {
+      "i": 14,
+      "resolved_at": "2026-12-11T00:00:00Z",
+      "question_id": 47099,
+      "tournament": "minibench",
+      "peer": -7.3435,
+      "cumulative_mean": 7.725329
+    },
+    {
+      "i": 15,
+      "resolved_at": "2026-12-11T00:00:00Z",
+      "question_id": 47106,
+      "tournament": "minibench",
+      "peer": -13.6277,
+      "cumulative_mean": 6.301794
+    },
+    {
+      "i": 16,
+      "resolved_at": "2026-12-11T00:00:00Z",
+      "question_id": 47114,
+      "tournament": "minibench",
+      "peer": 30.8348,
+      "cumulative_mean": 7.835105
+    },
+    {
+      "i": 17,
+      "resolved_at": "2026-12-11T00:00:00Z",
+      "question_id": 47121,
+      "tournament": "minibench",
+      "peer": -3.5655,
+      "cumulative_mean": 7.164483
+    },
+    {
+      "i": 18,
+      "resolved_at": "2026-12-11T00:00:00Z",
+      "question_id": 47131,
+      "tournament": "minibench",
+      "peer": 21.2329,
+      "cumulative_mean": 7.946059
+    },
+    {
+      "i": 19,
+      "resolved_at": "2026-12-11T00:00:00Z",
+      "question_id": 47146,
+      "tournament": "minibench",
+      "peer": 21.4299,
+      "cumulative_mean": 8.655733
+    },
+    {
+      "i": 20,
+      "resolved_at": "2026-12-11T00:44:00Z",
+      "question_id": 47153,
+      "tournament": "minibench",
+      "peer": -28.8566,
+      "cumulative_mean": 6.780116
+    },
+    {
+      "i": 21,
+      "resolved_at": "2026-12-11T04:30:00Z",
+      "question_id": 47112,
+      "tournament": "minibench",
+      "peer": -12.546,
+      "cumulative_mean": 5.859827
+    },
+    {
+      "i": 22,
+      "resolved_at": "2026-12-11T05:00:00Z",
+      "question_id": 47138,
+      "tournament": "minibench",
+      "peer": 22.4932,
+      "cumulative_mean": 6.61589
+    },
+    {
+      "i": 23,
+      "resolved_at": "2026-12-11T06:00:00Z",
+      "question_id": 47109,
+      "tournament": "minibench",
+      "peer": -15.3165,
+      "cumulative_mean": 5.662308
+    },
+    {
+      "i": 24,
+      "resolved_at": "2026-12-11T07:00:00Z",
+      "question_id": 47094,
+      "tournament": "minibench",
+      "peer": -10.1331,
+      "cumulative_mean": 5.004165
+    },
+    {
+      "i": 25,
+      "resolved_at": "2026-12-11T07:00:00Z",
+      "question_id": 47125,
+      "tournament": "minibench",
+      "peer": 5.1032,
+      "cumulative_mean": 5.008125
+    },
+    {
+      "i": 26,
+      "resolved_at": "2026-12-11T07:30:00Z",
+      "question_id": 47117,
+      "tournament": "minibench",
+      "peer": 4.2949,
+      "cumulative_mean": 4.980693
+    },
+    {
+      "i": 27,
+      "resolved_at": "2026-12-11T09:06:00Z",
+      "question_id": 47129,
+      "tournament": "minibench",
+      "peer": -58.5504,
+      "cumulative_mean": 2.627688
+    },
+    {
+      "i": 28,
+      "resolved_at": "2026-12-11T10:00:00Z",
+      "question_id": 47127,
+      "tournament": "minibench",
+      "peer": 5.7041,
+      "cumulative_mean": 2.737559
+    },
+    {
+      "i": 29,
+      "resolved_at": "2026-12-11T10:30:00Z",
+      "question_id": 47110,
+      "tournament": "minibench",
+      "peer": -1.5902,
+      "cumulative_mean": 2.588325
+    },
+    {
+      "i": 30,
+      "resolved_at": "2026-12-11T12:00:00Z",
+      "question_id": 47102,
+      "tournament": "minibench",
+      "peer": 11.5536,
+      "cumulative_mean": 2.887167
+    },
+    {
+      "i": 31,
+      "resolved_at": "2026-12-11T12:00:00Z",
+      "question_id": 47105,
+      "tournament": "minibench",
+      "peer": -9.7794,
+      "cumulative_mean": 2.478569
+    },
+    {
+      "i": 32,
+      "resolved_at": "2026-12-11T12:00:00Z",
+      "question_id": 47119,
+      "tournament": "minibench",
+      "peer": 6.269,
+      "cumulative_mean": 2.597019
+    },
+    {
+      "i": 33,
+      "resolved_at": "2026-12-11T12:00:00Z",
+      "question_id": 47123,
+      "tournament": "minibench",
+      "peer": -1.2729,
+      "cumulative_mean": 2.479749
+    },
+    {
+      "i": 34,
+      "resolved_at": "2026-12-11T12:31:00Z",
+      "question_id": 47111,
+      "tournament": "minibench",
+      "peer": 14.8517,
+      "cumulative_mean": 2.843631
+    },
+    {
+      "i": 35,
+      "resolved_at": "2026-12-11T13:00:00Z",
+      "question_id": 47140,
+      "tournament": "minibench",
+      "peer": -16.0978,
+      "cumulative_mean": 2.302446
+    },
+    {
+      "i": 36,
+      "resolved_at": "2026-12-11T15:00:00Z",
+      "question_id": 47133,
+      "tournament": "minibench",
+      "peer": -37.8938,
+      "cumulative_mean": 1.185883
+    },
+    {
+      "i": 37,
+      "resolved_at": "2026-12-11T15:58:00Z",
+      "question_id": 47026,
+      "tournament": "33121",
+      "peer": -24.0555,
+      "cumulative_mean": 0.503683
+    },
+    {
+      "i": 38,
+      "resolved_at": "2026-12-11T17:41:00Z",
+      "question_id": 47072,
+      "tournament": "33121",
+      "peer": -24.1099,
+      "cumulative_mean": -0.144044
+    },
+    {
+      "i": 39,
+      "resolved_at": "2026-12-11T18:00:00Z",
+      "question_id": 47149,
+      "tournament": "minibench",
+      "peer": 24.221,
+      "cumulative_mean": 0.480701
+    },
+    {
+      "i": 40,
+      "resolved_at": "2026-12-11T18:18:00Z",
+      "question_id": 47065,
+      "tournament": "33121",
+      "peer": -20.8549,
+      "cumulative_mean": -0.05269
+    },
+    {
+      "i": 41,
+      "resolved_at": "2026-12-11T20:00:00Z",
+      "question_id": 47115,
+      "tournament": "minibench",
+      "peer": 2.5354,
+      "cumulative_mean": 0.010434
+    },
+    {
+      "i": 42,
+      "resolved_at": "2026-12-11T20:46:00Z",
+      "question_id": 47108,
+      "tournament": "minibench",
+      "peer": 7.1466,
+      "cumulative_mean": 0.180343
+    },
+    {
+      "i": 43,
+      "resolved_at": "2026-12-11T21:00:00Z",
+      "question_id": 47152,
+      "tournament": "minibench",
+      "peer": 2.9207,
+      "cumulative_mean": 0.244073
+    },
+    {
+      "i": 44,
+      "resolved_at": "2026-12-11T21:00:01Z",
+      "question_id": 47107,
+      "tournament": "minibench",
+      "peer": -0.4055,
+      "cumulative_mean": 0.22931
+    },
+    {
+      "i": 45,
+      "resolved_at": "2026-12-11T21:30:00Z",
+      "question_id": 47144,
+      "tournament": "minibench",
+      "peer": -2.6467,
+      "cumulative_mean": 0.165398
+    },
+    {
+      "i": 46,
+      "resolved_at": "2026-12-11T22:59:00Z",
+      "question_id": 47104,
+      "tournament": "minibench",
+      "peer": 1.0093,
+      "cumulative_mean": 0.183743
+    },
+    {
+      "i": 47,
+      "resolved_at": "2026-12-11T23:59:00Z",
+      "question_id": 47100,
+      "tournament": "minibench",
+      "peer": 8.037,
+      "cumulative_mean": 0.350835
+    },
+    {
+      "i": 48,
+      "resolved_at": "2026-12-11T23:59:00Z",
+      "question_id": 47135,
+      "tournament": "minibench",
+      "peer": -2.9954,
+      "cumulative_mean": 0.281123
+    },
+    {
+      "i": 49,
+      "resolved_at": "2026-12-11T23:59:00Z",
+      "question_id": 47139,
+      "tournament": "minibench",
+      "peer": 11.6542,
+      "cumulative_mean": 0.513226
+    },
+    {
+      "i": 50,
+      "resolved_at": "2026-12-11T23:59:00Z",
+      "question_id": 47147,
+      "tournament": "minibench",
+      "peer": 10.5946,
+      "cumulative_mean": 0.714854
+    },
+    {
+      "i": 51,
+      "resolved_at": "2026-12-11T23:59:00Z",
+      "question_id": 47156,
+      "tournament": "minibench",
+      "peer": 21.1058,
+      "cumulative_mean": 1.114676
+    },
+    {
+      "i": 52,
+      "resolved_at": "2026-12-11T23:59:00Z",
+      "question_id": 47157,
+      "tournament": "minibench",
+      "peer": 14.6161,
+      "cumulative_mean": 1.374318
+    },
+    {
+      "i": 53,
+      "resolved_at": "2026-12-12T00:00:00Z",
+      "question_id": 47093,
+      "tournament": "minibench",
+      "peer": 8.9277,
+      "cumulative_mean": 1.516835
+    },
+    {
+      "i": 54,
+      "resolved_at": "2026-12-12T00:00:00Z",
+      "question_id": 47142,
+      "tournament": "minibench",
+      "peer": -2.9318,
+      "cumulative_mean": 1.434452
+    },
+    {
+      "i": 55,
+      "resolved_at": "2026-12-12T00:00:00Z",
+      "question_id": 47154,
+      "tournament": "minibench",
+      "peer": 16.8567,
+      "cumulative_mean": 1.714856
+    },
+    {
+      "i": 56,
+      "resolved_at": "2026-12-12T00:00:00Z",
+      "question_id": 47155,
+      "tournament": "minibench",
+      "peer": 2.1203,
+      "cumulative_mean": 1.722097
+    },
+    {
+      "i": 57,
+      "resolved_at": "2026-12-12T00:01:00Z",
+      "question_id": 47158,
+      "tournament": "minibench",
+      "peer": 6.9042,
+      "cumulative_mean": 1.81301
+    },
+    {
+      "i": 58,
+      "resolved_at": "2026-12-12T00:30:00Z",
+      "question_id": 47150,
+      "tournament": "minibench",
+      "peer": 10.8103,
+      "cumulative_mean": 1.968135
+    },
+    {
+      "i": 59,
+      "resolved_at": "2026-12-12T04:59:00Z",
+      "question_id": 47143,
+      "tournament": "minibench",
+      "peer": -8.4011,
+      "cumulative_mean": 1.792385
+    },
+    {
+      "i": 60,
+      "resolved_at": "2026-12-12T06:00:00Z",
+      "question_id": 47092,
+      "tournament": "minibench",
+      "peer": 21.2583,
+      "cumulative_mean": 2.116817
+    },
+    {
+      "i": 61,
+      "resolved_at": "2026-12-12T15:00:00Z",
+      "question_id": 47159,
+      "tournament": "minibench",
+      "peer": -8.6356,
+      "cumulative_mean": 1.940548
+    },
+    {
+      "i": 62,
+      "resolved_at": "2026-12-12T17:00:00Z",
+      "question_id": 47160,
+      "tournament": "minibench",
+      "peer": -19.7354,
+      "cumulative_mean": 1.590936
+    },
+    {
+      "i": 63,
+      "resolved_at": "2026-12-12T19:42:00Z",
+      "question_id": 47064,
+      "tournament": "33121",
+      "peer": -43.0095,
+      "cumulative_mean": 0.882994
+    },
+    {
+      "i": 64,
+      "resolved_at": "2026-12-13T00:00:00Z",
+      "question_id": 47097,
+      "tournament": "minibench",
+      "peer": 7.6893,
+      "cumulative_mean": 0.989342
+    },
+    {
+      "i": 65,
+      "resolved_at": "2026-12-15T12:31:00Z",
+      "question_id": 47188,
+      "tournament": "33121",
+      "peer": 32.2866,
+      "cumulative_mean": 1.470838
+    },
+    {
+      "i": 66,
+      "resolved_at": "2026-12-15T12:50:00Z",
+      "question_id": 47073,
+      "tournament": "33121",
+      "peer": 1.8233,
+      "cumulative_mean": 1.476178
+    },
+    {
+      "i": 67,
+      "resolved_at": "2026-12-15T12:50:00Z",
+      "question_id": 47074,
+      "tournament": "33121",
+      "peer": 30.0479,
+      "cumulative_mean": 1.902622
+    },
+    {
+      "i": 68,
+      "resolved_at": "2026-12-16T13:56:00Z",
+      "question_id": 47196,
+      "tournament": "33121",
+      "peer": 25.866,
+      "cumulative_mean": 2.255025
+    },
+    {
+      "i": 69,
+      "resolved_at": "2026-12-17T14:48:00Z",
+      "question_id": 47192,
+      "tournament": "33121",
+      "peer": 0.795,
+      "cumulative_mean": 2.233865
+    },
+    {
+      "i": 70,
+      "resolved_at": "2026-12-17T17:13:00Z",
+      "question_id": 47190,
+      "tournament": "33121",
+      "peer": 32.7692,
+      "cumulative_mean": 2.670084
+    },
+    {
+      "i": 71,
+      "resolved_at": "2026-12-18T21:42:00Z",
+      "question_id": 47189,
+      "tournament": "33121",
+      "peer": 20.652,
+      "cumulative_mean": 2.923351
+    },
+    {
+      "i": 72,
+      "resolved_at": "2026-12-19T01:09:00Z",
+      "question_id": 46204,
+      "tournament": "33131",
+      "peer": -3.4429,
+      "cumulative_mean": 2.834931
+    },
+    {
+      "i": 73,
+      "resolved_at": "2026-12-19T19:38:00Z",
+      "question_id": 47292,
+      "tournament": "33121",
+      "peer": -8.586,
+      "cumulative_mean": 2.67848
+    },
+    {
+      "i": 74,
+      "resolved_at": "2026-12-19T19:43:00Z",
+      "question_id": 46210,
+      "tournament": "33131",
+      "peer": 5.6388,
+      "cumulative_mean": 2.718484
+    },
+    {
+      "i": 75,
+      "resolved_at": "2026-12-21T14:16:00Z",
+      "question_id": 47077,
+      "tournament": "33121",
+      "peer": -24.6577,
+      "cumulative_mean": 2.353468
+    },
+    {
+      "i": 76,
+      "resolved_at": "2026-12-21T17:04:00Z",
+      "question_id": 47200,
+      "tournament": "33121",
+      "peer": -33.6493,
+      "cumulative_mean": 1.879747
+    },
+    {
+      "i": 77,
+      "resolved_at": "2026-12-21T17:30:00Z",
+      "question_id": 47293,
+      "tournament": "33121",
+      "peer": -1.9112,
+      "cumulative_mean": 1.830514
+    },
+    {
+      "i": 78,
+      "resolved_at": "2026-12-21T17:41:00Z",
+      "question_id": 47087,
+      "tournament": "33121",
+      "peer": 29.5807,
+      "cumulative_mean": 2.186285
+    },
+    {
+      "i": 79,
+      "resolved_at": "2026-12-21T18:01:00Z",
+      "question_id": 47055,
+      "tournament": "33131",
+      "peer": 9.7619,
+      "cumulative_mean": 2.282179
+    },
+    {
+      "i": 80,
+      "resolved_at": "2026-12-21T18:01:00Z",
+      "question_id": 47168,
+      "tournament": "33121",
+      "peer": 13.5648,
+      "cumulative_mean": 2.423212
+    },
+    {
+      "i": 81,
+      "resolved_at": "2026-12-21T18:31:00Z",
+      "question_id": 46222,
+      "tournament": "33131",
+      "peer": 26.8799,
+      "cumulative_mean": 2.725146
+    },
+    {
+      "i": 82,
+      "resolved_at": "2026-12-21T19:42:00Z",
+      "question_id": 46228,
+      "tournament": "33131",
+      "peer": 3.9447,
+      "cumulative_mean": 2.740019
+    },
+    {
+      "i": 83,
+      "resolved_at": "2026-12-21T19:54:00Z",
+      "question_id": 46234,
+      "tournament": "33131",
+      "peer": -7.9673,
+      "cumulative_mean": 2.611015
+    },
+    {
+      "i": 84,
+      "resolved_at": "2026-12-21T19:56:00Z",
+      "question_id": 46246,
+      "tournament": "33131",
+      "peer": 17.5012,
+      "cumulative_mean": 2.788279
+    },
+    {
+      "i": 85,
+      "resolved_at": "2026-12-22T01:30:00Z",
+      "question_id": 47030,
+      "tournament": "33121",
+      "peer": -35.6753,
+      "cumulative_mean": 2.335766
+    },
+    {
+      "i": 86,
+      "resolved_at": "2026-12-22T14:42:00Z",
+      "question_id": 46240,
+      "tournament": "33131",
+      "peer": 7.1705,
+      "cumulative_mean": 2.391985
+    },
+    {
+      "i": 87,
+      "resolved_at": "2026-12-22T18:46:00Z",
+      "question_id": 47076,
+      "tournament": "33121",
+      "peer": 67.6916,
+      "cumulative_mean": 3.142556
+    },
+    {
+      "i": 88,
+      "resolved_at": "2026-12-22T18:46:00Z",
+      "question_id": 47089,
+      "tournament": "33121",
+      "peer": 13.0117,
+      "cumulative_mean": 3.254705
+    },
+    {
+      "i": 89,
+      "resolved_at": "2026-12-22T18:48:00Z",
+      "question_id": 47075,
+      "tournament": "33121",
+      "peer": -10.23,
+      "cumulative_mean": 3.103192
+    },
+    {
+      "i": 90,
+      "resolved_at": "2026-12-24T16:42:00Z",
+      "question_id": 47195,
+      "tournament": "33121",
+      "peer": 25.1957,
+      "cumulative_mean": 3.348664
+    },
+    {
+      "i": 91,
+      "resolved_at": "2026-12-24T17:12:00Z",
+      "question_id": 47191,
+      "tournament": "33121",
+      "peer": -5.302,
+      "cumulative_mean": 3.253602
+    },
+    {
+      "i": 92,
+      "resolved_at": "2026-12-24T17:54:00Z",
+      "question_id": 47083,
+      "tournament": "33121",
+      "peer": 6.2447,
+      "cumulative_mean": 3.286114
+    },
+    {
+      "i": 93,
+      "resolved_at": "2026-12-24T17:54:00Z",
+      "question_id": 47220,
+      "tournament": "33121",
+      "peer": 25.5942,
+      "cumulative_mean": 3.525986
+    },
+    {
+      "i": 94,
+      "resolved_at": "2026-12-24T18:41:00Z",
+      "question_id": 47198,
+      "tournament": "33121",
+      "peer": -22.1257,
+      "cumulative_mean": 3.253096
+    },
+    {
+      "i": 95,
+      "resolved_at": "2026-12-25T19:12:00Z",
+      "question_id": 47197,
+      "tournament": "33121",
+      "peer": -4.0048,
+      "cumulative_mean": 3.176697
+    }
+  ],
+  "chart": {
+    "width": 640,
+    "height": 220,
+    "y_min": -2,
+    "y_max": 14,
+    "y_min_label": "-2",
+    "y_max_label": "+14",
+    "zero_y": 170.0,
+    "end_x": "628.00",
+    "end_y": "135.06",
+    "polyline": "46.00,162.80 52.19,49.50 58.38,49.67 64.57,82.52 70.77,56.19 76.96,85.73 83.15,82.05 89.34,82.23 95.53,34.72 101.72,48.52 107.91,80.39 114.11,77.30 120.30,72.27 126.49,85.02 132.68,100.68 138.87,83.81 145.06,91.19 151.26,82.59 157.45,74.79 163.64,95.42 169.83,105.54 176.02,97.23 182.21,107.71 188.40,114.95 194.60,114.91 200.79,115.21 206.98,141.10 213.17,139.89 219.36,141.53 225.55,138.24 231.74,142.74 237.94,141.43 244.13,142.72 250.32,138.72 256.51,144.67 262.70,156.96 268.89,164.46 275.09,171.58 281.28,164.71 287.47,170.58 293.66,169.89 299.85,168.02 306.04,167.32 312.23,167.48 318.43,168.18 324.62,167.98 330.81,166.14 337.00,166.91 343.19,164.35 349.38,162.14 355.57,157.74 361.77,154.88 367.96,153.31 374.15,154.22 380.34,151.14 386.53,151.06 392.72,150.06 398.91,148.35 405.11,150.28 411.30,146.72 417.49,148.65 423.68,152.50 429.87,160.29 436.06,159.12 442.26,153.82 448.45,153.76 454.64,149.07 460.83,145.19 467.02,145.43 473.21,140.63 479.40,137.84 485.60,138.82 491.79,140.54 497.98,140.10 504.17,144.11 510.36,149.32 516.55,149.86 522.74,145.95 528.94,144.90 535.13,143.34 541.32,140.02 547.51,139.86 553.70,141.28 559.89,139.33 566.09,144.31 572.28,143.69 578.47,135.43 584.66,134.20 590.85,135.86 597.04,133.16 603.23,134.21 609.43,133.85 615.62,131.21 621.81,134.22 628.00,135.06"
+  },
+  "series_first": "2026-12-03",
+  "series_last": "2026-12-25"
+}
