@@ -1,0 +1,327 @@
+{
+  "generated": "2026-12-21T14:11:42Z",
+  "items": [
+    {
+      "id": "CVE-2026-142748",
+      "title": "NemesIIS ASP.NET code injection and related IIS path-equivalence RCE",
+      "vendor": "Microsoft",
+      "affected": "CVE-2026-142748: ASP.NET on .NET Framework 3.5, 4.6.2, 4.7, 4.7.1, 4.7.2, 4.8, and 4.8.1 hosted on IIS, including default applications. CVE-2026-105519: multiple Windows 10, Windows 11, and Windows Server builds (CISA points to the MSRC page for the exact list).",
+      "published": "2026-12-09",
+      "updated": "2026-12-14",
+      "what_changed": "CISA revised its alert on 2026-12-14 with Microsoft guidance for confirmed exploitation and for hosts that may already be compromised. CVE-2026-142748 was added to KEV on 2026-12-09 and CVE-2026-105519 on 2026-12-10.",
+      "why_responder": "Both bugs give unauthenticated RCE on IIS. KEV marks CVE-2026-142748 as known ransomware use and requires forensic triage. Recycling an app pool is not the remediation CISA describes.",
+      "priority": "Install the 2026-12-08 .NET Framework update and the 2026-12-10 Windows update, reboot, confirm the build, rotate ASP.NET machine keys, and restart IIS. Then hunt w3wp.exe child processes and anomalous IIS, HTTPERR, and WAF requests on internet-facing servers.",
+      "exploited": true,
+      "exploited_source": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+      "sources": [
+        {
+          "name": "CISA alert (revised 2026-12-14)",
+          "url": "https://www.cisa.gov/news-events/alerts/2026/12/10/critical-vulnerabilities-impacting-aspnet-and-net-framework-require-immediate-patching"
+        },
+        {
+          "name": "CISA KEV catalog 2026.12.18",
+          "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json"
+        }
+      ],
+      "hunt": {
+        "xdr_kql": "DeviceProcessEvents | where Timestamp > ago(14d) | where InitiatingProcessFileName =~ \"w3wp.exe\" | where FileName in~ (\"cmd.exe\",\"powershell.exe\",\"pwsh.exe\",\"net.exe\",\"whoami.exe\",\"rundll32.exe\") | project Timestamp, DeviceName, AccountName, FileName, ProcessCommandLine, InitiatingProcessCommandLine",
+        "sentinel_note": "Use TimeGenerated instead of Timestamp. DeviceProcessEvents and DeviceTvmSoftwareVulnerabilities are present only when the Defender XDR connector streams them. Exposure check: DeviceTvmSoftwareVulnerabilities | where CveId in (\"CVE-2026-142748\",\"CVE-2026-105519\").",
+        "skill": "IIS post-exploitation triage"
+      },
+      "flags": [],
+      "kev": {
+        "checked": true,
+        "in_kev": true,
+        "date_added": "2026-12-09"
+      }
+    },
+    {
+      "id": "CVE-2026-145705",
+      "title": "Windows HTTP.sys out-of-bounds read (information disclosure)",
+      "vendor": "Microsoft",
+      "affected": "Microsoft CNA: Windows 10 1809 before 10.0.17763.9623, 21H2 before 10.0.19044.7940, 22H2 before 10.0.19045.7940; Windows 11 24H2 before 10.0.26100.10248, 25H2 before 10.0.26200.10248, 26H1 before 10.0.28000.3779, 26H2 before 10.0.26300.10248; Server 2019 before 10.0.17763.9623, Server 2022 before 10.0.20348.6016, Server 2025 before 10.0.26100.34029. NVD configurations also list Windows 10 1607 and Server 2016 before 10.0.14393.9782. NVD lists lower fixed builds than the Microsoft CNA on four products: Windows 11 24H2 10.0.26100.10185, 25H2 10.0.26200.10185, 26H2 10.0.26300.10185, Server 2025 10.0.26100.33917. Use the CNA builds above.",
+      "published": "2026-12-08",
+      "updated": "2026-12-16",
+      "what_changed": "MSRC revision 1.1 on 2026-12-16 says Microsoft has reliable evidence of exploitation. CISA added it to KEV the same day, due 2026-12-19. The original MSRC exploited field is still No and the CVSS vector still has E:U; use the revision text.",
+      "why_responder": "An unauthenticated attacker can read heap memory from a privileged process on any host where HTTP.sys serves traffic, including IIS. CISA set forensic triage to No, but disclosed process memory can still contain secrets.",
+      "priority": "Patch internet-facing HTTP.sys and IIS servers to the fixed builds first. On hosts that were exposed before the patch, rotate credentials and secrets that those privileged processes could have held.",
+      "exploited": true,
+      "exploited_source": "https://api.msrc.microsoft.com/sug/v2.0/en-US/vulnerability/CVE-2026-145705",
+      "sources": [
+        {
+          "name": "MSRC Security Update Guide API",
+          "url": "https://api.msrc.microsoft.com/sug/v2.0/en-US/vulnerability/CVE-2026-145705"
+        },
+        {
+          "name": "CISA alert 2026-12-16",
+          "url": "https://www.cisa.gov/news-events/alerts/2026/12/16/cisa-adds-22-known-exploited-vulnerabilities-catalog"
+        },
+        {
+          "name": "CISA KEV catalog 2026.12.18",
+          "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json"
+        },
+        {
+          "name": "NVD CVE API",
+          "url": "https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2026-145705"
+        },
+        {
+          "name": "CVE record",
+          "url": "https://cveawg.mitre.org/api/cve/CVE-2026-145705"
+        }
+      ],
+      "hunt": {
+        "xdr_kql": "DeviceTvmSoftwareVulnerabilities | where CveId == \"CVE-2026-145705\" | project DeviceName, OSPlatform, OSVersion, SoftwareVersion, RecommendedSecurityUpdateId, VulnerabilitySeverityLevel",
+        "sentinel_note": "Same table name when the Defender XDR connector is enabled. Sentinel copies are filtered with TimeGenerated; the XDR table is a current exposure snapshot and this query has no time filter.",
+        "skill": "Windows internet-exposure validation"
+      },
+      "flags": [],
+      "kev": {
+        "checked": true,
+        "in_kev": true,
+        "date_added": "2026-12-16"
+      }
+    },
+    {
+      "id": "CVE-2026-131524",
+      "title": "Cisco Secure Firewall ASA and FTD VPN web server remote code execution",
+      "vendor": "Cisco",
+      "affected": "Cisco Secure Firewall ASA and FTD with IKEv2 remote-access VPN client-services or SSL VPN (webvpn enable) on. FMC is not affected. No workaround. Fixed builds are those named in the September 2026 hardening advisory; Cisco says cisco-sa-asaftd-authbypass-h79qD82x has the broader fix set. CVSS 10.0.",
+      "published": "2026-12-16",
+      "updated": null,
+      "what_changed": "Cisco published cisco-sa-asaftd-vpn-rce-r4rHZ4QV on 2026-12-16 and said PSIRT learned of active exploitation in November 2026. CISA added it to KEV the same day, due 2026-12-19, forensic triage Yes.",
+      "why_responder": "Unauthenticated root code execution on the VPN web server is a full firewall compromise. The bug was fixed months before this advisory, so unpatched VPN head-ends may already have been exposed.",
+      "priority": "Find ASA and FTD devices with those VPN features, upgrade using Cisco Software Checker, and preserve crashinfo, admin accounts, and VPN config history for triage. Federal due date was 2026-12-19.",
+      "exploited": true,
+      "exploited_source": "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-asaftd-vpn-rce-r4rHZ4QV",
+      "sources": [
+        {
+          "name": "Cisco PSIRT",
+          "url": "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-asaftd-vpn-rce-r4rHZ4QV"
+        },
+        {
+          "name": "CISA alert 2026-12-16",
+          "url": "https://www.cisa.gov/news-events/alerts/2026/12/16/cisa-adds-22-known-exploited-vulnerabilities-catalog"
+        },
+        {
+          "name": "CISA KEV catalog 2026.12.18",
+          "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json"
+        }
+      ],
+      "hunt": {
+        "xdr_kql": null,
+        "sentinel_note": "ASA and FTD syslogs are not Defender XDR device tables. In Sentinel look in CommonSecurityLog or the Cisco ASA table for VPN web-server crashes, new admin users, and config changes. XDR DeviceNetworkEvents only shows hosts that talked to the firewall.",
+        "skill": "perimeter firewall forensic triage"
+      },
+      "flags": [],
+      "kev": {
+        "checked": true,
+        "in_kev": true,
+        "date_added": "2026-12-16"
+      }
+    },
+    {
+      "id": "CVE-2026-142383",
+      "title": "FortiWeb GUI path confusion gives unauthenticated admin access",
+      "vendor": "Fortinet",
+      "affected": "FortiWeb 8.0.2-8.0.5 (fix 8.0.6+), 7.6.5-7.6.9 (fix 7.6.10+), 7.4.10-7.4.13 (fix 7.4.14+), 7.2.12 (fix 7.2.13+). CVSS 9.8.",
+      "published": "2026-12-09",
+      "updated": "2026-12-18",
+      "what_changed": "Fortinet updated FG-IR-26-280 on 2026-12-14 for affected versions and on 2026-12-18 to mark it known exploited, with five attacker IPs. CISA had already added it on 2026-12-16, due 2026-12-19, forensic triage Yes.",
+      "why_responder": "An unauthenticated attacker who can reach the GUI can run requests as administrator. That is a web-application-firewall takeover, so later alerts from that device are untrustworthy.",
+      "priority": "Upgrade, or until then disable HTTP and HTTPS on internet-facing management interfaces. Sweep the Fortinet IPs, then review new admin accounts and policy changes. Federal due date was 2026-12-19.",
+      "exploited": true,
+      "exploited_source": "https://www.fortiguard.com/psirt/FG-IR-26-280",
+      "sources": [
+        {
+          "name": "Fortinet PSIRT FG-IR-26-280",
+          "url": "https://www.fortiguard.com/psirt/FG-IR-26-280"
+        },
+        {
+          "name": "CISA alert 2026-12-16",
+          "url": "https://www.cisa.gov/news-events/alerts/2026/12/16/cisa-adds-22-known-exploited-vulnerabilities-catalog"
+        },
+        {
+          "name": "CISA KEV catalog 2026.12.18",
+          "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json"
+        }
+      ],
+      "hunt": {
+        "xdr_kql": "DeviceNetworkEvents | where Timestamp > ago(30d) | where RemoteIP in (\"23.165.56.137\",\"45.148.124.127\",\"144.124.230.104\",\"116.202.171.167\",\"179.184.27.8\") | project Timestamp, DeviceName, ActionType, RemoteIP, RemotePort, RemoteUrl, InitiatingProcessFileName",
+        "sentinel_note": "Use TimeGenerated instead of Timestamp. FortiWeb's own logs are usually CommonSecurityLog or a Fortinet table, which is where admin logons and config changes will be. DeviceNetworkEvents only covers onboarded endpoints that contacted those IPs.",
+        "skill": "vendor IOC sweep and management-plane review"
+      },
+      "flags": [],
+      "kev": {
+        "checked": true,
+        "in_kev": true,
+        "date_added": "2026-12-16"
+      }
+    },
+    {
+      "id": "CVE-2026-123903",
+      "title": "VMware vCenter Directory Service authentication bypass",
+      "vendor": "Broadcom",
+      "affected": "vCenter 9.1.x fixed in 9.1.2; 9.0.x fixed in 9.0.2.0300; 8.0 fixed in 8.0 U3m; VCF 5.x fixed in 5.2.5; vCenter 7.0 needs an extended-support patch; Telco Cloud Platform and Telco Cloud Infrastructure use KB463501. No workaround. CVSS 9.8. VMSA-2026-0011 issued 2026-11-24.",
+      "published": "2026-11-24",
+      "updated": "2026-12-15",
+      "what_changed": "CISA added CVE-2026-123903 to KEV on 2026-12-15, due 2026-12-18, forensic triage Yes. Broadcom's advisory describes the bypass and does not itself say in-the-wild exploitation was observed.",
+      "why_responder": "KEV says an unauthenticated attacker with network access to vmdir can bypass authentication, create an administrator, and read vCenter SSO data.",
+      "priority": "Confirm the fixed build, then review vCenter SSO administrators, identity-provider changes, and recent privileged API activity. The federal due date was 2026-12-18.",
+      "exploited": true,
+      "exploited_source": "https://www.cisa.gov/news-events/alerts/2026/12/15/cisa-adds-two-known-exploited-vulnerabilities-catalog",
+      "sources": [
+        {
+          "name": "CISA alert 2026-12-15",
+          "url": "https://www.cisa.gov/news-events/alerts/2026/12/15/cisa-adds-two-known-exploited-vulnerabilities-catalog"
+        },
+        {
+          "name": "CISA KEV catalog 2026.12.18",
+          "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json"
+        },
+        {
+          "name": "Broadcom VMSA-2026-0011",
+          "url": "https://support.broadcom.com/web/ecx/support-content-notification/-/external/content/SecurityAdvisories/0/39626"
+        }
+      ],
+      "hunt": {
+        "xdr_kql": null,
+        "sentinel_note": "vCenter is usually an appliance and does not appear in Device* tables. In Sentinel, search forwarded vCenter or syslog events in CommonSecurityLog for new SSO admins and identity-source changes. IdentityInfo only helps if those accounts also exist in Entra ID.",
+        "skill": "hypervisor identity triage"
+      },
+      "flags": [],
+      "kev": {
+        "checked": true,
+        "in_kev": true,
+        "date_added": "2026-12-15"
+      }
+    },
+    {
+      "id": "CVE-2026-151754",
+      "title": "Barracuda Email Security Gateway unauthenticated command injection",
+      "vendor": "Barracuda Networks",
+      "affected": "ESG 9.2.x, 9.3.x, and 9.4.x need patch BNSF-40690. ESG 9.1.x and earlier have no patch; upgrade to firmware 9.4.0.033. No other Barracuda product is listed. CVSS 9.2. Web interface must be reachable.",
+      "published": "2026-12-16",
+      "updated": "2026-12-18",
+      "what_changed": "Barracuda published the advisory on 2026-12-16 and updated it on 2026-12-18. It says exploitation was observed on a limited number of appliances, including root access, persistent files, and log deletion. CISA added it on 2026-12-17, due 2026-12-20, forensic triage Yes. The 2026-12-18 update added six attacker IP indicators.",
+      "why_responder": "The mail gateway is a trusted path into Exchange and Defender for Office 365. Barracuda says the November patches for CVE-2026-116606 and CVE-2026-111560 do not fix this, and applying BNSF-40690 leaves existing attacker files in place.",
+      "priority": "Confirm BNSF-40690 or the 9.4.0.033 upgrade, restrict the web UI to trusted networks, and review appliances Barracuda flagged. Sweep the six Barracuda IPs (58.241.7.174, 123.203.135.164, 103.40.172.18, 180.158.190.248, 45.76.52.198, 149.54.250.15) in firewall and gateway logs. Assume local logs may have been deleted and pull mail-flow evidence from Defender for Office 365.",
+      "exploited": true,
+      "exploited_source": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+      "sources": [
+        {
+          "name": "Barracuda advisory (IOCs added 2026-12-18)",
+          "url": "https://trust.barracuda.com/security/cve-2026-151754"
+        },
+        {
+          "name": "CISA alert 2026-12-17",
+          "url": "https://www.cisa.gov/news-events/alerts/2026/12/17/cisa-adds-three-known-exploited-vulnerabilities-catalog"
+        },
+        {
+          "name": "CISA KEV catalog 2026.12.18",
+          "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json"
+        }
+      ],
+      "hunt": {
+        "xdr_kql": "DeviceNetworkEvents | where Timestamp > ago(30d) | where RemoteIP in (\"58.241.7.174\",\"123.203.135.164\",\"103.40.172.18\",\"180.158.190.248\",\"45.76.52.198\",\"149.54.250.15\") | project Timestamp, DeviceName, ActionType, RemoteIP, RemotePort, RemoteUrl, InitiatingProcessFileName",
+        "sentinel_note": "Use TimeGenerated instead of Timestamp. The IOC sweep only covers onboarded endpoints that contacted those IPs; commands on the ESG appliance itself are not in DeviceProcessEvents or EmailEvents. Search the appliance syslog in CommonSecurityLog for the same IPs, knowing the vendor saw log deletion. EmailEvents can still show unusual inbound mail and connector changes after the gateway.",
+        "skill": "email-gateway compromise and log-integrity review"
+      },
+      "flags": [
+        "In CISA KEV since 2026-12-17: exploitation confirmed by CISA."
+      ],
+      "kev": {
+        "checked": true,
+        "in_kev": true,
+        "date_added": "2026-12-17"
+      }
+    },
+    {
+      "id": "CVE-2026-146888",
+      "title": "Mitel MiCollab and MiVB SVI exploited set, led by unauthenticated AWV command injection",
+      "vendor": "Mitel",
+      "affected": "MiCollab 10.3 (10.3.0.18) and earlier, fixed in 10.3 HF1 (10.3.0.105). MiVB SVI R2.1.0.9-5 and earlier, fixed in R2.1.0.9-6. CVE-2026-146888 is CVSS 9.0. The same exploited set includes CVE-2026-146868 (CVSS 9.9), CVE-2026-146857, CVE-2026-146859, CVE-2026-146879, CVE-2026-155117 (CVSS 7.8), CVE-2026-155111, CVE-2026-155112 (full list in the linked advisories).",
+      "published": "2026-12-02",
+      "updated": "2026-12-18",
+      "what_changed": "Mitel revision 3.0 on 2026-12-17 named eight exploited CVEs, scores, and fixes. CISA added those eight to KEV on 2026-12-18, due 2026-12-21. Forensic triage is Yes for seven of them and No for CVE-2026-146879.",
+      "why_responder": "Mitel says these eight are being exploited and that chaining them amplifies impact. CVE-2026-146888 is unauthenticated remote command execution if the attacker knows an active conference id. The advisory also lists unauthenticated CVSS 10.0 bugs CVE-2026-155120 and CVE-2026-155121 that Mitel has not confirmed as exploited.",
+      "priority": "Upgrade to MiCollab 10.3 HF1 (10.3.0.105) and MiVB SVI R2.1.0.9-6 today, then apply the hardening in KB000129466. Mitel warns that hardening is service-impacting. Review conference admins and web-server file changes.",
+      "exploited": true,
+      "exploited_source": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+      "sources": [
+        {
+          "name": "Mitel MISA-2026-0015",
+          "url": "https://www.mitel.com/support/security-advisories/mitel-product-security-advisory-misa-2026-0015"
+        },
+        {
+          "name": "CISA alert 2026-12-18",
+          "url": "https://www.cisa.gov/news-events/alerts/2026/12/18/cisa-adds-10-known-exploited-vulnerabilities-catalog"
+        },
+        {
+          "name": "CISA KEV catalog 2026.12.18",
+          "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json"
+        }
+      ],
+      "hunt": {
+        "xdr_kql": null,
+        "sentinel_note": "MiCollab appliances do not log to DeviceProcessEvents. In Sentinel, search forwarded appliance syslog in CommonSecurityLog for new conferences, admin logons, and web-root file changes.",
+        "skill": "collaboration-appliance triage"
+      },
+      "flags": [
+        "In CISA KEV since 2026-12-18: exploitation confirmed by CISA."
+      ],
+      "kev": {
+        "checked": true,
+        "in_kev": true,
+        "date_added": "2026-12-18"
+      }
+    },
+    {
+      "id": "CVE-2026-152079",
+      "title": "Acronis Backup plugin for cPanel local privilege escalation (with CVE-2026-152070)",
+      "vendor": "Acronis",
+      "affected": "Acronis Backup plugin for cPanel and WHM on Linux before build 1.9.3.1039. Acronis says 1.9.4 has no fixed build yet and should be downgraded to 1.9.3.1039. Both issues are CVSS 8.8, local, and require a local account (full list in the linked advisories).",
+      "published": "2026-12-15",
+      "updated": "2026-12-18",
+      "what_changed": "On 2026-12-17 Acronis updated the 1.9.3 HF5 notice to say exploitation of SEC-12765 and SEC-12778 was seen in limited, targeted attacks. CISA added both CVEs on 2026-12-18, due 2027-01-01, forensic triage No.",
+      "why_responder": "This is local privilege escalation on a backup agent that sits on hosting servers, not a remote unauthenticated bug. A compromised low-privilege cPanel account can still escalate privileges locally (CVSS 8.8, AV:L/PR:L).",
+      "priority": "On 1.9.3, install build 1.9.3.1039. On 1.9.4, downgrade to that build until Acronis ships its fix. Then review sudo and new root sessions on those Linux hosts.",
+      "exploited": true,
+      "exploited_source": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+      "sources": [
+        {
+          "name": "Acronis UPD-2612 HF5",
+          "url": "https://security-advisory.acronis.com/updates/UPD-2612-a721-d5bc"
+        },
+        {
+          "name": "Acronis SEC-12778",
+          "url": "https://security-advisory.acronis.com/advisories/SEC-12778"
+        },
+        {
+          "name": "Acronis SEC-12765",
+          "url": "https://security-advisory.acronis.com/advisories/SEC-12765"
+        },
+        {
+          "name": "CISA alert 2026-12-18",
+          "url": "https://www.cisa.gov/news-events/alerts/2026/12/18/cisa-adds-10-known-exploited-vulnerabilities-catalog"
+        },
+        {
+          "name": "CISA KEV catalog 2026.12.18",
+          "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json"
+        }
+      ],
+      "hunt": {
+        "xdr_kql": "DeviceProcessEvents | where Timestamp > ago(14d) | where FolderPath has \"acronis\" or InitiatingProcessFolderPath has \"acronis\" | where FileName in~ (\"sudo\",\"su\",\"bash\",\"sh\") | project Timestamp, DeviceName, AccountName, FileName, ProcessCommandLine, InitiatingProcessFileName, InitiatingProcessAccountName",
+        "sentinel_note": "Use TimeGenerated instead of Timestamp. This query only returns hosts that run the Defender for Endpoint agent. cPanel servers without MDE will be absent; check the plugin build on the host.",
+        "skill": "Linux backup-host privilege review"
+      },
+      "flags": [
+        "In CISA KEV since 2026-12-18: exploitation confirmed by CISA."
+      ],
+      "kev": {
+        "checked": true,
+        "in_kev": true,
+        "date_added": "2026-12-18"
+      }
+    }
+  ]
+}

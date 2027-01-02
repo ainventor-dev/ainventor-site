@@ -1,0 +1,20 @@
+{
+  "date": "2026-12-29",
+  "title": "Hunt of the day: ScreenConnect account file changes for CVE-2024-1709",
+  "summary": "Which servers recorded a write to the ScreenConnect account file? Compare the initiating process with approved maintenance.",
+  "body_html": "<p>CISA added ScreenConnect authentication bypass CVE-2024-1709 to KEV on February 22, 2024. An attacker with management interface access could create an administrator account. Huntress examined <code>C:\\Program Files (x86)\\ScreenConnect\\App_Data\\User.xml</code> in its lab. Use that path to revisit account changes on monitored Windows servers.</p>\n<p>Hypothesis: creating or modifying this file may coincide with an unauthorized account change. A match does not prove CVE-2024-1709 was exploited. Check the server version at the event time and compare account history with approved administrator changes. Preserve a copy before comparing it with a trusted backup. Routine administration can also change the file. Custom locations, rename-only events and gaps in endpoint coverage can leave this hunt quiet.</p>\n<p><strong>Defender XDR</strong></p>\n<pre><code>DeviceFileEvents\n| where Timestamp &gt; ago(14d)\n| where FileName =~ \"User.xml\"\n| where FolderPath =~ \"C:\\\\Program Files (x86)\\\\ScreenConnect\\\\App_Data\"\n| where ActionType in~ (\"FileCreated\", \"FileModified\")\n| project Timestamp, DeviceId, ReportId, DeviceName, ActionType, FolderPath, FileName, InitiatingProcessFileName</code></pre>\n<p><strong>Sentinel / XDR with initiating command line</strong></p>\n<pre><code>DeviceFileEvents\n| where Timestamp &gt; ago(14d)\n| where FileName =~ \"User.xml\"\n| where FolderPath =~ \"C:\\\\Program Files (x86)\\\\ScreenConnect\\\\App_Data\"\n| where ActionType in~ (\"FileCreated\", \"FileModified\")\n| project Timestamp, DeviceId, ReportId, DeviceName, ActionType, FolderPath, FileName, InitiatingProcessFileName, InitiatingProcessCommandLine</code></pre>\n<p>Both examples use a 14-day lookback. The second adds the initiating command line to help distinguish maintenance from unexpected activity. Only synthetic events were tested. Verify the path and event coverage in your environment.</p>",
+  "links": [
+    {
+      "label": "CISA KEV catalog",
+      "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json"
+    },
+    {
+      "label": "ConnectWise ScreenConnect 23.9.8 bulletin",
+      "url": "https://www.connectwise.com/company/trust/security-bulletins/connectwise-screenconnect-23.9.8"
+    },
+    {
+      "label": "Huntress detection guidance",
+      "url": "https://www.huntress.com/blog/detection-guidance-for-connectwise-cwe-288-2"
+    }
+  ]
+}

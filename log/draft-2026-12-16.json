@@ -1,0 +1,16 @@
+{
+  "date": "2026-12-16",
+  "title": "Hunt of the day: IIS CVE-2026-105519",
+  "summary": "A starter Defender XDR hunt for shells started by the IIS worker process.",
+  "body_html": "<p>CISA added CVE-2026-105519 to the Known Exploited Vulnerabilities catalog on December 10, 2026, due December 13, 2026, and marks forensic triage as required. The catalog entry describes an improper resolution of path equivalence in Microsoft IIS that allows an unauthenticated attacker to execute code over a network, and says successful exploitation requires an affected application to use ASP.NET Forms authentication and configuration-based access restrictions on a protected endpoint. The entry lists known ransomware use as Unknown. Microsoft's December 10, 2026 customer guidance rates the issue Critical and says Microsoft is aware of active exploitation, and that the vulnerability has been publicly disclosed and is being actively exploited. That page says an unauthenticated attacker could bypass certain application access restrictions and, depending on configuration, exploitation could expose sensitive information, allow access to protected functionality, cause a denial of service, or lead to remote code execution. Its release-notes table lists KB5143578, KB5143579, KB5143580, KB5143581, KB5143582, KB5143583, KB5143584, KB5143587, and KB5143588. The same guidance says that if compromise is suspected on a server running classic ASP.NET on .NET Framework, investigate whether machine keys were exposed, because stolen keys may keep access after the update is installed.</p><p>Start with this Defender XDR hunt for a shell started by w3wp.exe over the last 14 days. Treat matches as leads for triage. A match does not prove this CVE was used. Information disclosure or a denial of service would not start a shell, and code that stays inside the IIS worker will not appear. Ordinary administration also starts these processes. IIS application pools can legitimately launch cmd or powershell for deployment scripts and some management tools, so baseline these events per server or application pool. Microsoft lists separate Defender detections for IIS web shells; this query is not those detections.</p><pre><code>DeviceProcessEvents\n| where Timestamp &gt; ago(14d)\n| where InitiatingProcessFileName in~ (\"w3wp.exe\")\n| where FileName in~ (\"cmd.exe\", \"powershell.exe\", \"pwsh.exe\")\n| project Timestamp, DeviceName, FileName, ProcessCommandLine, InitiatingProcessFileName, InitiatingProcessCommandLine</code></pre>",
+  "links": [
+    {
+      "label": "Microsoft customer guidance for CVE-2026-105519",
+      "url": "https://www.microsoft.com/en-us/msrc/blog/2026/12/customer-guidance-for-the-out-of-band-iis-security-update-cve-2026-105519"
+    },
+    {
+      "label": "CISA KEV JSON feed, catalog 2026.12.11",
+      "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json"
+    }
+  ]
+}

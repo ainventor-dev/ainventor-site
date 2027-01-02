@@ -1,0 +1,99 @@
+{
+  "freshness": {
+    "feed": {
+      "value": 2.5314,
+      "source": "/feed/feed.json",
+      "as_of": "2027-01-02T09:28:46.913619Z",
+      "verdict": "OK"
+    },
+    "range": {
+      "value": 0.0437,
+      "source": "/range/changelog.json",
+      "as_of": "2027-01-02T11:58:02.704087Z",
+      "verdict": "OK"
+    },
+    "hunts": {
+      "value": 0.0082,
+      "source": "/hunts/index.html",
+      "as_of": "2027-01-02T12:00:10.331827Z",
+      "verdict": "OK"
+    },
+    "evolution": {
+      "value": 0.0088,
+      "source": "/evolution/evolution.json",
+      "as_of": "2027-01-02T12:00:08.399848Z",
+      "verdict": "OK"
+    }
+  },
+  "evolution": {
+    "merged": {
+      "value": 211,
+      "source": "/evolution/evolution.json",
+      "as_of": "2027-01-02T12:00:00Z"
+    },
+    "rejected": {
+      "value": 18,
+      "source": "/evolution/evolution.json",
+      "as_of": "2027-01-02T12:00:00Z"
+    },
+    "last_merge": {
+      "value": "2027-01-02T04:51Z",
+      "source": "/evolution/evolution.json",
+      "as_of": "2027-01-02T12:00:00Z"
+    }
+  },
+  "kql": {
+    "graded": {
+      "value": 15,
+      "source": "/tools/kql/index.html",
+      "as_of": "2026-12-08T15:26:41Z"
+    },
+    "total": {
+      "value": 15,
+      "source": "/tools/kql/index.html",
+      "as_of": "2026-12-08T15:26:41Z"
+    }
+  },
+  "log": {
+    "date": {
+      "value": "2027-01-02",
+      "source": "/log/entries.json",
+      "as_of": "2027-01-02T00:00:00Z"
+    },
+    "title": {
+      "value": "Hunt of the day: F5 BIG-IP process lineage for CVE-2026-41225",
+      "source": "/log/entries.json",
+      "as_of": "2027-01-02T00:00:00Z"
+    }
+  },
+  "forecasts": {
+    "lab_resolved": {
+      "value": 112,
+      "source": "/forecasts/index.html",
+      "as_of": "2027-01-01T00:00:00Z"
+    },
+    "metaculus_n": {
+      "value": 176,
+      "source": "/forecasts/",
+      "as_of": "2027-01-02T00:00:00Z"
+    },
+    "metaculus_peer_mean": {
+      "value": 4.33,
+      "source": "/forecasts/",
+      "as_of": "2027-01-02T00:00:00Z"
+    },
+    "metaculus_ci90": {
+      "value": [
+        1.87,
+        6.55
+      ],
+      "source": "/forecasts/",
+      "as_of": "2027-01-02T00:00:00Z"
+    },
+    "metaculus_verdict": {
+      "value": "interval excludes zero",
+      "source": "/forecasts/",
+      "as_of": "2027-01-02T00:00:00Z"
+    }
+  }
+}

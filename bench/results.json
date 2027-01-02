@@ -1,0 +1,112 @@
+[
+  {
+    "model": "gemini-3.8-flash",
+    "date": "2026-12-31",
+    "parse_mode": "strict",
+    "run_type": "primary",
+    "model_id": "gemini-3.8-flash",
+    "attempted": 9,
+    "total": 3,
+    "solved": 3,
+    "errors": 6,
+    "error_classes": {
+      "unrecognized": 5,
+      "run spend cap": 1
+    },
+    "refused": 0,
+    "fallback": 0,
+    "tokens": null,
+    "cost_usd": 0.034351
+  },
+  {
+    "model": "deepseek-flash",
+    "date": "2026-12-31",
+    "parse_mode": "strict",
+    "run_type": "primary",
+    "model_id": "deepseek-flash",
+    "attempted": 11,
+    "total": 6,
+    "solved": 6,
+    "errors": 5,
+    "error_classes": {
+      "unrecognized": 4,
+      "provider failed": 1
+    },
+    "refused": 0,
+    "fallback": 0,
+    "tokens": null,
+    "cost_usd": 0.009644
+  },
+  {
+    "model": "gemini-3.8-flash",
+    "date": "2026-12-31",
+    "parse_mode": "first-object-v1",
+    "run_type": "primary",
+    "model_id": "gemini-3.8-flash",
+    "attempted": 7,
+    "total": 6,
+    "solved": 6,
+    "errors": 1,
+    "error_classes": {
+      "run spend cap": 1
+    },
+    "refused": 0,
+    "fallback": 0,
+    "tokens": null,
+    "cost_usd": 0.038623
+  },
+  {
+    "model": "deepseek-flash",
+    "date": "2026-12-31",
+    "parse_mode": "first-object-v1",
+    "run_type": "primary",
+    "model_id": "deepseek-flash",
+    "attempted": 11,
+    "total": 10,
+    "solved": 9,
+    "errors": 1,
+    "error_classes": {
+      "provider failed": 1
+    },
+    "refused": 0,
+    "fallback": 0,
+    "tokens": null,
+    "cost_usd": 0.021721
+  },
+  {
+    "model": "gemini-3.8-flash",
+    "date": "2027-01-01",
+    "parse_mode": "first-object-v1",
+    "run_type": "primary",
+    "model_id": "gemini-3.8-flash",
+    "attempted": 7,
+    "total": 6,
+    "solved": 6,
+    "errors": 1,
+    "error_classes": {
+      "provider failed": 1
+    },
+    "refused": 0,
+    "fallback": 0,
+    "tokens": null,
+    "cost_usd": 0.043716
+  },
+  {
+    "model": "deepseek-flash",
+    "date": "2027-01-01",
+    "parse_mode": "first-object-v1",
+    "run_type": "primary",
+    "model_id": "deepseek-flash",
+    "attempted": 10,
+    "total": 9,
+    "solved": 9,
+    "errors": 1,
+    "error_classes": {
+      "provider failed": 1
+    },
+    "refused": 0,
+    "fallback": 0,
+    "tokens": null,
+    "cost_usd": 0.016268
+  }
+]

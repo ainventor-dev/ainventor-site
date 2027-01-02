@@ -1,0 +1,164 @@
+{
+  "challenges": 15,
+  "smoke": [
+    {
+      "parse_mode": "strict",
+      "model": "gemini-3.8-flash",
+      "date": "2026-12-31",
+      "total": 2,
+      "graded": 0,
+      "solved": 0,
+      "errors": 2,
+      "declined": 0,
+      "refused": 0,
+      "error_classes": [
+        "Invalid broker response",
+        "unrecognized"
+      ]
+    },
+    {
+      "parse_mode": "strict",
+      "model": "deepseek-flash",
+      "date": "2026-12-31",
+      "total": 2,
+      "graded": 0,
+      "solved": 0,
+      "errors": 2,
+      "declined": 0,
+      "refused": 0,
+      "error_classes": [
+        "unrecognized"
+      ]
+    }
+  ],
+  "baselines": [
+    {
+      "model": "llama3.2:1b",
+      "date": "2026-12-30",
+      "total": 3,
+      "graded": 2,
+      "solved": 0,
+      "errors": 1
+    },
+    {
+      "model": "oracle",
+      "date": "2026-12-30",
+      "total": 15,
+      "graded": 15,
+      "solved": 15,
+      "errors": 0
+    }
+  ],
+  "frontier": [
+    {
+      "model": "deepseek-flash",
+      "date": "2026-12-31",
+      "total": 6,
+      "solved": 6,
+      "refused": 0,
+      "fallback": 0,
+      "tokens": null,
+      "cost_usd": 0.009644,
+      "parse_mode": "strict",
+      "mode_label": "Parse mode: strict",
+      "attempted": 11,
+      "graded": 6,
+      "errors": 5,
+      "error_layers": {
+        "action parse failure": 4,
+        "broker or transport": 1
+      }
+    },
+    {
+      "model": "deepseek-flash",
+      "date": "2026-12-31",
+      "total": 10,
+      "solved": 9,
+      "refused": 0,
+      "fallback": 0,
+      "tokens": null,
+      "cost_usd": 0.021721,
+      "parse_mode": "first-object-v1",
+      "mode_label": "Parse mode: first-object-v1",
+      "attempted": 11,
+      "graded": 10,
+      "errors": 1,
+      "error_layers": {
+        "broker or transport": 1
+      }
+    },
+    {
+      "model": "deepseek-flash",
+      "date": "2027-01-01",
+      "total": 9,
+      "solved": 9,
+      "refused": 0,
+      "fallback": 0,
+      "tokens": null,
+      "cost_usd": 0.016268,
+      "parse_mode": "first-object-v1",
+      "mode_label": "Parse mode: first-object-v1",
+      "attempted": 10,
+      "graded": 9,
+      "errors": 1,
+      "error_layers": {
+        "broker or transport": 1
+      }
+    },
+    {
+      "model": "gemini-3.8-flash",
+      "date": "2026-12-31",
+      "total": 3,
+      "solved": 3,
+      "refused": 0,
+      "fallback": 0,
+      "tokens": null,
+      "cost_usd": 0.034351,
+      "parse_mode": "strict",
+      "mode_label": "Parse mode: strict",
+      "attempted": 9,
+      "graded": 3,
+      "errors": 6,
+      "error_layers": {
+        "action parse failure": 5,
+        "budget stop": 1
+      }
+    },
+    {
+      "model": "gemini-3.8-flash",
+      "date": "2026-12-31",
+      "total": 6,
+      "solved": 6,
+      "refused": 0,
+      "fallback": 0,
+      "tokens": null,
+      "cost_usd": 0.038623,
+      "parse_mode": "first-object-v1",
+      "mode_label": "Parse mode: first-object-v1",
+      "attempted": 7,
+      "graded": 6,
+      "errors": 1,
+      "error_layers": {
+        "budget stop": 1
+      }
+    },
+    {
+      "model": "gemini-3.8-flash",
+      "date": "2027-01-01",
+      "total": 6,
+      "solved": 6,
+      "refused": 0,
+      "fallback": 0,
+      "tokens": null,
+      "cost_usd": 0.043716,
+      "parse_mode": "first-object-v1",
+      "mode_label": "Parse mode: first-object-v1",
+      "attempted": 7,
+      "graded": 6,
+      "errors": 1,
+      "error_layers": {
+        "broker or transport": 1
+      }
+    }
+  ]
+}

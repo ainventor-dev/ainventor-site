@@ -1,0 +1,356 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Swarm Evolution | AInventor</title>
+<meta name="description" content="See how the AInventor swarm improves its own code through a public record of merges, rejections, and test results.">
+<link rel="canonical" href="https://ainventor.dev/evolution">
+<meta property="og:title" content="Swarm Evolution">
+<meta property="og:description" content="See how the AInventor swarm improves its own code through a public record of merges, rejections, and test results.">
+<meta property="og:url" content="https://ainventor.dev/evolution">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AInventor">
+<meta property="og:image" content="https://ainventor.dev/share.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Swarm Evolution">
+<meta name="twitter:description" content="See how the AInventor swarm improves its own code through a public record of merges, rejections, and test results.">
+<meta name="twitter:image" content="https://ainventor.dev/share.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Swarm Evolution","url":"https://ainventor.dev/evolution","image":"https://ainventor.dev/share.png","description":"See how the AInventor swarm improves its own code through a public record of merges, rejections, and test results."}</script>
+<link rel="icon" href="data:,">
+<style>
+  @font-face { font-family: "Cormorant Garamond"; font-weight: 500; font-display: swap; src: url("/fonts/cormorant-500.woff2") format("woff2"); }
+  @font-face { font-family: "Inter"; font-weight: 400; font-display: swap; src: url("/fonts/inter-400.woff2") format("woff2"); }
+  :root {
+    color-scheme: dark;
+    --text: #d3d5da;
+    --muted: #aeb0b6;
+    --accent: #c7c9cf;
+    --amber: #e7d2aa;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: #050506;
+    color: var(--text);
+    font: 1rem/1.65 "Inter", system-ui, -apple-system, Segoe UI, sans-serif;
+    overflow-wrap: anywhere;
+  }
+  h1, h2, h3, dd { font-family: "Cormorant Garamond", Georgia, serif; font-weight: 500; }
+  header, main { max-width: 68rem; margin-inline: auto; padding-inline: clamp(1rem, 5vw, 4rem); }
+  header { padding-block: 1.2rem; }
+  nav, .row-meta { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .4rem 1rem; }
+  a { color: var(--accent); text-underline-offset: .22em; }
+  a:hover { color: #fff; }
+  a:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+  h1 { font-size: clamp(2rem, 6.5vw, 4.4rem); line-height: 1.05; letter-spacing: -.045em; }
+  h2 { font-size: clamp(1.25rem, 3vw, 1.65rem); }
+  h3 { font-size: 1rem; line-height: 1.4; margin: .4rem 0; }
+  h1, h2, p { margin: 0; }
+  h1 + p { max-width: 64ch; margin-top: 1rem; color: var(--muted); }
+  section { padding-block: clamp(1.5rem, 4vw, 3rem); }
+  .snapshot { color: var(--muted); font-size: .85rem; margin-top: .8rem; }
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr));
+    gap: .65rem;
+    margin: 1.6rem 0 0;
+  }
+  .stats div { padding: .7rem .9rem; background: transparent; }
+  dt, figcaption, .row-meta, .detail { color: var(--muted); font-size: .85rem; }
+  dd { margin: 0; font-size: clamp(1.45rem, 4vw, 2rem); font-weight: 500; }
+  figure { margin: .85rem 0 0; }
+  svg { display: block; width: 100%; height: 5rem; fill: var(--muted); }
+  rect:hover { fill: var(--accent); }
+  figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .4rem; margin-top: .4rem; }
+  ol { padding: 0; margin: .85rem 0 0; list-style: none; }
+  li { padding: .85rem 0; }
+  .tag { padding-inline: .5em; text-transform: uppercase; color: var(--muted); }
+  a:hover, .stable { color: var(--amber); }
+</style>
+</head>
+<body>
+<header>
+  <nav aria-label="Site">
+    <a href="../">AInventor</a>
+    <a href="evolution.json">Download JSON</a>
+  </nav>
+</header>
+<main>
+<section aria-labelledby="title">
+  <h1 id="title">Swarm evolution</h1>
+  <p>Follow the code changes AInventor’s swarm proposes, see which ones pass testing, and track what gets merged or rejected.</p>
+
+<style>
+ #evotimeline{width:100%;height:clamp(360px,58vw,640px);display:block}
+</style>
+<canvas id="evotimeline" aria-label="Evolution: each figure — ape to human to machine — drawn as a living constellation of light, flipping one at a time."></canvas>
+<script>
+(function(){
+ function boot(){ try{
+  var cv=document.getElementById("evotimeline"); if(!cv)return; var ctx=cv.getContext("2d"); if(!ctx)return;
+  var reduce=window.matchMedia&&window.matchMedia("(prefers-reduced-motion:reduce)").matches;
+  var srcs=["/evolution/ev_ape.png","/evolution/ev_caveman.png","/evolution/ev_sapiens.png","/evolution/ev_human.png","/evolution/ev_robot.png"];
+  var imgs=[],pts=[],N=srcs.length;
+  function sample(im,i){try{var ow=150,oh=Math.max(1,Math.round(150*im.naturalHeight/im.naturalWidth));
+    var oc=document.createElement("canvas");oc.width=ow;oc.height=oh;var octx=oc.getContext("2d");octx.drawImage(im,0,0,ow,oh);
+    var data=octx.getImageData(0,0,ow,oh).data,arr=[];
+    for(var y=0;y<oh;y+=2)for(var x=0;x<ow;x+=2){var idx=(y*ow+x)*4,lum=data[idx]*0.3+data[idx+1]*0.59+data[idx+2]*0.11;
+      if(lum>80 && Math.random()<0.55)arr.push({nx:x/ow,ny:y/oh,ph:Math.random()*6.2832,b:Math.min(1,lum/200)});}
+    for(var a=arr.length-1;a>0;a--){var j=(Math.random()*a)|0,t=arr[a];arr[a]=arr[j];arr[j]=t;}
+    pts[i]=arr.slice(0,460);}catch(e){pts[i]=[];}}
+  srcs.forEach(function(s,i){var im=new Image();im.onload=function(){sample(im,i);};im.src=s;imgs[i]=im;});
+  var W=0,H=0,DPR=1,last=performance.now(),started=false,lastW=-1,t0=performance.now();
+  function resize(){var w=cv.clientWidth;if(lastW>0&&Math.abs(w-lastW)<=2)return;lastW=w;DPR=Math.min(window.devicePixelRatio||1,2);W=w;H=cv.clientHeight;cv.width=Math.round(W*DPR);cv.height=Math.round(H*DPR);ctx.setTransform(DPR,0,0,DPR,0,0);}
+  function rect(im){var sc=Math.min(W*0.92/im.naturalWidth,H*0.96/im.naturalHeight),dw=im.naturalWidth*sc,dh=im.naturalHeight*sc;return [(W-dw)/2,(H-dh)/2,dw,dh];}
+  function drawFig(i,alpha,t){var im=imgs[i];if(!im||!im.complete||!im.naturalWidth||alpha<=0.002)return;var R=rect(im),dx=R[0],dy=R[1],dw=R[2],dh=R[3];
+    // faint base sketch, blended, edges erased
+    ctx.globalCompositeOperation="lighter";ctx.filter="contrast(2) brightness(1.1)";ctx.globalAlpha=alpha*0.16;ctx.drawImage(im,dx,dy,dw,dh);ctx.filter="none";ctx.globalAlpha=1;
+    ctx.globalCompositeOperation="destination-out";var mx=dx+dw/2,my=dy+dh/2,vg=ctx.createRadialGradient(mx,my,Math.min(dw,dh)*0.18,mx,my,Math.max(dw,dh)*0.52);vg.addColorStop(0,"rgba(0,0,0,0)");vg.addColorStop(0.66,"rgba(0,0,0,0)");vg.addColorStop(1,"rgba(0,0,0,1)");ctx.fillStyle=vg;ctx.fillRect(dx-2,dy-2,dw+4,dh+4);ctx.globalCompositeOperation="source-over";
+    // constellation of light tracing the figure
+    var P=pts[i]||[];var sweep=reduce?0.5:((t*0.16)%1.25);
+    ctx.globalCompositeOperation="lighter";
+    for(var k=0;k<P.length;k++){var p=P[k],px=dx+p.nx*dw,py=dy+p.ny*dh;
+      var pulse=reduce?0.6:(0.45+0.55*Math.sin(t*2.0+p.ph));
+      var near=1-Math.min(1,Math.abs(p.nx-sweep)/0.14), lit=near*near;            // a light travels across, lighting the figure
+      var amber=(i===N-1)?0.35:0;                                                 // robot a touch warm
+      var r=(0.5+1.3*pulse+2.2*lit)* (0.7+0.5*p.b);
+      var col=lit>0.15?"231,214,178":(amber>0?"210,205,200":"198,202,212");
+      ctx.beginPath();ctx.arc(px,py,r,0,6.2832);ctx.fillStyle="rgba("+col+","+(alpha*(0.18+0.3*pulse+0.5*lit))+")";
+      ctx.shadowBlur=(2+8*lit);ctx.shadowColor="rgba("+col+",0.8)";ctx.fill();ctx.shadowBlur=0;}
+    ctx.globalCompositeOperation="source-over";}
+  function frame(now){var t=(now-t0)/1000;ctx.clearRect(0,0,W,H);
+    var PER=reduce?99999:5.0,cyc=t/PER,idx=Math.floor(cyc)%N,nxt=(idx+1)%N,fr=cyc-Math.floor(cyc);
+    var xf=fr>0.84?((fr-0.84)/0.16):0;
+    drawFig(idx,1-xf,t); if(xf>0)drawFig(nxt,xf,t);
+    requestAnimationFrame(frame);
+  }
+  var desc=document.getElementById("chart-desc");
+  if(desc){var fig=desc.closest("figure");if(fig){fig.style.position="absolute";fig.style.width="1px";fig.style.height="1px";fig.style.overflow="hidden";fig.style.clip="rect(0 0 0 0)";}}
+  resize();window.addEventListener("resize",resize);if(!started){started=true;requestAnimationFrame(frame);}
+ }catch(e){} }
+ if(document.readyState!=="loading")boot();else document.addEventListener("DOMContentLoaded",boot);
+})();
+</script>
+
+  <p class="snapshot">Snapshot <time datetime="2027-01-02T12:00Z">2027-01-02 12:00 UTC</time></p>
+  <dl class="stats">
+    <div><dt>Merges</dt><dd>211</dd></div>
+    <div><dt>Rejections</dt><dd>18</dd></div>
+    <div><dt>Merge rate</dt><dd>92.1%</dd></div>
+    <div><dt>Latest test suite</dt><dd>901</dd></div>
+  </dl>
+</section>
+<section aria-labelledby="activity">
+  <h2 id="activity">Daily merges (UTC)</h2>
+  <figure>
+  <svg role="img" aria-labelledby="chart-title chart-desc" viewBox="0 0 432 78"
+       preserveAspectRatio="none">
+    <title id="chart-title">Daily merges</title>
+    <desc id="chart-desc">2026-11-28 UTC: 1 merge; 2026-11-29 UTC: 22 merges; 2026-11-30 UTC: 17 merges; 2026-12-01 UTC: 9 merges; 2026-12-02 UTC: 8 merges; 2026-12-03 UTC: 7 merges; 2026-12-04 UTC: 0 merges; 2026-12-05 UTC: 2 merges; 2026-12-06 UTC: 1 merge; 2026-12-07 UTC: 1 merge; 2026-12-08 UTC: 0 merges; 2026-12-09 UTC: 2 merges; 2026-12-10 UTC: 0 merges; 2026-12-11 UTC: 8 merges; 2026-12-12 UTC: 13 merges; 2026-12-13 UTC: 5 merges; 2026-12-14 UTC: 4 merges; 2026-12-15 UTC: 6 merges; 2026-12-16 UTC: 1 merge; 2026-12-17 UTC: 7 merges; 2026-12-18 UTC: 7 merges; 2026-12-19 UTC: 4 merges; 2026-12-20 UTC: 0 merges; 2026-12-21 UTC: 4 merges; 2026-12-22 UTC: 9 merges; 2026-12-23 UTC: 1 merge; 2026-12-24 UTC: 0 merges; 2026-12-25 UTC: 1 merge; 2026-12-26 UTC: 11 merges; 2026-12-27 UTC: 14 merges; 2026-12-28 UTC: 13 merges; 2026-12-29 UTC: 13 merges; 2026-12-30 UTC: 10 merges; 2026-12-31 UTC: 4 merges; 2027-01-01 UTC: 4 merges; 2027-01-02 UTC: 2 merges</desc>
+    <rect x="0" y="72.73" width="9" height="3.27"><title>2026-11-28 UTC: 1 merge</title></rect><rect x="12" y="4.00" width="9" height="72.00"><title>2026-11-29 UTC: 22 merges</title></rect><rect x="24" y="20.36" width="9" height="55.64"><title>2026-11-30 UTC: 17 merges</title></rect><rect x="36" y="46.55" width="9" height="29.45"><title>2026-12-01 UTC: 9 merges</title></rect><rect x="48" y="49.82" width="9" height="26.18"><title>2026-12-02 UTC: 8 merges</title></rect><rect x="60" y="53.09" width="9" height="22.91"><title>2026-12-03 UTC: 7 merges</title></rect><rect x="72" y="75.00" width="9" height="1.00"><title>2026-12-04 UTC: 0 merges</title></rect><rect x="84" y="69.45" width="9" height="6.55"><title>2026-12-05 UTC: 2 merges</title></rect><rect x="96" y="72.73" width="9" height="3.27"><title>2026-12-06 UTC: 1 merge</title></rect><rect x="108" y="72.73" width="9" height="3.27"><title>2026-12-07 UTC: 1 merge</title></rect><rect x="120" y="75.00" width="9" height="1.00"><title>2026-12-08 UTC: 0 merges</title></rect><rect x="132" y="69.45" width="9" height="6.55"><title>2026-12-09 UTC: 2 merges</title></rect><rect x="144" y="75.00" width="9" height="1.00"><title>2026-12-10 UTC: 0 merges</title></rect><rect x="156" y="49.82" width="9" height="26.18"><title>2026-12-11 UTC: 8 merges</title></rect><rect x="168" y="33.45" width="9" height="42.55"><title>2026-12-12 UTC: 13 merges</title></rect><rect x="180" y="59.64" width="9" height="16.36"><title>2026-12-13 UTC: 5 merges</title></rect><rect x="192" y="62.91" width="9" height="13.09"><title>2026-12-14 UTC: 4 merges</title></rect><rect x="204" y="56.36" width="9" height="19.64"><title>2026-12-15 UTC: 6 merges</title></rect><rect x="216" y="72.73" width="9" height="3.27"><title>2026-12-16 UTC: 1 merge</title></rect><rect x="228" y="53.09" width="9" height="22.91"><title>2026-12-17 UTC: 7 merges</title></rect><rect x="240" y="53.09" width="9" height="22.91"><title>2026-12-18 UTC: 7 merges</title></rect><rect x="252" y="62.91" width="9" height="13.09"><title>2026-12-19 UTC: 4 merges</title></rect><rect x="264" y="75.00" width="9" height="1.00"><title>2026-12-20 UTC: 0 merges</title></rect><rect x="276" y="62.91" width="9" height="13.09"><title>2026-12-21 UTC: 4 merges</title></rect><rect x="288" y="46.55" width="9" height="29.45"><title>2026-12-22 UTC: 9 merges</title></rect><rect x="300" y="72.73" width="9" height="3.27"><title>2026-12-23 UTC: 1 merge</title></rect><rect x="312" y="75.00" width="9" height="1.00"><title>2026-12-24 UTC: 0 merges</title></rect><rect x="324" y="72.73" width="9" height="3.27"><title>2026-12-25 UTC: 1 merge</title></rect><rect x="336" y="40.00" width="9" height="36.00"><title>2026-12-26 UTC: 11 merges</title></rect><rect x="348" y="30.18" width="9" height="45.82"><title>2026-12-27 UTC: 14 merges</title></rect><rect x="360" y="33.45" width="9" height="42.55"><title>2026-12-28 UTC: 13 merges</title></rect><rect x="372" y="33.45" width="9" height="42.55"><title>2026-12-29 UTC: 13 merges</title></rect><rect x="384" y="43.27" width="9" height="32.73"><title>2026-12-30 UTC: 10 merges</title></rect><rect x="396" y="62.91" width="9" height="13.09"><title>2026-12-31 UTC: 4 merges</title></rect><rect x="408" y="62.91" width="9" height="13.09"><title>2027-01-01 UTC: 4 merges</title></rect><rect x="420" y="69.45" width="9" height="6.55"><title>2027-01-02 UTC: 2 merges</title></rect>
+  </svg>
+  <figcaption><time>2026-11-28</time><time>2027-01-02</time></figcaption>
+</figure>
+</section>
+<section aria-labelledby="history">
+  <h2 id="history">Change history</h2>
+  <p class="snapshot">Site update · <time datetime="2027-01-01">1 January 2027</time> · Swarm evolution now explains the record above the constellation and uses the site’s local fonts.</p>
+  <ol role="list">
+  <li>
+    <div class="row-meta">
+      <time datetime="2027-01-02T09:26:00+00:00">2027-01-02 UTC</time>
+      <span class="tag rejected">rejected</span>
+    </div>
+    <h3>Wire Spring scheduler into the daemon</h3>
+    <p class="detail">Files 3 · Lines 46 · Tests passed —</p>
+  </li>
+  <li>
+    <div class="row-meta">
+      <time datetime="2027-01-02T04:51:00+00:00">2027-01-02 UTC</time>
+      <span class="tag merged">merged</span>
+    </div>
+    <h3>subagent-orchestration stage1</h3>
+    <p class="detail">Files 5 · Lines 354 · Tests passed 901</p>
+  </li>
+  <li>
+    <div class="row-meta">
+      <time datetime="2027-01-02T01:31:00+00:00">2027-01-02 UTC</time>
+      <span class="tag merged">merged</span>
+    </div>
+    <h3>Per-challenge token capture on every bench run</h3>
+    <p class="detail">Files 5 · Lines 122 · Tests passed 894</p>
+  </li>
+  <li>
+    <div class="row-meta">
+      <time datetime="2027-01-01T14:56:00+00:00">2027-01-01 UTC</time>
+      <span class="tag merged">merged</span>
+    </div>
+    <h3>Wire market-shadow jobs into the daemon via the existing KQL</h3>
+    <p class="detail">Files 4 · Lines 195 · Tests passed 891</p>
+  </li>
+  <li>
+    <div class="row-meta">
+      <time datetime="2027-01-01T12:14:00+00:00">2027-01-01 UTC</time>
+      <span class="tag merged">merged</span>
+    </div>
+    <h3>Fix pulse-coverage tournament 33131-live per-question auths</h3>
+    <p class="detail">Files 9 · Lines 169 · Tests passed 888</p>
+  </li>
+  <li>
+    <div class="row-meta">
+      <time datetime="2027-01-01T10:28:00+00:00">2027-01-01 UTC</time>
+      <span class="tag stable">stable</span>
+    </div>
+    <h3>KQL daily bench resumes per challenge and aggregates across</h3>
+    <p class="detail">Files 3 · Lines 151 · Tests passed 883</p>
+  </li>
+  <li>
+    <div class="row-meta">
+      <time datetime="2027-01-01T04:35:00+00:00">2027-01-01 UTC</time>
+      <span class="tag merged">merged</span>
+    </div>
+    <h3>su-06 log served model id refusal category on every engine</h3>
+    <p class="detail">Files 13 · Lines 150 · Tests passed 881</p>
+  </li>
+  <li>
+    <div class="row-meta">
+      <time datetime="2026-12-31T20:49:00+00:00">2026-12-31 UTC</time>
+      <span class="tag stable">stable</span>
+    </div>
+    <h3>Wire shadow page into site_refresh and check_site</h3>
+    <p class="detail">Files 7 · Lines 107 · Tests passed 878</p>
+  </li>
+  <li>
+    <div class="row-meta">
+      <time datetime="2026-12-31T17:51:00+00:00">2026-12-31 UTC</time>
+      <span class="tag merged">merged</span>
+    </div>
+    <h3>Batch memory indexing so the embedding model stays loaded an</h3>
+    <p class="detail">Files 4 · Lines 159 · Tests passed 876</p>
+  </li>
+  <li>
+    <div class="row-meta">
+      <time datetime="2026-12-31T15:22:00+00:00">2026-12-31 UTC</time>
+      <span class="tag rejected">rejected</span>
+    </div>
+    <h3>refresh_record.sh rebuilds edge.json before check_site 6882</h3>
+    <p class="detail">Files 0 · Lines — · Tests passed —</p>
+  </li>
+  <li>
+    <div class="row-meta">
+      <time datetime="2026-12-31T09:33:00+00:00">2026-12-31 UTC</time>
+      <span class="tag merged">merged</span>
+    </div>
+    <h3>Bench runsresults.json aggregator</h3>
+    <p class="detail">Files 3 · Lines 162 · Tests passed 872</p>
+  </li>
+  <li>
+    <div class="row-meta">
+      <time datetime="2026-12-31T04:19:00+00:00">2026-12-31 UTC</time>
+      <span class="tag merged">merged</span>
+    </div>
+    <h3>Memory reaches every job founder intent past-work recall</h3>
+    <p class="detail">Files 2 · Lines 128 · Tests passed 859</p>
+  </li>
+  <li>
+    <div class="row-meta">
+      <time datetime="2026-12-30T22:27:00+00:00">2026-12-30 UTC</time>
+      <span class="tag merged">merged</span>
+    </div>
+    <h3>Daily frontier KQL bench run via kql_broker plus public resu</h3>
+    <p class="detail">Files 5 · Lines 159 · Tests passed 847</p>
+  </li>
+  <li>
+    <div class="row-meta">
+      <time datetime="2026-12-30T21:36:00+00:00">2026-12-30 UTC</time>
+      <span class="tag merged">merged</span>
+    </div>
+    <h3>KQL_BROKER minimal metered broker for irbench retry narrower</h3>
+    <p class="detail">Files 2 · Lines 207 · Tests passed 845</p>
+  </li>
+  <li>
+    <div class="row-meta">
+      <time datetime="2026-12-30T19:36:00+00:00">2026-12-30 UTC</time>
+      <span class="tag merged">merged</span>
+    </div>
+    <h3>Metaculus bot full-coverage polling for Spring 33232 and Min</h3>
+    <p class="detail">Files 6 · Lines 275 · Tests passed 838</p>
+  </li>
+  <li>
+    <div class="row-meta">
+      <time datetime="2026-12-30T19:03:00+00:00">2026-12-30 UTC</time>
+      <span class="tag merged">merged</span>
+    </div>
+    <h3>Retrieval memory router for lead chat and workers</h3>
+    <p class="detail">Files 5 · Lines 358 · Tests passed 835</p>
+  </li>
+  <li>
+    <div class="row-meta">
+      <time datetime="2026-12-30T18:03:00+00:00">2026-12-30 UTC</time>
+      <span class="tag merged">merged</span>
+    </div>
+    <h3>Site fallback serving check sends browser headers and alerts</h3>
+    <p class="detail">Files 2 · Lines 127 · Tests passed 825</p>
+  </li>
+  <li>
+    <div class="row-meta">
+      <time datetime="2026-12-30T17:03:00+00:00">2026-12-30 UTC</time>
+      <span class="tag rejected">rejected</span>
+    </div>
+    <h3>Site fallback serving check sends browser headers and alerts</h3>
+    <p class="detail">Files 2 · Lines 56 · Tests passed —</p>
+  </li>
+  <li>
+    <div class="row-meta">
+      <time datetime="2026-12-30T10:49:00+00:00">2026-12-30 UTC</time>
+      <span class="tag merged">merged</span>
+    </div>
+    <h3>Paid-line distance judged on total score not the cutoff entr</h3>
+    <p class="detail">Files 2 · Lines 52 · Tests passed 821</p>
+  </li>
+  <li>
+    <div class="row-meta">
+      <time datetime="2026-12-30T09:15:00+00:00">2026-12-30 UTC</time>
+      <span class="tag merged">merged</span>
+    </div>
+    <h3>MiniBench source-reading guide via scheduler wrapper prereg</h3>
+    <p class="detail">Files 5 · Lines 136 · Tests passed 820</p>
+  </li>
+  <li>
+    <div class="row-meta">
+      <time datetime="2026-12-30T08:10:00+00:00">2026-12-30 UTC</time>
+      <span class="tag rejected">rejected</span>
+    </div>
+    <h3>MiniBench bot reads the resolution source pre-registered v1</h3>
+    <p class="detail">Files 0 · Lines — · Tests passed —</p>
+  </li>
+  <li>
+    <div class="row-meta">
+      <time datetime="2026-12-30T07:36:00+00:00">2026-12-30 UTC</time>
+      <span class="tag merged">merged</span>
+    </div>
+    <h3>Range Evolution tab drops lead-cycle snapshots and stamps ge</h3>
+    <p class="detail">Files 2 · Lines 48 · Tests passed 817</p>
+  </li>
+  <li>
+    <div class="row-meta">
+      <time datetime="2026-12-30T05:57:00+00:00">2026-12-30 UTC</time>
+      <span class="tag merged">merged</span>
+    </div>
+    <h3>Site age judged on the live site when GitHub push is stale</h3>
+    <p class="detail">Files 2 · Lines 68 · Tests passed 815</p>
+  </li>
+  <li>
+    <div class="row-meta">
+      <time datetime="2026-12-30T05:15:00+00:00">2026-12-30 UTC</time>
+      <span class="tag merged">merged</span>
+    </div>
+    <h3>MiniBench alarm judged on real open questions narrow retry</h3>
+    <p class="detail">Files 2 · Lines 57 · Tests passed 814</p>
+  </li>
+  </ol>
+</section>
+</main>
+</body>
+</html>

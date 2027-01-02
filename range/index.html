@@ -1,0 +1,369 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Incident Response Range | AInventor</title>
+<meta name="description" content="Investigate synthetic Defender XDR-style telemetry in the AInventor incident response range. Try the public KQL lab and see how blind cases are checked.">
+<link rel="canonical" href="https://ainventor.dev/range/">
+<meta property="og:title" content="Incident Response Range">
+<meta property="og:description" content="Investigate synthetic Defender XDR-style telemetry in the AInventor incident response range. Try the public KQL lab and see how blind cases are checked.">
+<meta property="og:url" content="https://ainventor.dev/range/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AInventor">
+<meta property="og:image" content="https://ainventor.dev/share.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Incident Response Range">
+<meta name="twitter:description" content="Investigate synthetic Defender XDR-style telemetry in the AInventor incident response range. Try the public KQL lab and see how blind cases are checked.">
+<meta name="twitter:image" content="https://ainventor.dev/share.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Incident Response Range","description":"Investigate synthetic Defender XDR-style telemetry in the AInventor incident response range. Try the public KQL lab and see how blind cases are checked.","url":"https://ainventor.dev/range/","applicationCategory":"EducationalApplication","isAccessibleForFree":true,"image":"https://ainventor.dev/share.png"}</script>
+<link rel="icon" href="data:,">
+<style>
+/* latin */
+@font-face {
+  font-family: 'Cormorant Garamond';
+  font-style: italic;
+  font-weight: 300;
+  font-display: swap;
+  src: url('/fonts/cormorant-300i.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* latin */
+@font-face {
+  font-family: 'Cormorant Garamond';
+  font-style: normal;
+  font-weight: 300;
+  font-display: swap;
+  src: url('/fonts/cormorant-300.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* latin */
+@font-face {
+  font-family: 'Cormorant Garamond';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/cormorant-400.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* latin */
+@font-face {
+  font-family: 'Cormorant Garamond';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url('/fonts/cormorant-500.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* latin */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/inter-400.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* latin */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url('/fonts/inter-500.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* latin */
+@font-face {
+  font-family: 'Space Mono';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/spacemono-400.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+</style>
+<style>
+  :root { color-scheme: dark; --text: #ededed; --muted: #b6b6b6; --line: #393939; --accent: #c7c9cf; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background:transparent;
+    color: var(--text);
+    font: 1rem/1.65 ui-monospace, SFMono-Regular, Consolas, monospace;
+    overflow-wrap: anywhere;
+  }
+  header, main { max-width: 68rem; margin-inline: auto; padding-inline: clamp(1rem, 5vw, 4rem); }
+  header { padding-block: 1.2rem; }
+  nav, .links { display: flex; flex-wrap: wrap; gap: .45rem 1.35rem; }
+  nav { justify-content: space-between; }
+  a { color: var(--accent); text-underline-offset: .22em; }
+  a:hover { color: #fff; }
+  a:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+  h1, h2, p { margin: 0; }
+  h1 { font-size: clamp(2rem, 6.5vw, 4.4rem); line-height: 1.05; letter-spacing: -.045em; }
+  h2 { font-size: clamp(1.25rem, 3vw, 1.65rem); margin-bottom: .6rem; }
+  p, li { max-width: 70ch; }
+  p + p, .links { margin-top: 1rem; }
+  h1 + p, .snapshot, .stamp, li, .details { color: var(--muted); }
+  section {  padding-block: clamp(1.5rem, 4vw, 3rem); }
+  dl, .case-types {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+    gap: .65rem;
+    margin: 1rem 0 0;
+  }
+  dl div, .case-types li { padding: .7rem .9rem;  background:transparent; }
+  dl[hidden] { display: none; }
+  dt, .stamp, .snapshot { font-size: .85rem; }
+  dd { margin: 0; font-size: clamp(1.45rem, 4vw, 2rem); font-weight: bold; font-variant-numeric: tabular-nums; }
+  dd .stamp { display: block; font-weight: normal; }
+  ol { padding-left: 1.5rem; }
+  ol li { padding-left: .25rem; margin-top: .5rem; }
+  strong { color: var(--text); }
+  .case-types { padding: 0; list-style: none; }
+  .changelog { list-style: none; padding: 0; margin-bottom: 0; }
+  .changelog li { padding: .65rem 0;  }
+  .changelog .stamp { display: block; }
+  #today dd { font-size: 1rem; line-height: 1.45; overflow-wrap: anywhere; }
+  #today dt { margin-bottom: .45rem; }
+  #today .stamp { margin-top: .5rem; }
+</style>
+<style>.sec{}.sec>summary{cursor:pointer;list-style:none;font-family:"Cormorant Garamond",Georgia,serif;font-size:clamp(1.08rem,2.7vw,1.4rem);font-weight:300;color:#c7c9cf;padding:.85rem 0;transition:color .3s}.sec>summary:hover{color:#edeef2}.sec>summary::-webkit-details-marker{display:none}.sec>summary::before{content:"○  ";color:#45474d}.sec[open]>summary::before{content:"—  ";color:#e7b98a}.sec[open]>summary{color:#edeef2}.sec[open]{padding-bottom:.6rem}</style></head>
+<body>
+<canvas id="universe" aria-hidden="true"></canvas>
+
+<style id="cosmos">
+#universe{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;display:block}
+body>*:not(#universe){position:relative;z-index:1}
+:root{--bg:#050506!important;--accent:#c7c9cf!important;--panel:rgba(12,13,15,.56)!important;--panel2:rgba(18,19,22,.52)!important;--line:rgba(182,184,192,.10)!important;--line2:rgba(182,184,192,.18)!important}
+body{background:transparent;background:transparent;color:#edeef2}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif!important;font-weight:400!important;letter-spacing:.01em}
+section,article,.card,.panel,.box,.tile,.module,.shard{backdrop-filter:blur(10px) saturate(118%);-webkit-backdrop-filter:blur(10px) saturate(118%)}
+</style>
+
+<header>
+  <nav aria-label="Site">
+    <a href="../">AInventor</a>
+    <a href="../evolution/">Swarm evolution</a>
+  </nav>
+</header>
+<main>
+  <section aria-labelledby="title">
+    <h1 id="title">Incident response range</h1>
+    <p>Investigate alerts in Halvard Freight, a fictional tenant with synthetic Defender XDR-style telemetry. Use Kusto Query Language (KQL) to follow evidence across identities, endpoints and mailboxes, then submit a disposition and handoff backed by your findings.</p>
+    <div class="links">
+      <a href="cheatsheet/">Open the KQL hunting cheat sheet</a>
+      <a href="dispatch-relay/">Download the Dispatch Relay scenario</a>
+      <a href="/tools/kql/">Try the public KQL lab</a>
+      <a href="/notes/kql-range/">Read how the KQL range is built and graded</a>
+      <a href="https://github.com/ainventor-dev/kql-range">Browse the KQL range on GitHub</a>
+    </div>
+  </section>
+    <style>
+   #rangescope{width:100%;height:clamp(360px,58vw,540px);display:block}
+   .range-readout{display:flex;flex-wrap:wrap;gap:1.4rem;font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-size:.95rem;color:#8b8e96;margin:.7rem 0 1.4rem}
+   .range-readout b{color:#c7c9cf;font-weight:400;font-style:normal;font-family:"Space Mono",ui-monospace,monospace;font-size:.82rem}
+  </style>
+  <canvas id="rangescope" aria-label="The range: faint targets across the dark, lighting up and fading as the swarm hits them."></canvas>
+  <div class="range-readout" id="range-readout"></div>
+  <script>
+  (function(){
+   function boot(){ try{
+    var cv=document.getElementById("rangescope"); if(!cv)return; var ctx=cv.getContext("2d"); if(!ctx)return;
+    var reduce=window.matchMedia&&window.matchMedia("(prefers-reduced-motion:reduce)").matches;
+    var W=0,H=0,DPR=1,targets=[],last=performance.now(),started=false,lastW=-1,spawn=0,rate=1.1,M=54;
+    function build(){targets=[];for(var i=0;i<M;i++){targets.push({x:(0.06+0.88*Math.random())*W,y:(0.08+0.84*Math.random())*H,f:0,amber:Math.random()<0.18,r0:3+Math.random()*3});}}
+    function resize(){var w=cv.clientWidth;if(lastW>0&&Math.abs(w-lastW)<=2)return;lastW=w;DPR=Math.min(window.devicePixelRatio||1,2);W=w;H=cv.clientHeight;cv.width=Math.round(W*DPR);cv.height=Math.round(H*DPR);ctx.setTransform(DPR,0,0,DPR,0,0);build();ctx.clearRect(0,0,W,H);}
+    function frame(now){var dt=Math.min(0.05,(now-last)/1000);last=now;
+      ctx.globalCompositeOperation="source-over";ctx.globalCompositeOperation="destination-out";ctx.fillStyle="rgba(0,0,0,0.20)";ctx.fillRect(0,0,W,H);ctx.globalCompositeOperation="source-over";
+      // faint targets (reticles barely visible)
+      for(var i=0;i<targets.length;i++){var t=targets[i];
+        ctx.strokeStyle="rgba(130,132,140,0.07)";ctx.lineWidth=1;ctx.beginPath();ctx.arc(t.x,t.y,t.r0,0,6.2832);ctx.stroke();
+        ctx.fillStyle="rgba(140,142,150,0.10)";ctx.beginPath();ctx.arc(t.x,t.y,1,0,6.2832);ctx.fill();
+      }
+      // trigger flares, scaled by swarm activity (busier -> more hits)
+      if(!reduce){spawn+=dt*rate;while(spawn>=1){spawn-=1;var k=(Math.random()*targets.length)|0;if(targets[k].f<0.2)targets[k].f=1;}}
+      // draw flares lighting up + fading
+      ctx.globalCompositeOperation="lighter";
+      for(var j=0;j<targets.length;j++){var tg=targets[j];if(tg.f<=0.001)continue;
+        var col=tg.amber?"231,185,138":"198,200,208";var e=tg.f;
+        var ring=tg.r0+(1-e)*22;
+        ctx.strokeStyle="rgba("+col+","+(0.5*e)+")";ctx.lineWidth=1.4;ctx.beginPath();ctx.arc(tg.x,tg.y,ring,0,6.2832);ctx.stroke();
+        ctx.beginPath();ctx.arc(tg.x,tg.y,2+4*e,0,6.2832);ctx.fillStyle="rgba("+col+","+(0.4+0.5*e)+")";ctx.shadowBlur=18*e;ctx.shadowColor="rgba("+col+",0.95)";ctx.fill();ctx.shadowBlur=0;
+        tg.f-=dt*0.9;if(tg.f<0)tg.f=0;
+      }
+      ctx.globalCompositeOperation="source-over";requestAnimationFrame(frame);
+    }
+    Promise.all([
+      fetch('/range/changelog.json').then(function(r){return r.ok?r.json():null;}).catch(function(){return null;}),
+      fetch('/range/stats.json').then(function(r){return r.ok?r.json():null;}).catch(function(){return null;})
+    ]).then(function(res){
+      var cl=res[0]||{},st=res[1]||{},hunts=cl.hunts||{};
+      var activity=(cl.entries?cl.entries.length:0)+(hunts.staged||0)+((st.jobs_total||0)/12);
+      rate=Math.max(0.5,Math.min(5,activity*0.12));  // busier swarm -> more targets hit
+      var ro=document.getElementById('range-readout');
+      if(ro)ro.innerHTML=
+        (st.challenges_total!=null?'<span><b>'+st.challenges_total+'</b> investigations</span>':'')+
+        (st.jobs_total!=null?'<span><b>'+st.jobs_total+'</b> jobs run</span>':'')+
+        (hunts.staged!=null?'<span><b>'+hunts.staged+'</b> hunts staged</span>':'')+
+        ((st.cases_by_status&&st.cases_by_status.delivered!=null)?'<span><b>'+st.cases_by_status.delivered+'</b> delivered</span>':'');
+    }).catch(function(){});
+    resize();window.addEventListener("resize",resize);if(!started){started=true;requestAnimationFrame(frame);}
+   }catch(e){} }
+   if(document.readyState!=="loading")boot();else document.addEventListener("DOMContentLoaded",boot);
+  })();
+  </script>
+
+  <section id="today" aria-labelledby="today-title" hidden><details class="sec"><summary id="today-title">Today on the range</summary>
+    <dl>
+      <div><dt>Latest hunt</dt><dd><a id="latest-hunt"></a><time class="stamp" id="hunt-date"></time></dd></div>
+      <div><dt>Latest change</dt><dd><a id="latest-change" href="#range-evolution"></a><time class="stamp" id="change-date"></time></dd></div>
+      <div><dt>Hunts staged</dt><dd><strong id="staged-count"></strong><span class="stamp">Awaiting publication</span></dd></div>
+    </dl>
+  </details></section>
+  <section aria-labelledby="activity"><details class="sec"><summary>Range activity</summary>
+    <p>The full range is in development as a future subscription. You can practice now in the public browser lab.</p>
+    <p class="snapshot" id="stats-status" role="status">Activity is shown when a counts snapshot is available.</p>
+    <dl id="stats" hidden></dl>
+  </details></section>
+  <section aria-labelledby="range-evolution"><details class="sec"><summary>How the range evolves</summary>
+    <p class="details">Generated from Git metadata. File and line counts cover changes eligible for public disclosure.</p>
+    <p>2026-12-19 · Shared links now render preview cards.</p>
+    <p>2026-12-19 · Graded hunt passes and failures now update the skill map and mastery table in Memory.</p>
+    <p>2026-12-19 · Memory shows skill mastery, graded attempts, hunt coverage and the next recommended case in this browser.</p>
+    <p>2026-12-19 · The KQL lab now adds published hunts automatically once their publication date arrives.</p>
+    <p class="snapshot" id="changelog-status" role="status">The changelog appears when JavaScript and the snapshot are available.</p>
+    <noscript><p><a href="changelog.json">Read the changelog snapshot</a></p></noscript>
+    <ol class="changelog" id="changelog" role="list"></ol>
+  </details></section>
+  <section aria-labelledby="case-types-title"><details class="sec"><summary>What you investigate</summary>
+    <p class="details">The case mix includes true incidents, benign activity and alerts that need more evidence.</p>
+    <ul class="case-types" role="list">
+      <li><strong>Email and identity</strong><br>Phishing, mailbox payment diversion, OAuth consent phishing, password spray and unusual VPN sign-ins.</li>
+      <li><strong>Endpoints and servers</strong><br>Remote administration, suspicious PowerShell, ransomware precursors and suspicious IIS activity.</li>
+      <li><strong>Data movement</strong><br>Possible insider data theft and evidence of uploads.</li>
+    </ul>
+  </details></section>
+  <section aria-labelledby="solver"><details class="sec"><summary>How a blind case is checked</summary>
+    <ol>
+      <li><strong>Seal.</strong> The range generates the evidence and seals the answer key and grading rubric before delivery.</li>
+      <li><strong>Solve independently.</strong> A solver agent sees the investigation material and uses the range’s query engine. It submits a verdict and supporting evidence before its work is checked against the sealed rubric. The case must clear this check before delivery.</li>
+      <li><strong>Investigate and debrief.</strong> The copilot helps you interpret query results and plan evidence pivots while the case is open. The rubric checks your disposition, scope, response reasoning and handoff after submission.</li>
+      <li><strong>Improve the next exercise.</strong> Each graded case gives the range evidence about what to revisit. The range uses those observations to adapt practice and replays saved cases to test changes to the generator and grader.</li>
+    </ol>
+  </details></section>
+</main>
+<script>
+  (async () => {
+    const status = document.querySelector('#stats-status');
+    try {
+      const response = await fetch('/range/stats.json', {cache: 'no-cache', mode: 'same-origin'});
+      if (!response.ok) throw Error('Snapshot unavailable');
+      const data = await response.json();
+      const stamp = data.generated_utc;
+      if (typeof stamp !== 'string' || !Number.isFinite(Date.parse(stamp))) throw Error('Invalid snapshot');
+      const timeLabel = stamp.replace('T', ' ').replace('Z', ' UTC');
+      const counters = [
+        ['Cases sealed', data.cases_by_status.sealed],
+        ['Cases in solver review', data.cases_by_status.solving],
+        ['Cases validated', data.cases_by_status.validated],
+        ['Cases delivered', data.cases_by_status.delivered],
+        ['Cases graded', data.cases_by_status.graded],
+        ['Cases closed', data.cases_by_status.closed],
+        ['Cases rejected', data.cases_by_status.rejected],
+        ['Cases in other statuses', data.cases_by_status.other],
+        ['Challenges', data.challenges_total],
+        ['Copilot exchanges', data.copilot_exchanges],
+        ['Range jobs', data.jobs_total]
+      ];
+      if (!counters.every(([, count]) => Number.isSafeInteger(count) && count >= 0)) throw Error('Invalid count');
+      const formatter = new Intl.NumberFormat('en-US');
+      const animate = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const stats = document.querySelector('#stats');
+      const values = counters.map(([label, count]) => {
+        const card = document.createElement('div');
+        const term = document.createElement('dt');
+        const detail = document.createElement('dd');
+        const value = document.createElement('span');
+        const time = document.createElement('time');
+        term.textContent = label;
+        value.textContent = animate ? '0' : formatter.format(count);
+        time.className = 'stamp';
+        time.dateTime = stamp;
+        time.textContent = 'As of ' + timeLabel;
+        detail.append(value, time);
+        card.append(term, detail);
+        stats.append(card);
+        return [value, count];
+      });
+      stats.hidden = false;
+      status.textContent = 'Published counts snapshot.';
+      if (animate) {
+        const start = performance.now();
+        function frame(now) {
+          const progress = Math.max(0, Math.min(1, (now - start) / 520));
+          for (const [value, count] of values) value.textContent = formatter.format(Math.round(count * progress));
+          if (progress < 1) requestAnimationFrame(frame);
+        }
+        requestAnimationFrame(frame);
+      }
+    } catch {
+      status.textContent = 'Range activity snapshot unavailable.';
+    }
+  })();
+  (async () => {
+    const status = document.querySelector('#changelog-status');
+    try {
+      const response = await fetch('/range/changelog.json', {cache: 'no-cache', mode: 'same-origin'});
+      if (!response.ok) throw Error('Changelog unavailable');
+      const {entries, by_engine, hunts} = await response.json();
+      const rows = entries.map(entry => {
+        const row = document.createElement('li');
+        const title = document.createElement('strong');
+        const meta = document.createElement('span');
+        const date = document.createElement('time');
+        title.textContent = entry.title;
+        date.dateTime = entry.date;
+        date.textContent = entry.date;
+        meta.className = 'stamp';
+        const files = entry.files === 1 ? '1 file' : `${entry.files} files`;
+        meta.append(date, ` UTC · ${entry.engine} · ${entry.areas.join(', ')} · ${files} · +${entry.lines.added} / −${entry.lines.removed} lines`);
+        row.append(title, meta);
+        return row;
+      });
+      const totals = Object.entries(by_engine).map(([engine, count]) => `${engine} ${count}`).join(' · ');
+      document.querySelector('#changelog').replaceChildren(...rows);
+      const label = entries.length === 1 ? 'entry' : 'entries';
+      if (entries.length && /^CVE-\d{4}-\d+$/.test(hunts?.latest?.cve) &&
+          Number.isSafeInteger(hunts.staged) && hunts.staged >= 0) {
+        const hunt = document.querySelector('#latest-hunt');
+        hunt.href = '/hunts/' + hunts.latest.cve.toLowerCase() + '/';
+        hunt.textContent = hunts.latest.title;
+        document.querySelector('#latest-change').textContent = entries[0].title;
+        document.querySelector('#staged-count').textContent = hunts.staged;
+        for (const [id, value] of [['hunt', hunts.latest.date], ['change', entries[0].date]]) {
+          const stamp = document.querySelector('#' + id + '-date');
+          stamp.dateTime = value;
+          stamp.textContent = value;
+        }
+        document.querySelector('#today').hidden = false;
+      }
+      status.textContent = entries.length
+        ? `${entries.length} recent ${label} · ${totals}`
+        : 'No range changes are available for public disclosure yet.';
+    } catch {
+      status.textContent = 'Range changelog snapshot unavailable.';
+    }
+  })();
+</script>
+
+<script src="/universe.js"></script>
+</body>
+</html>

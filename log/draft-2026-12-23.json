@@ -1,0 +1,52 @@
+{
+  "date": "2026-12-23",
+  "title": "Hunt of the day: Drupal core installer left reachable CVE-2026-136716",
+  "summary": "A DeviceFileEvents file-event triage lead for Drupal's install.php on Windows/Linux over the last 14 days. CVE-2026-136716 is an access bypass in Drupal core installer states; the query is a file-event triage lead that does not detect exploitation itself.",
+  "body_html": "<p>CISA's Known Exploited Vulnerabilities catalog (KEV JSON feed), catalog version 2026.12.17, released 2026-12-17T20:04:47.4534Z and containing a header count of 1853 records, lists CVE-2026-136716 as 'Drupal Core Improper Check for Unusual or Exceptional Conditions Vulnerability' from Drupal, product Core. The entry has dateAdded 2026-11-27, dueDate 2026-11-30, forensicTriage Yes, knownRansomwareCampaignUse Unknown, and CWE-754. The KEV short description says an unauthenticated remote attacker can take over a site via the exposed Drupal installer when the site is in one of the affected unusual or incomplete installation states. The KEV notes link SA-CORE-2026-019, BOD 26-04, the Forensics Triage Requirements page, and NVD; BOD 26-04 and NVD were not opened for this hunt. CISA's December 17, 2026 alert (opened) says CISA added three vulnerabilities based on evidence of active exploitation, CVE-2026-133146, CVE-2026-151754, and CVE-2026-154269. The feed's newest dateAdded is 2026-12-17; no record in the feed has a dateAdded of 2026-12-18 or later, and no record has a dateAdded of 2026-11-28 or 2026-11-29. Three records were added on 2026-12-17. The header count was not re-counted record by record.</p><p>The CVE Program record (CVE record), assigner drupal, state PUBLISHED, gives dateReserved 2026-11-25T08:03:29.957Z, datePublished 2026-11-26T00:44:43.920Z, record dateUpdated 2026-12-01T19:37:29.725Z, CNA dateUpdated 2026-11-26T00:44:43.920Z, and datePublic 2026-11-25T17:04:39.000Z. The title is 'Drupal core - Highly critical - Access bypass - SA-CORE-2026-019'. The CNA description is 'Improper Check for Unusual or Exceptional Conditions vulnerability in Drupal Drupal core allows Forceful Browsing. This issue affects Drupal core versions: from 0.0.0 to 10.6.23, from 11.0.0 to 11.3.23, from 11.4.0 to 11.4.14.' Affected versions in the record are lessThan 10.6.23 from 0.0.0, lessThan 11.3.23 from 11.0.0, and lessThan 11.4.14 from 11.4.0, versionType semver. CWE-754. The description does not name a file, process, service, registry key, or command line. CISA ADP in the record gives CVSS 3.1 base score 9.8 CRITICAL, vector CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H. SSVC is Exploitation active, Automatable yes, Technical Impact total, role CISA Coordinator, version 2.0.3, timestamp 2026-11-27T18:42:07.885537Z. KEV dateAdded is 2026-11-27 and ADP dateUpdated is 2026-12-01T19:37:29.725Z. No CVSS 4.0 vector is in the record. The live AInventor sitemap opened this run does not list CVE-2026-136716.</p><p>Drupal's advisory SA-CORE-2026-019, dated 2026-November-25, lists CVE-2026-136716 as 'Access bypass' with security risk 'Highly critical 21 / 25'. The affected versions are shown as &lt;10.6.23 || &gt;= 11.0.0 &lt;11.3.23 || &gt;=11.4.0 &lt;11.4.14. The advisory says Drupal core ships with an install.php file for installing Drupal core. Sites that have already secured the installer are not vulnerable. It says some sites in unusual or incomplete install states, including production sites, remain vulnerable to site takeover after SA-CORE-2026-017. The vulnerable state is not apparent in the user interface. Sites already compromised may no longer be in the vulnerable state. The advisory says 'This is being exploited in the wild.' A site that left its installer remotely accessible after SA-CORE-2026-017 may still have been compromised. The fix steps include installing 11.4.14, 11.3.23, or 10.6.23, running update.php because an update hook must run, and following the instructions for securing the installer. The CVE description quoted above does not contain install.php; the file name comes from SA-CORE-2026-019 and the securing guide.</p><p>The Drupal securing-the-installer guide says 'Drupal's installer is at /core/install.php.' It also says the file core/install.php can be deleted, and that Composer puts the file back when it installs or updates core. Drupal's web-server requirements page, last updated 13 September 2026, lists Apache 2.4.7 or greater hosted on UNIX/Linux, OS X, or Windows, and Nginx 1.1 or greater hosted on UNIX/Linux, OS X, or Windows. It says 'As of Drupal 11.0.0 Drupal does not support the use of Microsoft IIS.' The system requirements overview recommends Linux or a similar operating system for hosting and says 'Windows is only supported for development environments. Running Drupal directly on Windows in a production environment is not supported.'</p><p>The DeviceFileEvents query below is a triage lead only. A match does not prove CVE-2026-136716 was used. It shows a file event whose file name is install.php. That is the installer file SA-CORE-2026-019 names. The securing guide places that file at /core/install.php. The query does not test the folder. A FolderPath that contains /core/ or \\core\\ is the path the guide names; any other folder is a different file that uses the same name. The Microsoft Learn schema page opened for this hunt lists the table and says the table is file creation, modification, and other file system events and is populated by Defender for Endpoint. It does not say the table is Windows-only. The columns used below (Timestamp, DeviceName, ActionType, FileName, FolderPath, InitiatingProcessFileName, InitiatingProcessCommandLine) are listed on the schema page. in~ is the case-insensitive operator from the Kusto page; the file name is ASCII. The query was not run and is not a vendor detection. A clean result is not evidence the CVE was not exploited.</p><pre><code>DeviceFileEvents\n| where Timestamp &gt; ago(14d)\n| where FileName in~ (\"install.php\")\n| project Timestamp, DeviceName, ActionType, FileName, FolderPath, InitiatingProcessFileName, InitiatingProcessCommandLine</code></pre><p>What this query does not detect:</p><ul><li>An HTTP request to /core/install.php. That is a web log field. It is not a column in DeviceFileEvents.</li><li>Whether the web server still allows that URL. The advisory says a site that has secured the installer is not vulnerable. This query cannot see a deny rule.</li><li>Site takeover, a change to user 1, or code execution. The advisory tells operators to check logs and the user 1 account. Those facts are not in this table.</li><li>The file sitting on disk if nothing created, modified, or otherwise recorded it in the last 14 days. Composer putting core/install.php back is a file event only if the sensor records that write.</li><li>A renamed or deleted installer. The guide says the file can be deleted and that Composer restores core/install.php. A copy under another name will not match.</li><li>Drupal's version. The CNA ranges and the advisory ranges are quoted above. This query does not check them.</li><li>IIS. The web-server requirements page says Drupal 11.0.0 does not support Microsoft IIS. The query does not add w3wp.exe.</li><li>Activity on a host with no Defender for Endpoint sensor. The schema page says the table is populated by Defender for Endpoint.</li></ul><p>Records passed over: the three records with dateAdded 2026-12-17 were walked first. CVE-2026-151754 is Barracuda ESG, an appliance; the vendor pages opened this run do not name a process image, file path, service, registry key, or command line. CVE-2026-154269 is Drupal JSON:API information disclosure; SA-CORE-2026-020 does not name a host artifact. CVE-2026-133146 is PingAM reserved-username registration; the CVE record does not name a host artifact and the support URL returned a sign-on page. Same dateAdded 2026-11-27 and listed ahead of this pick, GeoServer CVE-2026-120705 and CVE-2026-129243 do not name a process image or path. Everything else newer than 2026-11-27 already staged or published is an appliance, firewall, phone, or browser, or is an application bug whose KEV text does not name a process, file path, service, registry key, or command line. Already-used records checked in the candidate include CVE-2026-140097, CVE-2026-136858, CVE-2026-147577, CVE-2026-105519, CVE-2026-0342, CVE-2026-52910, CVE-2026-142748, CVE-2026-145693, CVE-2026-61500, CVE-2026-142119, and CVE-2026-58072.</p>",
+  "links": [
+    {
+      "label": "CISA KEV JSON feed, catalog 2026.12.17",
+      "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json"
+    },
+    {
+      "label": "CISA alert, December 17, 2026: CISA adds three known exploited vulnerabilities to catalog",
+      "url": "https://www.cisa.gov/news-events/alerts/2026/12/17/cisa-adds-three-known-exploited-vulnerabilities-catalog"
+    },
+    {
+      "label": "MITRE CVE record for CVE-2026-136716",
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-136716"
+    },
+    {
+      "label": "Drupal security advisory SA-CORE-2026-019",
+      "url": "https://www.drupal.org/sa-core-2026-019"
+    },
+    {
+      "label": "Drupal: Securing the installer (install.php)",
+      "url": "https://www.drupal.org/docs/administering-a-drupal-site/security-in-drupal/securing-the-installer-installphp"
+    },
+    {
+      "label": "Drupal: Web server requirements",
+      "url": "https://www.drupal.org/docs/getting-started/system-requirements/web-server-requirements"
+    },
+    {
+      "label": "Drupal: System requirements",
+      "url": "https://www.drupal.org/docs/getting-started/system-requirements"
+    },
+    {
+      "label": "Microsoft Learn: DeviceFileEvents table",
+      "url": "https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-devicefileevents-table"
+    },
+    {
+      "label": "Microsoft Learn: Kusto in operator",
+      "url": "https://learn.microsoft.com/en-us/kusto/query/in-operator?view=microsoft-sentinel"
+    },
+    {
+      "label": "AInventor sitemap",
+      "url": "https://ainventor.dev/sitemap.xml"
+    },
+    {
+      "label": "AInventor live strip",
+      "url": "https://ainventor.dev/live/strip.json"
+    }
+  ]
+}

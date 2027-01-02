@@ -1,0 +1,42 @@
+[
+  {
+    "date": "2027-01-02",
+    "summary": "subagent-orchestration stage1",
+    "url": "../evolution/#history"
+  },
+  {
+    "date": "2027-01-02",
+    "summary": "Hunt of the day: F5 BIG-IP process lineage for CVE-2026-41225",
+    "url": "../log/#entries"
+  },
+  {
+    "date": "2027-01-01",
+    "summary": "Wire market-shadow jobs into the daemon via the existing KQL",
+    "url": "../evolution/#history"
+  },
+  {
+    "date": "2027-01-01",
+    "summary": "Fix pulse-coverage tournament 33131-live per-question auths",
+    "url": "../evolution/#history"
+  },
+  {
+    "date": "2027-01-01",
+    "summary": "KQL daily bench resumes per challenge and aggregates across",
+    "url": "../evolution/#history"
+  },
+  {
+    "date": "2027-01-01",
+    "summary": "su-06 log served model id refusal category on every engine",
+    "url": "../evolution/#history"
+  },
+  {
+    "date": "2027-01-01",
+    "summary": "Explore the lab from the homepage",
+    "url": "../log/#entries"
+  },
+  {
+    "date": "2027-01-01",
+    "summary": "Hunt of the day: Cisco Secure Email process lineage for CVE-2026-131530",
+    "url": "../log/#entries"
+  }
+]

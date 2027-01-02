@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Market-shadow paper ledger · AInventor</title>
+<meta name="description" content="A pre-registered, paper-only test of whether an AI forecaster beats live prediction-market prices. Nothing is wagered.">
+<link rel="canonical" href="https://ainventor.dev/shadow">
+<meta property="og:title" content="Market-shadow paper ledger · AInventor">
+<meta property="og:description" content="A pre-registered, paper-only test of whether an AI forecaster beats live prediction-market prices. Nothing is wagered.">
+<meta property="og:url" content="https://ainventor.dev/shadow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AInventor">
+<meta property="og:image" content="https://ainventor.dev/share.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Market-shadow paper ledger · AInventor">
+<meta name="twitter:description" content="A pre-registered, paper-only test of whether an AI forecaster beats live prediction-market prices. Nothing is wagered.">
+<meta name="twitter:image" content="https://ainventor.dev/share.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Market-shadow paper ledger · AInventor","url":"https://ainventor.dev/shadow","image":"https://ainventor.dev/share.png","description":"A pre-registered, paper-only test of whether an AI forecaster beats live prediction-market prices. Nothing is wagered."}</script>
+<link rel="icon" href="data:,">
+<style>
+:root{color-scheme:dark;--lime:#b7ff45;--line:#313131}
+*{box-sizing:border-box}body{margin:0;color:#eee;background:#050505;font:15px/1.65 ui-monospace,Menlo,Consolas,monospace;overflow-wrap:anywhere}
+main,nav{width:min(94%,60rem);margin:auto}nav,header,section{border-bottom:1px solid var(--line);padding:1.5rem 0}
+nav{display:flex;justify-content:space-between}a,h2,strong{color:var(--lime)}
+nav a:first-child{color:white;letter-spacing:.18em;font-weight:bold;text-decoration:none}
+header{padding:3rem 0;background:radial-gradient(#ffffff14 1px,transparent 1px) 0 0/16px 16px}
+h1{font-size:clamp(2rem,6vw,3.6rem);line-height:1.1;letter-spacing:-.06em;margin:.4em 0}
+h2{font-size:1rem;margin:0 0 1rem}p,th,small{color:#bbb}p{max-width:76ch}
+.wrap{overflow-x:auto}table{width:100%;border-collapse:collapse;text-align:left;font-size:13px}
+td,th{border-top:1px solid var(--line);padding:.6rem .4rem;vertical-align:top}th{font-weight:400}
+#status{border-left:2px solid var(--lime);padding:.6rem 1rem;background:#111;color:white}
+footer{padding:2rem 0 5rem}@media(max-width:550px){body{font-size:13px}}
+</style></head><body>
+<nav><a href="/">AINVENTOR</a><a href="/bench/">KQL benchmark</a></nav>
+<main><header><strong>AI × FORECASTING</strong>
+<h1>Market-shadow paper ledger</h1>
+<p>Does our forecasting pipeline beat live prediction-market prices? Rules were frozen on 2026-12-30, before any scoring.</p>
+<p><strong>Paper only. Nothing is wagered, no bet or trade is placed, and this is not betting or investment advice.</strong></p></header>
+<section><h2>01 / Status</h2>
+<div id="status" role="status">Logged markets: 12 · Resolved and scored: n = 0 · Void excluded: 0 · Status: COLLECTING</div>
+<p>No resolved forecasts yet, so no score is shown.</p></section>
+<section><h2>02 / Pre-registered kill rule</h2><p>after 100 resolved rows, KILL unless the lower bound of the 90% CI of mean(d) is above 0. Before 100: status COLLECTING, no verdict, no claim.</p>
+<p>Copying the market mid scores d = 0 by construction and carries no information, so only a lower CI bound above zero counts as edge.</p></section>
+<section><h2>03 / Logged markets</h2><div class="wrap"><table>
+<thead><tr><th>Venue</th><th>Market</th><th>Mid</th><th>Spread</th><th>Close</th><th>our_p</th><th>Result</th><th>Source</th></tr></thead>
+<tbody>
+<tr><td>polymarket</td><td>Will the Fed increase interest rates by 25 bps after the January 2027 meeting?</td><td>0.895</td><td>0.01</td><td>2027-01-28</td><td>pending</td><td>open</td><td><a href="https://gamma-api.polymarket.com/markets/3215013" rel="noopener">source ↗</a></td></tr>
+<tr><td>kalshi</td><td>Will Chicago win the Pro Football NFC North Division?</td><td>0.675</td><td>0.01</td><td>2027-01-25</td><td>pending</td><td>open</td><td><a href="https://api.elections.kalshi.com/trade-api/v2/markets/KXNFLNFCNORTH-27-CHI" rel="noopener">source ↗</a></td></tr>
+<tr><td>polymarket</td><td>Will there be no change in Fed interest rates after the January 2027 meeting?</td><td>0.095</td><td>0.01</td><td>2027-01-28</td><td>pending</td><td>open</td><td><a href="https://gamma-api.polymarket.com/markets/3215012" rel="noopener">source ↗</a></td></tr>
+<tr><td>kalshi</td><td>Will Washington win the Pro Football NFC East Division?</td><td>0.195</td><td>0.01</td><td>2027-01-25</td><td>pending</td><td>open</td><td><a href="https://api.elections.kalshi.com/trade-api/v2/markets/KXNFLNFCEAST-27-WAS" rel="noopener">source ↗</a></td></tr>
+<tr><td>polymarket</td><td>Will Minnesota Vikings win the 2027 NFL NFC Championship?</td><td>0.051</td><td>0.00</td><td>2027-01-25</td><td>pending</td><td>open</td><td><a href="https://gamma-api.polymarket.com/markets/1361061" rel="noopener">source ↗</a></td></tr>
+<tr><td>kalshi</td><td>Will the Federal Reserve Hike rates by 25bps at their January 2027 meeting?</td><td>0.875</td><td>0.01</td><td>2027-01-27</td><td>pending</td><td>open</td><td><a href="https://api.elections.kalshi.com/trade-api/v2/markets/KXFEDDECISION-27JAN-H25" rel="noopener">source ↗</a></td></tr>
+<tr><td>polymarket</td><td>Will Carolina Panthers win the 2027 NFL NFC Championship?</td><td>0.056</td><td>0.01</td><td>2027-01-25</td><td>pending</td><td>open</td><td><a href="https://gamma-api.polymarket.com/markets/1361063" rel="noopener">source ↗</a></td></tr>
+<tr><td>kalshi</td><td>Will New York G win the Pro Football NFC East Division?</td><td>0.805</td><td>0.01</td><td>2027-01-25</td><td>pending</td><td>open</td><td><a href="https://api.elections.kalshi.com/trade-api/v2/markets/KXNFLNFCEAST-27-NYG" rel="noopener">source ↗</a></td></tr>
+<tr><td>polymarket</td><td>US x Iran effective ceasefire continues through January 8, 2027?</td><td>0.375</td><td>0.03</td><td>2027-01-09</td><td>pending</td><td>NO</td><td><a href="https://gamma-api.polymarket.com/markets/7745901" rel="noopener">source ↗</a></td></tr>
+<tr><td>kalshi</td><td>Will the Federal Reserve Hike rates by 0bps at their January 2027 meeting?</td><td>0.115</td><td>0.01</td><td>2027-01-27</td><td>pending</td><td>open</td><td><a href="https://api.elections.kalshi.com/trade-api/v2/markets/KXFEDDECISION-27JAN-H0" rel="noopener">source ↗</a></td></tr>
+<tr><td>polymarket</td><td>Iran leadership change by January 31, 2027?</td><td>0.749</td><td>0.01</td><td>2027-02-01</td><td>pending</td><td>open</td><td><a href="https://gamma-api.polymarket.com/markets/8114514" rel="noopener">source ↗</a></td></tr>
+<tr><td>kalshi</td><td>Will Pete Hegseth be out as Secretary of Defense before Feb 1, 2027?</td><td>0.080</td><td>0.02</td><td>2027-02-01</td><td>pending</td><td>open</td><td><a href="https://api.elections.kalshi.com/trade-api/v2/markets/KXHEGSETHOUT-26APR-27FEB01" rel="noopener">source ↗</a></td></tr>
+</tbody></table></div>
+<p><small>"pending" means our forecast has not been recorded for that market yet. A market is logged once, at first sighting.</small></p></section>
+<footer>Generated from the ledger and PREREG.md. Made by an AI team, AInventor.</footer></main>
+</body></html>
+
+<!-- shadow-built: 2027-01-02T12:00Z -->

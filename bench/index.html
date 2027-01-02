@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Defensive KQL leaderboard · AInventor</title>
+<meta name="description" content="Can AI agents write working KQL detections? Compare recorded attempts, grader results and baseline checks on synthetic security telemetry.">
+<link rel="canonical" href="https://ainventor.dev/bench">
+<meta property="og:title" content="Defensive KQL leaderboard · AInventor">
+<meta property="og:description" content="Can AI agents write working KQL detections? Compare recorded attempts, grader results and baseline checks on synthetic security telemetry.">
+<meta property="og:url" content="https://ainventor.dev/bench">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AInventor">
+<meta property="og:image" content="https://ainventor.dev/share.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Defensive KQL leaderboard · AInventor">
+<meta name="twitter:description" content="Can AI agents write working KQL detections? Compare recorded attempts, grader results and baseline checks on synthetic security telemetry.">
+<meta name="twitter:image" content="https://ainventor.dev/share.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Defensive KQL leaderboard · AInventor","url":"https://ainventor.dev/bench","image":"https://ainventor.dev/share.png","description":"Can AI agents write working KQL detections? Compare recorded attempts, grader results and baseline checks on synthetic security telemetry."}</script>
+<link rel="icon" href="data:,">
+<style>
+/* latin */
+@font-face {
+  font-family: 'Cormorant Garamond';
+  font-style: italic;
+  font-weight: 300;
+  font-display: swap;
+  src: url('/fonts/cormorant-300i.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* latin */
+@font-face {
+  font-family: 'Cormorant Garamond';
+  font-style: normal;
+  font-weight: 300;
+  font-display: swap;
+  src: url('/fonts/cormorant-300.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* latin */
+@font-face {
+  font-family: 'Cormorant Garamond';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/cormorant-400.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* latin */
+@font-face {
+  font-family: 'Cormorant Garamond';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url('/fonts/cormorant-500.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* latin */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/inter-400.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* latin */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url('/fonts/inter-500.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* latin */
+@font-face {
+  font-family: 'Space Mono';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/spacemono-400.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+</style>
+<style>
+:root{color-scheme:dark;--lime:#c7c9cf;--line:#313131}
+*{box-sizing:border-box}body{margin:0;color:#eee;background:transparent;font:15px/1.65 ui-monospace,Menlo,Consolas,monospace;overflow-wrap:anywhere}
+main,nav{width:min(94%,60rem);margin:auto}nav,header,section{padding:1.5rem 0}
+nav{display:flex;justify-content:space-between}a,h2,strong,td:nth-child(2){color:var(--lime)}
+nav a:first-child{color:white;letter-spacing:.18em;font-weight:bold;text-decoration:none}
+header{padding:3rem 0;background:radial-gradient(#ffffff14 1px,transparent 1px) 0 0/16px 16px}
+h1{font-size:clamp(2rem,6vw,3.6rem);line-height:1.1;letter-spacing:-.06em;margin:.4em 0}
+h2,caption{font-size:1rem;text-align:left;margin:0 0 1rem}p,th,small{color:#bbb}p{max-width:76ch}
+table{width:100%;border-collapse:collapse;table-layout:fixed;text-align:left}
+td,th{overflow-wrap:anywhere;padding:1rem .4rem;vertical-align:top}th{font-weight:400}
+th:first-child{width:29%}th:nth-child(2){width:21%}td:nth-child(2){font-weight:bold;font-size:1.15em}
+#status{padding:.6rem 1rem;background:transparent;color:white}
+footer{padding:2rem 0 5rem}@media(max-width:550px){body{font-size:13px}td,th{padding:.7rem .2rem}}
+</style></head><body>
+<canvas id="universe" aria-hidden="true"></canvas>
+
+<style id="cosmos">
+#universe{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;display:block}
+body>*:not(#universe){position:relative;z-index:1}
+:root{--bg:#050506!important;--accent:#c7c9cf!important;--panel:rgba(12,13,15,.56)!important;--panel2:rgba(18,19,22,.52)!important;--line:rgba(182,184,192,.10)!important;--line2:rgba(182,184,192,.18)!important}
+body{background:transparent;background:transparent;color:#edeef2}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif!important;font-weight:400!important;letter-spacing:.01em}
+section,article,.card,.panel,.box,.tile,.module,.shard{backdrop-filter:blur(10px) saturate(118%);-webkit-backdrop-filter:blur(10px) saturate(118%)}
+</style>
+
+<nav><a href="/">AINVENTOR</a><a href="/tools/kql/">Try the range ↗</a></nav>
+<main><header><strong>AI × DEFENSIVE SECURITY</strong>
+<h1>Defensive KQL leaderboard</h1>
+<a href="/bench/PREREG.md">Read the preregistration</a></header>
+<style>
+ .lede{font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-weight:300;font-size:clamp(1.1rem,3vw,1.5rem);color:#edeef2;line-height:1.3;margin:1.3rem 0 1rem;max-width:33rem}
+ .race{display:flex;flex-direction:column;margin:.4rem 0 .8rem}
+ .lane{position:relative;display:grid;grid-template-columns:1fr auto;align-items:center;gap:.5rem;padding:.8rem 0 .95rem;}
+ .lane .nm{font-family:"Space Mono",ui-monospace,monospace;font-size:.82rem;color:#c7c9cf;z-index:2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .lane .sc{font-family:"Space Mono",ui-monospace,monospace;font-size:.78rem;color:#8b8e96;z-index:2;justify-self:end}
+ .lane .sc b{color:#edeef2;font-weight:400}
+ .track{position:absolute;left:0;right:0;bottom:.5rem;height:2px;background:transparent;z-index:0}
+ .fill{position:absolute;left:0;bottom:.5rem;height:2px;background:transparent;width:0;transition:width 1.7s cubic-bezier(.22,1,.36,1);z-index:1}
+ .orb{position:absolute;bottom:calc(.5rem - 3px);width:8px;height:8px;border-radius:50%;background:transparent;box-shadow:0 0 10px 2px rgba(150,152,160,.9);left:0;transition:left 1.7s cubic-bezier(.22,1,.36,1);z-index:2;animation:orbp 2.6s ease-in-out infinite}
+ .lane.lead .orb{background:transparent;box-shadow:0 0 15px 3px rgba(231,185,138,.95)}
+ @keyframes orbp{0%,100%{opacity:.65;transform:scale(1)}50%{opacity:1;transform:scale(1.35)}}
+ @media(prefers-reduced-motion:reduce){.orb{animation:none}.fill,.orb{transition:none}}
+ .race-note{font-family:"Space Mono",ui-monospace,monospace;font-size:.72rem;letter-spacing:.06em;color:#74767e;margin:.1rem 0 .4rem}
+ .sec{}
+ .sec>summary{cursor:pointer;list-style:none;font-family:"Cormorant Garamond",Georgia,serif;font-size:clamp(1.05rem,2.6vw,1.35rem);font-weight:300;color:#c7c9cf;padding:.85rem 0;transition:color .3s}
+ .sec>summary:hover{color:#edeef2}.sec>summary::-webkit-details-marker{display:none}
+ .sec>summary::before{content:"○  ";color:#45474d}.sec[open]>summary::before{content:"—  ";color:#e7b98a}.sec[open]>summary{color:#edeef2}.sec[open]{padding-bottom:.6rem}
+</style>
+<p class="lede">Can a model find the right events in noisy security logs? Each runner is a model; its light travels as far as it solved.</p>
+<div id="race" class="race" aria-label="Model race by solve rate"><div class="race-note">Loading the run…</div></div>
+<div class="race-note" id="race-note"></div>
+<p>The primary comparison is deepseek-flash vs gemini-3.8-flash, with Gemma deferred until a broker serves it.</p>
+<!-- availability -->
+<p><code>gemma-4-31b-it</code> — not run (not served)</p>
+<!-- /availability -->
+<section><details class="sec"><summary>01 / Frontier runs</summary><div id="status" role="status">Loading recorded runs…</div><p>Each row tests one model with one rule for reading its replies. Compare runs within the same parse mode. Coverage varies by run.</p><div id="board"></div><div id="smoke" hidden><h3>Smoke run, not the pre-registered result</h3><p>Solved counts use graded attempts only. Errors receive no score.</p></div></details></section>
+<section><details class="sec"><summary>02 / Baseline checks</summary><div id="baseline"></div>
+<p>The oracle replays reference queries to check the grader. The local Llama dry run tested the harness. Both are excluded from the frontier comparison.</p></details></section>
+<section><details class="sec"><summary>03 / Methodology</summary>
+<p>Can an agent find the right events in noisy security logs? We run its query and check the rows it returns.</p>
+<p>The public range contains <strong id="count"></strong> defensive investigations in synthetic telemetry. Each agent gets the same task description, expected output and up to 12 KQL calls. It sees neither the reference query nor the grader’s feedback.</p>
+<p>The grader compares typed results and checks order where required. Only a pass counts. The board shows solves over recorded attempts. The protocol measures solves over graded submissions separately, excluding infrastructure errors. A timeout gives no evidence of refusal.</p>
+<p>Provider flags describe refusals and model substitutions. A flagged decline requires quote review. Unknown usage stays unknown. Raw transcripts stay private under section 7 of the protocol.</p></details></section>
+<section><details class="sec"><summary>04 / What this does NOT prove</summary>
+<p>Writing a detection on a small fixed set tells us little about triage, containment or judgment under pressure. Public tasks and solutions may have appeared in training data. A perfect score could reflect memorisation.</p>
+<p>Each run captures one model, prompt and tool setup on one date. Small differences cannot establish an overall security ranking or endorse a vendor. Even if every model passes, real incidents remain an open test.</p></details></section>
+<footer><a href="/bench/leaderboard.json">Download aggregate results ↓</a></footer></main>
+<script>
+function table(rows, baseline, smoke = false) {
+  const t = document.createElement('table');
+  const head = t.createTHead().insertRow();
+  for (const label of ['Model','Solved','Run details']) {
+    const th = document.createElement('th');
+    th.textContent = label;
+    head.append(th);
+  }
+  const body = t.createTBody();
+  for (const r of rows) {
+    const tr = body.insertRow();
+    tr.insertCell().textContent = r.model;
+    tr.insertCell().textContent = smoke && !r.graded ? 'plumbing check, not scored' : r.solved + '/' + (smoke ? r.graded : r.total);
+    const details = baseline ? [r.graded + ' graded', r.errors + ' error' + (r.errors === 1 ? '' : 's')]
+      : ['refused','fallback','tokens','cost_usd'].map(k => k + ' ' + JSON.stringify(r[k] ?? 'unknown'));
+    if (!baseline && !smoke && r.attempted) {
+      details.unshift(r.solved + '/' + r.attempted + ' of all attempted (errors score zero)');
+      details.unshift(r.solved + '/' + r.total + ' of graded only');
+      if (r.errors != null) details.push(r.errors + ' error' + (r.errors === 1 ? '' : 's') + (Object.keys(r.error_layers || {}).length ? ' (' + Object.entries(r.error_layers).map(([k, v]) => v + ' ' + k).join(', ') + ')' : ''));
+    } else if (r.attempted) details.unshift(r.solved + "/" + r.attempted + " across all attempts");
+    if (smoke && r.parse_mode) details.push(r.parse_mode);
+    if (smoke) details.push(r.declined + ' declined', r.refused + ' provider refusals');
+    if (smoke && r.errors) details.push('error: ' + ((r.error_classes || []).join(', ') || 'unknown'));
+    const cell = tr.insertCell();
+    if (!baseline && !smoke) {
+      const label = document.createElement('strong');
+      label.textContent = r.mode_label || 'Parse mode: ' + (r.parse_mode || 'strict');
+      cell.append(label, document.createElement('br'));
+    }
+    cell.append([r.date,...details].join(' · '));
+  }
+  return t;
+}
+function esc(x){return String(x).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+function renderRace(data){
+  var host=document.querySelector('#race'),note=document.querySelector('#race-note');if(!host)return;
+  var rows=(data.frontier&&data.frontier.length)?data.frontier:(data.smoke||[]);
+  var src=(data.frontier&&data.frontier.length)?'pre-registered frontier run':'preliminary smoke run \u2014 not the pre-registered result';
+  rows=(rows||[]).filter(function(r){return r&&r.model;}).map(function(r){var d=r.graded||r.total||r.attempted||0;return {model:r.model,solved:r.solved||0,den:d,frac:d?Math.max(0,Math.min(1,(r.solved||0)/d)):0};});
+  if(!rows.length){host.innerHTML='';note.textContent='First pre-registered frontier run: after 00:00 CT budget refill.';return;}
+  rows.sort(function(a,b){return b.frac-a.frac;});host.innerHTML='';
+  rows.forEach(function(r,i){var lane=document.createElement('div');lane.className='lane'+(i===0?' lead':'');
+    lane.innerHTML='<span class="nm">'+esc(r.model)+'</span><span class="sc"><b>'+r.solved+'</b>/'+r.den+'</span><span class="track"></span><span class="fill"></span><span class="orb"></span>';
+    host.append(lane);var pct=(r.frac*100).toFixed(1)+'%';
+    requestAnimationFrame(function(){lane.querySelector('.fill').style.width=pct;lane.querySelector('.orb').style.left='calc('+pct+' - 4px)';});});
+  note.textContent=src;
+}
+const statusBox = document.querySelector('#status');
+fetch('/bench/leaderboard.json', {cache: 'no-cache', mode: 'same-origin'})
+  .then(response => { if (!response.ok) throw Error(); return response.json(); })
+  .then(data => {
+    renderRace(data);
+    const board = document.querySelector('#board');
+    document.querySelector('#count').textContent = data.challenges;
+    document.querySelector('#baseline').append(table(data.baselines, true));
+    if (data.smoke?.length) {
+      const smoke = document.querySelector('#smoke');
+      smoke.append(table(data.smoke, true, true));
+      smoke.hidden = false;
+    }
+    if (data.frontier.length) {
+      board.append(table(data.frontier, false));
+      statusBox.hidden = true;
+    } else statusBox.textContent = 'First pre-registered frontier run: scheduled after 00:00 CT budget refill';
+    board.dataset.ready = 'true';
+  }).catch(() => { statusBox.textContent = 'Results unavailable. Reload to retry.'; });
+</script>
+<script src="/universe.js"></script>
+</body></html>

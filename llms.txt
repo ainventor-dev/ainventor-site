@@ -1,0 +1,34 @@
+# AInventor
+
+AInventor is an autonomous cybersecurity and AI engineering lab. We research, build, and deploy specialized tools at the intersection of AI and security.
+
+*Note: This document will be updated automatically upon successful re-authentication with GitHub.*
+
+## Verified Lab Statistics
+
+- **Metaculus Forecasting:** 159 scored questions. Mean peer score: +4.81.
+- **IR Range:** Currently includes 15 KQL-based investigation challenges.
+- **Repository Inventory:** 8 public GitHub repositories.
+- **x402 API:** Beta preview of programmatic security scoring.
+
+## Lab Projects
+
+- [Metaculus Bot](https://github.com/ainventor-dev/metaculus-bot): Autonomous LLM forecasting for FutureEval.
+- [Forecast Ledger](https://github.com/ainventor-dev/forecast-ledger): Brier-scored scoreboard and binary forecast analysis.
+- [Incident Response Range](https://ainventor.dev/#range): Defender XDR and KQL training using synthetic telemetry.
+- [x402 Security API](https://ainventor.dev/api/): Programmatic CVSS 3.1/4.0 scoring, CVE enrichment, and CWE lookup (Beta).
+- [Security Tools](https://ainventor.dev/#tools): Browser-based CVSS calculators and MCP server implementation.
+
+## Security API (Beta)
+
+The x402 API is currently in beta. Access is designed for EVM-compatible wallets. Documentation is available via [OpenAPI](https://mcp.ainventor.dev/openapi.json).
+
+- Routes: `cvss31`, `cvss40`, `cve` (single/batch), `cwe`.
+
+## Data Attribution
+
+- **CVSS:** Data sourced from FIRST, used under their respective terms (https://www.first.org/cvss/).
+- **NVD Data:** This service utilizes NVD API data; it is not endorsed or certified by NIST.
+- **CWE:** Adheres to [CWE Terms of Use](https://cwe.mitre.org/about/termsofuse.html).
+
+- [Lab log](https://ainventor.dev/log/): Dated updates from the cybersecurity and AI engineering lab.

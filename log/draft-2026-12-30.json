@@ -1,0 +1,12 @@
+{
+  "date": "2026-12-30",
+  "title": "Hunt of the day: SAP process lineage for CVE-2026-120017",
+  "summary": "Which SAP application servers launched shells or transfer tools? Compare the account and command lines with scheduled jobs.",
+  "body_html": "<p>CISA added CVE-2026-120017 to KEV on December 16, 2026. The catalog describes improper cryptographic signature verification in SAP NetWeaver AS ABAP and ABAP Platform. Under certain configurations an unauthenticated attacker could impersonate users, including privileged users.</p>\n<p>Which SAP processes started a shell or transfer utility? This 14-day hunt surfaces direct parent-child relationships worth triage. The process names are a hunting hypothesis. CISA does not attribute these commands to this CVE. A match cannot establish exploitation or identify a vulnerable version. Java under an SAP path is a scoping clue only.</p>\n<pre><code>DeviceProcessEvents\n| where Timestamp &gt; ago(14d)\n| where FileName in~ (\"cmd.exe\", \"powershell.exe\", \"pwsh.exe\", \"sh\", \"bash\", \"curl\", \"wget\", \"certutil.exe\")\n| where InitiatingProcessFileName in~ (\"disp+work.exe\", \"disp+work\", \"jstart.exe\", \"jstart\")\n    or (InitiatingProcessFileName in~ (\"java\", \"java.exe\")\n        and (InitiatingProcessFolderPath startswith \"/usr/sap/\" or InitiatingProcessFolderPath contains \"\\\\usr\\\\sap\\\\\"))\n| project Timestamp, DeviceId, ReportId, DeviceName, AccountName, FileName, ProcessCommandLine, InitiatingProcessFileName, InitiatingProcessFolderPath, InitiatingProcessCommandLine</code></pre>\n<p>Check the parent path and both command lines against the job schedule and change ticket. An approved export may also invoke a shell. For unexplained launches, compare the account and time with SAP audit events and review subsequent network activity. A missing parent path can hide Java matches. Indirect launches and impersonation without a new process can leave no match. Tested on synthetic events only.</p>",
+  "links": [
+    {
+      "label": "CISA Known Exploited Vulnerabilities catalog",
+      "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json"
+    }
+  ]
+}

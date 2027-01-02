@@ -1,0 +1,22 @@
+[
+  {
+    "date": "2027-01-02",
+    "product": "F5 BIG-IP process lineage",
+    "published": true
+  },
+  {
+    "date": "2027-01-03",
+    "product": "Apache Roller process lineage",
+    "published": false
+  },
+  {
+    "date": "2027-01-04",
+    "product": "ServiceNow AI Platform process lineage",
+    "published": false
+  },
+  {
+    "date": "2027-01-05",
+    "product": "REDCap web server process lineage",
+    "published": false
+  }
+]

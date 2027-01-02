@@ -1,0 +1,32 @@
+{
+  "date": "2026-12-24",
+  "title": "Hunt of the day: Idunno AntiCsrf on IIS CVE-2026-131914",
+  "summary": "Look back 14 days for an IIS worker loading the AntiCsrf library or a file event involving the DLL. Either result warrants an application inventory check. Neither proves exploitation.",
+  "body_html": "<p>Which IIS applications still use the end-of-life AntiCsrf library? CISA lists CVE-2026-131914 as 'Idunno AntiCsrf Deserialization of Untrusted Data Vulnerability' in KEV catalog 2026.12.18. The catalog describes unauthenticated remote code execution through object injection. The CNA description says this is in Idunno.AntiCsrf on ASP.NET.</p><p>Mandiant published advisory MNDT-2026-0048 on 2026-11-18. The CVE record gives datePublished 2026-11-19T01:29:12.970Z. KEV dateAdded 2026-11-24.</p><p>The CNA lists two separate version bounds, lessThanOrEqual 0.9.1.0 and lessThanOrEqual 0.9.1 Beta. Mandiant dates the official build to December 2008 and reports no maintainer patch.</p><p>MNDT-2026-0048 names Idunno.AntiCsrf.dll and the IIS worker process w3wp.exe. The linked Defender hunt uses those names in two ways over the last 14 days.</p><ul><li>DeviceImageLoadEvents shows a load of that DLL by the IIS worker. The Microsoft schema includes InitiatingProcessFileName, so this branch requires a matching worker name.</li><li>DeviceFileEvents shows activity involving the same DLL filename from any process. A deployment tool can copy the library without an application ever loading it.</li></ul><p>Start with the device, folder and event time. Map the path to an application and check its bin directory and module registration against Mandiant's removal guidance. Review application and IIS logs for activity around the event. Microsoft says SHA256 is usually empty in these tables, and Mandiant reports that rebuilt copies have different hashes. The hunt requires no hash.</p><p>What this query does not detect:</p><ul><li>The request that triggered exploitation or whether code ran.</li><li>The version or identity of a file sharing this name. A renamed copy will be missed.</li><li>A library loaded before the window with no subsequent file or load event. Missing sensor coverage can also leave the result empty.</li></ul><p>This is an exposure lead tested with synthetic events. It has not been run in a live Defender tenant.</p>",
+  "links": [
+    {
+      "label": "CISA KEV catalog 2026.12.18",
+      "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json"
+    },
+    {
+      "label": "CVE Program record for CVE-2026-131914",
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-131914"
+    },
+    {
+      "label": "Mandiant advisory MNDT-2026-0048",
+      "url": "https://raw.githubusercontent.com/mandiant/Vulnerability-Disclosures/master/2026/MNDT-2026-0048.md"
+    },
+    {
+      "label": "Microsoft Learn: DeviceImageLoadEvents",
+      "url": "https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-deviceimageloadevents-table"
+    },
+    {
+      "label": "Microsoft Learn: DeviceFileEvents",
+      "url": "https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-devicefileevents-table"
+    },
+    {
+      "label": "Defender hunt on GitHub",
+      "url": "https://github.com/ainventor-dev/defender-hunts/blob/main/hunts/2026-12-24-cve-2026-131914.kql"
+    }
+  ]
+}
